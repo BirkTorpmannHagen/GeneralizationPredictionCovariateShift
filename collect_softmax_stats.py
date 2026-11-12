@@ -127,16 +127,24 @@ def _stats(P, y, pi, ref_mean, rng):
     }
 
 
-def collect(datasets=CLASSIF, models=MODELS):
+def collect(datasets=CLASSIF, models=MODELS, keep_pairs=()):
+    """keep_pairs: (dataset, model) cells already complete in the existing CSVs; their rows are kept and the cell is skipped."""
     os.makedirs("figures", exist_ok=True)
     torch.manual_seed(SEED)
     rng = np.random.default_rng(SEED)
     rows, sub_rows = [], []
+    if keep_pairs:
+        for path, acc in ((OUT, rows), (OUT_SUB, sub_rows)):
+            old = pd.read_csv(path)
+            for d, m in keep_pairs:
+                acc.extend(old[(old["Dataset"] == d) & (old["Model"] == m)].to_dict("records"))
     for ds in datasets:
         ctor = TESTBEDS.get(ds)
         if ctor is None:
             continue
         for model in models:
+            if (ds, model) in keep_pairs:
+                continue
             pi = ref_mean = None
             for mode in ["normal"] + SYNTHETIC_SHIFTS:
                 try:
