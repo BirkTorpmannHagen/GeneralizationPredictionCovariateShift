@@ -102,8 +102,12 @@ def _grad_magnitude_loop(model, x):
             output = model(xi)
             if isinstance(output, list):
                 output = output[1]
-            log_probs = F.log_softmax(output, dim=1)
-            ce = -log_probs.mean()
+            if output.shape[1] == 1:
+                # Binary segmentation: log_softmax over a single channel is identically 0 (all-zero scores).
+                # Sigmoid analogue: BCE of the per-pixel probability against a 0.5 target (uniform over {fg, bg}).
+                ce = F.binary_cross_entropy_with_logits(output, torch.full_like(output, 0.5))
+            else:
+                ce = -F.log_softmax(output, dim=1).mean()
             model.zero_grad(set_to_none=True)
             grads = torch.autograd.grad(ce, final_weight, retain_graph=False)[0]
             scores[i] = grads.abs().sum()
@@ -121,7 +125,9 @@ def grad_magnitude(model, x, num_features=1):
     autograd loop. Falls back to the loop for models with no final nn.Linear.
     """
     s = _shared(model, x)
-    if s["h"] is None:
+    # Closed form only for classifiers (logits [B, C]); segmentors (logits [B, C, H, W]) may contain
+    # unrelated nn.Linear layers (e.g. the Segformer decoder MLPs), so use the autograd loop on their true head.
+    if s["h"] is None or s["logits"].dim() != 2:
         return _grad_magnitude_loop(model, x)
     logits, h = s["logits"], s["h"]
     C = logits.shape[1]

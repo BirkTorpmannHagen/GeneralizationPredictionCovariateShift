@@ -330,7 +330,10 @@ def _softmax_rows(ds, model, ind_acc_feat, rank, families, rng):
              "COT": lambda P, Z, H: cot_error(P, pi, rng),
              "LabelShiftL1": lambda P, Z, H: float(np.abs(P.mean(0) - ref).sum())}
     if all(v[3] is not None for v in sm.values()):
-        stats["MaNo"] = lambda P, Z, H: mano(Z)
+        stats["MaNo"] = lambda P, Z, H: mano(Z)  # as specified (Xie et al. 2024): Phi > 5 selects softmax
+        # Outside the specification: Taylor normalisation forced. The saturated logits of our ResNets give
+        # Phi >> 5 on every batch, so the rule always resolves to softmax, where ||P||_p carries little signal.
+        stats["MaNo (Taylor)"] = lambda P, Z, H: mano(Z, mode="taylor")
     if all(v[4] is not None for v in sm.values()):
         stats["Dispersion"] = lambda P, Z, H: dispersion(H, P.argmax(1), K=K)
 
@@ -419,16 +422,16 @@ if __name__ == "__main__":
 # Paper assets (run after run_label_shift on correctly paired data)
 # ----------------------------------------------------------------------------
 PAPER = "OODDetectorsAreUAE"
-TABLE_METHODS = ["Oracle (fold accuracy)", "Ours (DR)", "Ours (mean)", "MaNo", "Dispersion", "NuclearNorm", "COT",
+TABLE_METHODS = ["Oracle (fold accuracy)", "Ours (DR)", "Ours (mean)", "MaNo", "MaNo (Taylor)", "Dispersion", "NuclearNorm", "COT",
                  "COT (native)", "LabelShiftL1", "ATC (regressed)", "ATC-MC", "MDE", "DoC", "AC"]
 METHOD_TEX = {"Oracle (fold accuracy)": "Label-blind oracle", "Ours (DR)": "Ours (DR)",
               "Ours (mean)": "Ours (mean score)", "NuclearNorm": "Nuclear Norm", "COT": "COT",
-              "MaNo": "MaNo", "Dispersion": "Dispersion",
+              "MaNo": "MaNo", "MaNo (Taylor)": "MaNo (Taylor)$^\\ddagger$", "Dispersion": "Dispersion",
               "COT (native)": "COT (native)", "LabelShiftL1": "Label-marginal $L_1$",
               "ATC (regressed)": "ATC (regressed)", "ATC-MC": "ATC-MC",
               "MDE": "MDE", "DoC": "DoC", "AC": "AC"}
 OURS = "Ours (DR)"
-COMPARE = ["MaNo", "Dispersion", "NuclearNorm", "COT", "COT (native)", "LabelShiftL1", "ATC (regressed)", "ATC-MC", "MDE", "DoC", "AC"]
+COMPARE = ["MaNo", "MaNo (Taylor)", "Dispersion", "NuclearNorm", "COT", "COT (native)", "LabelShiftL1", "ATC (regressed)", "ATC-MC", "MDE", "DoC", "AC"]
 BLOCK = ["Dataset", "Model"]
 FINE_BLOCK = ["Dataset", "Model", "shift_type"]
 
@@ -497,17 +500,17 @@ def paper_assets(rows=None):
     # Figure: (a) MAE by batch composition; (b) per detector, original mix vs. single-class batches
     plt.rcParams.update({"font.size": 8, "axes.spines.top": False, "axes.spines.right": False})
     fig, (ax, ax2) = plt.subplots(1, 2, figsize=(7.2, 2.7), gridspec_kw={"width_ratios": [1.6, 1]})
-    show = [m for m in ["Ours (DR)", "NuclearNorm", "COT", "MaNo", "Dispersion", "ATC-MC", "MDE"]
+    show = [m for m in ["Ours (DR)", "NuclearNorm", "COT", "MaNo", "MaNo (Taylor)", "Dispersion", "ATC-MC", "MDE"]
             if m in set(blk["Method"])]
-    colors = ["#2a78d6", "#eb6834", "#1baf7a", "#8a5cd6", "#3fb3c4", "#eda100", "#e87ba4"]
-    styles = ["-", "--", "-.", (0, (3, 1, 1, 1)), (0, (1, 1)), ":", (0, (5, 1))]
+    colors = ["#2a78d6", "#eb6834", "#1baf7a", "#8a5cd6", "#b08ad6", "#3fb3c4", "#eda100", "#e87ba4"]
+    styles = ["-", "--", "-.", (0, (3, 1, 1, 1)), (0, (3, 1)), (0, (1, 1)), ":", (0, (5, 1))]
     x = range(len(SCHEMES))
     orc = blk[blk["Method"] == "Oracle (fold accuracy)"].groupby("scheme")["MAE"].mean().reindex(SCHEMES)
     ax.fill_between(x, 0, orc.values, color="#e4e3df", lw=0, label="Label-blind oracle")
     for k, m in enumerate(show):
         y = blk[blk["Method"] == m].groupby("scheme")["MAE"].mean().reindex(SCHEMES)
         ax.plot(x, y.values, color=colors[k], ls=styles[k], marker="o", ms=3.5, lw=1.5,
-                label=METHOD_TEX[m])
+                label=METHOD_TEX[m].replace("$^\\ddagger$", ""))  # footnote marker is for the table only (not valid mathtext)
     ax.set_xticks(list(x))
     ax.set_xticklabels([SCHEME_TEX[s].replace("$", "").replace(r"\alpha{=}", "α=") for s in SCHEMES],
                        rotation=35, ha="right")

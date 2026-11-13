@@ -603,7 +603,7 @@ def _softmax_stat_predictions(path):
         if "dispersion" not in ev.columns and "dispersion_proj" in ev.columns:
             ev["dispersion"] = ev["dispersion_proj"]
         for method, col in [("NuclearNorm", "nuclear_norm"), ("COT", "cot_err"),
-                            ("LabelShiftL1", "label_shift_l1"), ("MaNo", "mano"),
+                            ("LabelShiftL1", "label_shift_l1"), ("MaNo", "mano"), ("MaNo (Taylor)", "mano_taylor"),
                             ("Dispersion", "dispersion")]:
             if col not in ev.columns or ev[col].isna().all():
                 continue

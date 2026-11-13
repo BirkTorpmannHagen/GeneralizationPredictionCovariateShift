@@ -151,11 +151,11 @@ class UniformBatchSimulator(Simulator):
 
             current_risk = self.detector_tree.calculate_risk(self.detector_tree.root)
             current_expected_accuracy = self.detector_tree.calculate_expected_accuracy(self.detector_tree.root)
-            true_dsd_risk = self.detector_tree.get_true_risk_for_sample(batch)
+            true_dsd_risk = self.detector_tree.get_true_risk_for_sample(batch) if hasattr(self.detector_tree, 'get_true_risk_for_sample') else np.nan  # method absent from riskmodel.py; the column is not consumed
 
             current_base_risk = self.base_tree.calculate_risk(self.base_tree.root)
             current_base_expected_accuracy = self.base_tree.calculate_expected_accuracy(self.base_tree.root)
-            true_base_risk = self.base_tree.get_true_risk_for_sample(batch)
+            true_base_risk = self.base_tree.get_true_risk_for_sample(batch) if hasattr(self.base_tree, 'get_true_risk_for_sample') else np.nan  # method absent from riskmodel.py; the column is not consumed
             accuracy = batch["correct_prediction"].mean()
 
             # PRE-0 ablation: same calibration, but assume OoD samples are

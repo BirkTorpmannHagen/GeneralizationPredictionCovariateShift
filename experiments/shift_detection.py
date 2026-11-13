@@ -131,7 +131,7 @@ def detection_rows(datasets=CLASSIFICATION, models=CLASSIFIERS, softmax_subsets=
         for (ds, model), g in s.groupby(["Dataset", "Model"]):
             if "dispersion" not in g.columns and "dispersion_proj" in g.columns:
                 g = g.assign(dispersion=g["dispersion_proj"])
-            for method, col in [("NuclearNorm", "nuclear_norm"), ("COT", "cot_err"), ("MaNo", "mano"),
+            for method, col in [("NuclearNorm", "nuclear_norm"), ("COT", "cot_err"), ("MaNo", "mano"), ("MaNo (Taylor)", "mano_taylor"),
                                 ("Dispersion", "dispersion")]:
                 if col in g.columns and g[col].notna().any():
                     b = {f: gg[col].to_numpy() for f, gg in g.groupby("fold")}

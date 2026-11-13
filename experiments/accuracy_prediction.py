@@ -1613,6 +1613,20 @@ def shift_type_loo_predictions(batch_size=1, seq_length=-1):
 
     return pd.DataFrame(rows)
 
+def _atc_blocks(batch_size):
+    """Yield ((dataset, model), frame with the MSP and entropy features) without ever holding all blocks in memory."""
+    for model in MODELS:
+        for dataset in DATASETS:
+            if dataset == "Polyp" and model not in SEG_MODELS:
+                continue
+            if dataset != "Polyp" and model in SEG_MODELS:
+                continue
+            parts = [load_data(dataset, d, batch_size=batch_size, samples=1, model=model, shift="") for d in ("msp", "entropy")]
+            parts = [p for p in parts if p is not None and not p.empty]
+            if parts:
+                yield (dataset, model), pd.concat(parts)
+
+
 def atc_predictions(batch_size=1):
     """
     ATC evaluated on the same held-out folds/conditions as the corrected Ours
@@ -1620,14 +1634,11 @@ def atc_predictions(batch_size=1):
 
     ATC uses only InD validation labels for threshold calibration.
     """
-    raw = load_all(batch_size=batch_size, shift="")
-
-    if raw.empty:
-        return pd.DataFrame()
-
     rows = []
 
-    for (dataset, model), df_dm in raw.groupby(["Dataset", "Model"]):
+    # ATC only reads the MSP ("softmax") and entropy features: load just those, one (dataset, model) block at a time
+    # (load_all() holds every detector of every block at once and exceeds RAM once Camelyon17 / iWildCam are in).
+    for (dataset, model), df_dm in _atc_blocks(batch_size):
         ind_val_all = df_dm[df_dm["fold"] == "ind_val"]
 
         if ind_val_all.empty:

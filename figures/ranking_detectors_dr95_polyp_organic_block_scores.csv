@@ -1,4 +1,4 @@
-Dataset,Model,Energy,GradNorm,UniformCE,kNN
-Polyp,deeplabv3plus,0.1228,0.3368,0.1082,0.1445
-Polyp,segformer,0.1253,0.2905,0.25,0.1237
-Polyp,unet,0.0476,0.2283,0.2605,0.1653
+Dataset,Model,Energy,Entropy,GradNorm,UniformCE,kNN
+Polyp,deeplabv3plus,0.146,0.3397,0.3122,0.186,0.2447
+Polyp,segformer,0.1966,0.1109,0.2561,0.236,0.3064
+Polyp,unet,0.2129,0.2678,0.1354,0.2545,0.3124

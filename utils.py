@@ -36,7 +36,7 @@ def _feature_file_matches(fname, dataset_name, feature_name, shift):
 # Shift folds excluded from every analysis until they are recollected.
 # Polyp/smear: the GridDistortion warp was applied to the image but not to the segmentation
 # mask, so the IoU drop is label misalignment, not a covariate-shift effect (see GPU_RERUN.md).
-INVALID_FOLDS = {"Polyp": ("smear",)}
+INVALID_FOLDS = {}  # Polyp smear recollected with the warped mask (GPU_RERUN.md 0c)
 
 
 def drop_invalid_folds(df, dataset_name, fold_col="fold"):
@@ -47,12 +47,34 @@ def drop_invalid_folds(df, dataset_name, fold_col="fold"):
     return df[~fam.isin(bad)].copy()
 
 
+def _read_feature_csv(path):
+    """read_csv with the two string columns parsed as categories and converted back to object dtype, so every row
+    shares one string object per distinct value (identical dtype/values, a fraction of the memory)."""
+    d = pd.read_csv(path, dtype={"fold": "category", "feature_name": "category"})
+    d["fold"] = d["fold"].astype(object)
+    d["feature_name"] = d["feature_name"].astype(object)
+    return d
+
+
+def _map_unique(col, fn):
+    """fn applied once per distinct value, then broadcast (object column of shared strings; no per-row Python calls)."""
+    return col.map({u: fn(u) for u in col.unique()})
+
+
+def _shift_of(x):
+    return x.split("_")[0] if "_0." in x else x
+
+
+def _shift_intensity_of(x):
+    return x.split("_")[1] if "0." in x else "InD" if "ind" in x else "Train" if "train" in x else "OoD"
+
+
 def load_data(dataset_name, feature_name, batch_size=1, samples=1000, model="resnet", shift="normal"):
     prefix = f"data/{model}/feature_data"
     if dataset_name=="Polyp" and feature_name=="msp" or (dataset_name=="Polyp" and model not in SEG_MODELS) :
         return pd.DataFrame() #MSP does not work for segmentation
     try:
-            df = pd.concat([pd.read_csv(join(prefix, fname)) for fname in sorted(os.listdir(prefix))
+            df = pd.concat([_read_feature_csv(join(prefix, fname)) for fname in sorted(os.listdir(prefix))
                             if _feature_file_matches(fname, dataset_name, feature_name, shift)])
     except:
         print(f"no data found for path {prefix}/{dataset_name}_{shift}_{feature_name}.csv")
@@ -65,9 +87,8 @@ def load_data(dataset_name, feature_name, batch_size=1, samples=1000, model="res
     # Normalize to "softmax", which the ATC / AC / DoC / Reg-* baselines key on.
     df["feature_name"] = df["feature_name"].replace({"msp": "softmax"})
 
-    df["shift"] = df["fold"].apply(lambda x: x.split("_")[0] if "_0." in x else x)  # what kind of shift has occured?
-    df["shift_intensity"] = df["fold"].apply(
-        lambda x: x.split("_")[1] if "0." in x else "InD" if "ind" in x else "Train" if "train" in x else "OoD")  # what intensity?
+    df["shift"] = _map_unique(df["fold"], _shift_of)  # what kind of shift has occured?
+    df["shift_intensity"] = _map_unique(df["fold"], _shift_intensity_of)  # what intensity?
     try:
         df.drop(columns=["Unnamed: 0"], inplace=True)
     except:
@@ -85,11 +106,8 @@ def load_data(dataset_name, feature_name, batch_size=1, samples=1000, model="res
 
     df["ood"] = ~df["fold"].isin(["train", "ind_val", "ind_test"])
 
-    df["shift"] = df["fold"].apply(
-        lambda x: x.split("_")[0] if "_0." in x else x)  # what kind of shift has occured?
-    df["shift_intensity"] = df["fold"].apply(
-        lambda x: x.split("_")[
-            1] if "0." in x else "InD" if "ind" in x else "Train" if "train" in x else "OoD")  # what intensity?
+    df["shift"] = _map_unique(df["fold"], _shift_of)  # what kind of shift has occured?
+    df["shift_intensity"] = _map_unique(df["fold"], _shift_intensity_of)  # what intensity?
     df["batch_size"]=batch_size
     df["Organic"] = df["shift_intensity"].isin(["InD", "OoD"])
     return df

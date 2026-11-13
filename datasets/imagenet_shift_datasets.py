@@ -24,6 +24,9 @@ from torchvision.datasets import ImageFolder
 from torch.utils.data import Dataset
 
 
+IND_CAP = 5000
+
+
 class _IdxWrap(Dataset):
     """ImageFolder -> (img, canonical_1000_label, idx), remapping folder labels."""
 
@@ -60,11 +63,6 @@ def build_imagenet_shift_dataset(root, imagenet_val_dir, val_transform, variant=
     1000-class indices the fold covers (mask logits to these before argmax).
     """
     wnid_to_idx, base = _canonical_wnid_to_idx(imagenet_val_dir)
-    n = len(base.samples)
-    perm = np.random.default_rng(42).permutation(n)
-    # in-distribution halves of base val
-    ind_val = _IdxWrap(_Subset(base, perm[: n // 2]), {i: i for i in range(1000)}, val_transform)
-    ind_test = _IdxWrap(_Subset(base, perm[n // 2:]), {i: i for i in range(1000)}, val_transform)
 
     vdir = {
         "imagenet-r": os.path.join(root, "imagenet-r"),
@@ -74,18 +72,40 @@ def build_imagenet_shift_dataset(root, imagenet_val_dir, val_transform, variant=
     fold = ImageFolder(vdir)
 
     if variant in ("imagenet-r", "imagenet-a"):
-        # folder classes are wnids -> map to canonical 1000-class idx; record subset
+        # folder classes are wnids -> canonical 1000-class idx; the variant covers only these 200 classes.
+        # Everything (in-distribution folds, shifted folds, classifier head) is restricted to them and labels
+        # are remapped to 0..199 in sorted-canonical order, so accuracy is a 200-way accuracy (equivalent to
+        # masking the logits to the subset before argmax). The testbed slices the pretrained head the same way.
         local_to_canon = {li: wnid_to_idx[wnid] for wnid, li in fold.class_to_idx.items()}
         subset_idx = sorted(local_to_canon.values())
+        canon_to_sub = {c: i for i, c in enumerate(subset_idx)}
+        ood_map = {li: canon_to_sub[c] for li, c in local_to_canon.items()}
+        ind_map = canon_to_sub
+        eligible = [j for j, (_, lab) in enumerate(base.samples) if lab in canon_to_sub]   # val images of those classes
+        num_classes = len(subset_idx)
     else:
         # imagenet-v2 folders are 0..999 integer class ids already in canonical order
-        local_to_canon = {i: i for i in range(1000)}
         subset_idx = None
+        # folder names are the integer class ids, but ImageFolder indexes them lexicographically ("0","1","10",...),
+        # so the folder-local index must be translated through the folder name
+        ood_map = {li: int(name) for name, li in fold.class_to_idx.items()}
+        ind_map = {i: i for i in range(1000)}
+        eligible = list(range(len(base.samples)))
+        num_classes = 1000
+
+    # in-distribution halves of the (restricted) base val
+    perm = np.random.default_rng(42).permutation(eligible)
+    n = len(perm)
+    # Cap each in-distribution half at IND_CAP images (a random subset of the restricted val). ImageNet-R/-A already
+    # have 5,000 per half; capping ImageNet-V2's 25,000 puts all three on the same footing as the other datasets and
+    # cuts the cost of the synthetic-shift sweeps (every intensity re-processes the whole ind_test fold) 5x.
+    ind_val = _IdxWrap(_Subset(base, perm[: n // 2][:IND_CAP]), ind_map, val_transform, num_classes)
+    ind_test = _IdxWrap(_Subset(base, perm[n // 2:][:IND_CAP]), ind_map, val_transform, num_classes)
 
     m = len(fold.samples)
     pv = np.random.default_rng(7).permutation(m)
-    ood_val = _IdxWrap(_Subset(fold, pv[: m // 2]), local_to_canon, val_transform)
-    ood_test = _IdxWrap(_Subset(fold, pv[m // 2:]), local_to_canon, val_transform)
+    ood_val = _IdxWrap(_Subset(fold, pv[: m // 2]), ood_map, val_transform, num_classes)
+    ood_test = _IdxWrap(_Subset(fold, pv[m // 2:]), ood_map, val_transform, num_classes)
     return None, ind_val, ind_test, ood_val, ood_test, subset_idx
 
 
@@ -95,3 +115,6 @@ class _Subset:
     def __init__(self, folder_ds, indices):
         self.loader = folder_ds.loader
         self.samples = [folder_ds.samples[i] for i in indices]
+
+    def __len__(self):
+        return len(self.samples)

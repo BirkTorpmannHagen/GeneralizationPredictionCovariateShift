@@ -12,7 +12,7 @@ class Office31Dataset(Dataset):
         self.path = path
         self.ind_context=ind_context
 
-        self.ood_contexts = sorted(os.listdir(path))  # sorted: ood_val/ood_test assignment must be stable
+        self.ood_contexts = sorted(d for d in os.listdir(path) if os.path.isdir(os.path.join(path, d)))  # sorted: ood_val/ood_test assignment must be stable
         self.ood_contexts.remove(ind_context)
         self.num_classes = len(os.listdir(os.path.join(path, self.ind_context, "images")))
 

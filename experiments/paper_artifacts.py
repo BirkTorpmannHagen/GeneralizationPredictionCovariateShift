@@ -37,6 +37,7 @@ METHOD_TEX = {
     "COT": "COT",
     "COT (native)": "COT (native)",
     "MaNo": "MaNo",
+    "MaNo (Taylor)": "MaNo (Taylor)$^\\ddagger$",
     "Dispersion": "Dispersion",
     "Reg-ATC": "ATC (regressed)",
     "ATC-MC": "ATC-MC",
@@ -56,14 +57,14 @@ ORIGIN = {
     "UniformCE": "OOD detector",
     "MSP (= AC, DoC)": "Both", "Entropy": "Both",
     "ATC (soft rate)": "UAE method", "MDE": "UAE method",
-    "NuclearNorm": "UAE method", "COT": "UAE method", "MaNo": "UAE method", "Dispersion": "UAE method",
+    "NuclearNorm": "UAE method", "COT": "UAE method", "MaNo": "UAE method", "MaNo (Taylor)": "UAE method", "Dispersion": "UAE method",
 }
 SIGNAL = {
     "kNN": "feature distance", "Mahalanobis": "feature distance", "ViM": "feature + logit",
     "ReAct": "clipped logit", "Energy": "logit", "GradNorm": "gradient", "UniformCE": "logit",
     "MSP (= AC, DoC)": "confidence", "Entropy": "confidence", "ATC (soft rate)": "confidence",
     "MDE": "logit (batch)", "NuclearNorm": "prediction matrix", "COT": "prediction matrix",
-    "MaNo": "normalized logits", "Dispersion": "feature clusters",
+    "MaNo": "normalized logits", "MaNo (Taylor)": "normalized logits", "Dispersion": "feature clusters",
 }
 ORIGIN_LABEL = {"OOD detector": "OOD detector", "UAE method": "UAE method",
                 "Both": "Both (OOD baseline and UAE score)"}
