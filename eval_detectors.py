@@ -74,8 +74,8 @@ TESTBEDS = {
 }
 
 # ResNet only; not part of the paper's benchmark set, so kept out of TESTBEDS (collect_all() defaults to TESTBEDS).
-from testbeds.imagenet_shift import ImageNetV2TestBed, ImageNetRTestBed, ImageNetATestBed
-IMAGENET_TESTBEDS = {"ImageNetV2": ImageNetV2TestBed, "ImageNetR": ImageNetRTestBed, "ImageNetA": ImageNetATestBed}
+from testbeds.imagenet_shift import ImageNetTestBed
+IMAGENET_TESTBEDS = {"ImageNet": ImageNetTestBed}
 
 
 def _feature_data_dir(model):

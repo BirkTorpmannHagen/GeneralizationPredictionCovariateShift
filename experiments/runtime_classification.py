@@ -91,12 +91,12 @@ def _make_jobs_for_dataset_feature(df, dataset, feature):
 
 
 # ---- main entry ----
-def ood_detector_correctness_prediction_accuracy(batch_size, model="resnet", shift="", big_datasets=("Camelyon17", "IWildCam"), big_procs=3):
+def ood_detector_correctness_prediction_accuracy(batch_size, model="resnet", shift="", big_datasets=("Camelyon17", "IWildCam", "ImageNet"), big_procs=3, datasets=None):
     """Detection-rate cache for one model. Datasets are processed one at a time (peak memory = the largest
     dataset, not the sum), and the very large ones use fewer workers (each job carries a copy of the data)."""
     prefix = "data"
     results_all = []
-    for dataset in DATASETS:
+    for dataset in (DATASETS if datasets is None else datasets):
         if dataset == "Polyp" and model not in SEG_MODELS:
             continue
         if dataset != "Polyp" and model in SEG_MODELS:

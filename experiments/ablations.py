@@ -545,7 +545,7 @@ def label_free_baselines(batch_size=1, datasets=None):
 
     Returns rows in the standard schema so they drop into the comparison tables.
     """
-    datasets = datasets or ["CCT", "OfficeHome", "Office31", "NICO", "Camelyon17", "IWildCam"]
+    datasets = datasets or ["CCT", "OfficeHome", "Office31", "NICO", "Camelyon17", "IWildCam", "ImageNet"]
     rows = []
     for ds in datasets:
         for model in ["resnet", "vit"]:
@@ -639,7 +639,7 @@ def mde_statistic(energy_scores):
 def mde_predictions(batch_size=1, datasets=None, models=("resnet", "vit")):
     """MDE with its native AutoEval pipeline: a linear map from MDE to accuracy fitted on
     labeled synthetic sets — here the same LOSO synthetic calibration as every other method."""
-    datasets = datasets or ["CCT", "OfficeHome", "Office31", "NICO", "Camelyon17", "IWildCam"]
+    datasets = datasets or ["CCT", "OfficeHome", "Office31", "NICO", "Camelyon17", "IWildCam", "ImageNet"]
     rows = []
     for ds in datasets:
         for model in models:

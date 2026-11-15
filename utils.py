@@ -125,15 +125,15 @@ MODELS = ["resnet", "vit"] + SEG_MODELS
 DSD_LUT = {value: key for key, value in DSD_PRINT_LUT.items() if key != "softmax"}
 # The msp detector writes feature_name="softmax" into its CSVs while its files are named *_msp.csv.
 FEATURE_COLUMN_ALIAS = {"msp": "softmax"}
-DATASETS = ["CCT", "OfficeHome", "Office31", "NICO", "Camelyon17", "IWildCam", "Polyp"]
+DATASETS = ["CCT", "OfficeHome", "Office31", "NICO", "Camelyon17", "IWildCam", "ImageNet", "Polyp"]
 # The eight post-hoc detectors used in the paper. Typicality (Glow) was dropped: not post-hoc,
 # and no flow models exist for the WILDS datasets. Its cached features remain under data/.
 # "entropy" has no cached features until collect_entropy_and_softmax.py has been run on the GPU
 # machine; loaders skip it gracefully until then.
 DSDS = ["knn", "grad_magnitude", "cross_entropy", "entropy", "energy", "msp", "mahalanobis", "react", "vim"]
-# Collected (ResNet only) but not part of the paper's benchmark set; ImageNet-R/-A accuracy
-# additionally depends on 200-class logit masking that has not been verified.
-IMAGENET_DATASETS = ["ImageNetV2", "ImageNetR", "ImageNetA"]
+# One ImageNet block (ResNet-101 and ViT-B/16, full 1000-way pretrained head): in-distribution folds and synthetic
+# shifts from ImageNet val, organic folds ImageNet-R and ImageNet-A. Not part of the paper's benchmark set.
+IMAGENET_DATASETS = ["ImageNet"]
 BATCH_SIZES = [1]
 THRESHOLD_METHODS = ["val_optimal", "id_quantile"]
 

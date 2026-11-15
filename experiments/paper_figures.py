@@ -23,7 +23,7 @@ from experiments.ablations import dr_calibration
 from experiments.accuracy_prediction import pre_predictions
 from experiments.calibration_analysis import _calib_metrics, with_accuracy
 from experiments.ranking_analysis import (CLASSIFICATION, CLASSIFIERS, SEGMENTORS, _inner_loso_mae,
-                                          _nested_selection_rows, _perfold_tables, cd_diagram,
+                                          _nested_selection_rows, _perfold_tables, cd_diagram, valid_candidates,
                                           wilcoxon_holm, rank_matrix)
 from utils import DSD_LUT, DSD_PRINT_LUT, FEATURE_COLUMN_ALIAS, load_data
 
@@ -32,7 +32,7 @@ PAPER = "OODDetectorsAreUAE"
 CACHE = f"{FIG}/perfold_tables.pkl"
 DATASETS_ALL = CLASSIFICATION + ["Polyp"]
 DS_TEX = {"CCT": "CCT", "OfficeHome": "OfficeHome", "Office31": "Office31", "NICO": "NICO",
-          "Camelyon17": "Camelyon17", "IWildCam": "iWildCam", "Polyp": "Polyp"}
+          "Camelyon17": "Camelyon17", "IWildCam": "iWildCam", "ImageNet": "ImageNet", "Polyp": "Polyp"}
 METHOD_TEX = {
     "Ours-dr95 (nested sel.)": "Ours (DR)", "Ours-mean (nested sel.)": "Ours (mean score)",
     "NuclearNorm": "Nuclear Norm", "LabelShiftL1": "Label-marginal $L_1$", "COT": "COT",
@@ -342,8 +342,8 @@ def seq_length(t, lengths=(4, 8, 16, 32, 64, 128, 256, 512), n_seq=30, seed=0):
     out = []
     for ds in CLASSIFICATION:
         for m in CLASSIFIERS:
-            pools = {det: pf[(pf["category"] == "Synthetic")]
-                     for (d, mm, det, agg), pf in t.items() if (d, mm, agg) == (ds, m, "dr95")}
+            cands = valid_candidates({det: pf for (d, mm, det, agg), pf in t.items() if (d, mm, agg) == (ds, m, "dr95")}, "dr95")
+            pools = {det: pf[(pf["category"] == "Synthetic")] for det, pf in cands.items()}
             if not pools:
                 continue
             fams = sorted(set.intersection(*[set(p["shift_type"]) for p in pools.values()]))

@@ -46,7 +46,7 @@ from features import _shared
 from uae_stats import cot_error, dispersion, mano, nuclear_norm, projection_matrix
 from utils import SYNTHETIC_SHIFTS
 
-CLASSIF = ["CCT", "OfficeHome", "Office31", "NICO", "Camelyon17", "IWildCam"]
+CLASSIF = ["CCT", "OfficeHome", "Office31", "NICO", "Camelyon17", "IWildCam", "ImageNet"]
 MODELS = ["resnet", "vit"]
 SAMPLE_CAP = 2000
 N_SUBSETS = 50

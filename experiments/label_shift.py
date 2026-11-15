@@ -40,7 +40,7 @@ import pandas as pd
 from sklearn.linear_model import LinearRegression
 
 from experiments.accuracy_prediction import _atc_threshold, _is_synthetic_shift_type, _parse_shift_type_from_fold
-from experiments.ranking_analysis import CLASSIFICATION, CLASSIFIERS, _inner_loso_mae
+from experiments.ranking_analysis import CLASSIFICATION, CLASSIFIERS, _inner_loso_mae, valid_candidates
 from experiments.ablations import dr_calibration, mde_statistic
 from utils import DSD_PRINT_LUT, DSDS, FEATURE_COLUMN_ALIAS, load_data
 
@@ -150,8 +150,8 @@ def _fit(pool):
 
 
 def _pools(tables, ds, model, agg):
-    return {d: pf[(pf["category"] == "Synthetic") & (pf["shift_type"] != "ind")]
-            for (dd, mm, d, a), pf in tables.items() if (dd, mm, a) == (ds, model, agg)}
+    cands = valid_candidates({d: pf for (dd, mm, d, a), pf in tables.items() if (dd, mm, a) == (ds, model, agg)}, agg)
+    return {d: pf[(pf["category"] == "Synthetic") & (pf["shift_type"] != "ind")] for d, pf in cands.items()}
 
 
 def _select(pools, held):
@@ -245,6 +245,9 @@ def run_block(ds, model, tables, rng):
 
     folds = [f for f in wide["fold"].unique() if f != "ind_val"]
     pools = {agg: _pools(tables, ds, model, agg) for agg in ("dr95", "mean")}
+    # per-detector diagnostic rows (DR:<detector>) cover every detector; the validity check only restricts selection
+    all_dr = {d: pf[(pf["category"] == "Synthetic") & (pf["shift_type"] != "ind")]
+              for (dd, mm, d, a), pf in tables.items() if (dd, mm, a) == (ds, model, "dr95")}
     families = sorted(set.intersection(*[set(p["shift_type"]) for p in pools["dr95"].values()]))
 
     rows = []
@@ -271,7 +274,7 @@ def run_block(ds, model, tables, rng):
             vals = g[col].to_numpy(float)
             est[tag] = (lambda b, v=vals, r=reg: ind_acc - r.predict(v[b].mean(1).reshape(-1, 1)))
         for d in dets:
-            p = pools["dr95"].get(d)
+            p = all_dr.get(d)
             if p is None:
                 continue
             reg = _fit(p if held is None else p[p["shift_type"] != held])

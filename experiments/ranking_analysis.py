@@ -61,7 +61,7 @@ from experiments.ablations import (
 from utils import DSD_PRINT_LUT, DSDS, FEATURE_COLUMN_ALIAS, load_data
 
 FIGDIR = "figures"
-CLASSIFICATION = ["CCT", "OfficeHome", "Office31", "NICO", "Camelyon17", "IWildCam"]
+CLASSIFICATION = ["CCT", "OfficeHome", "Office31", "NICO", "Camelyon17", "IWildCam", "ImageNet"]
 # Temporary exclusion for previews on a partially synced data folder, e.g.
 #   UAE_EXCLUDE_DATASETS=Camelyon17 python -m experiments.ranking_analysis
 _EXCLUDED = {d for d in os.environ.get("UAE_EXCLUDE_DATASETS", "").split(",") if d}
@@ -148,12 +148,31 @@ def _inner_loso_mae(pf):
     return float(np.concatenate(errs).mean()) if errs else np.inf
 
 
+def detects_synthetic_shift(pf):
+    """Validity check for a detection-rate candidate (no organic labels): averaged over the synthetic calibration folds,
+    the detector must flag the shifted data MORE often than the in-distribution test fold. A detector that rates
+    corrupted inputs as more in-distribution than clean ones (e.g. ViM / Mahalanobis on ImageNet ViT, whose features
+    move towards the class means under noise and low contrast) cannot be calibrated on those folds."""
+    syn = pf[(pf["category"] == "Synthetic") & (pf["shift_type"] != "ind")]
+    it = pf[pf["fold"] == "ind_test"]
+    return it.empty or syn.empty or float(syn["stat"].mean()) > float(it["stat"].iloc[0])
+
+
+def valid_candidates(cands, agg):
+    """Apply the validity check to the detection-rate aggregate (the raw-score aggregate is left as is). Falls back to
+    all candidates if none pass."""
+    if agg != "dr95":
+        return cands
+    kept = {d: pf for d, pf in cands.items() if detects_synthetic_shift(pf)}
+    return kept or cands
+
+
 def _nested_selection_rows(tables, agg):
     """Estimator with the detector chosen by nested LOSO; held-out labels never used."""
     rows = []
     keys = sorted({(ds, m) for (ds, m, _d, a) in tables if a == agg})
     for ds, m in keys:
-        cands = {d: pf for (ds2, m2, d, a), pf in tables.items() if (ds2, m2, a) == (ds, m, agg)}
+        cands = valid_candidates({d: pf for (ds2, m2, d, a), pf in tables.items() if (ds2, m2, a) == (ds, m, agg)}, agg)
         pools = {d: pf[(pf["category"] == "Synthetic") & (pf["shift_type"] != "ind")] for d, pf in cands.items()}
         families = sorted(set.intersection(*[set(p["shift_type"]) for p in pools.values()]))
         ind_acc = ind_acc_of(next(iter(cands.values())))  # InD-val accuracy, same for every detector
