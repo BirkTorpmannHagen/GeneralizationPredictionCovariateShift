@@ -1,0 +1,2619 @@
+Dataset,Model,msp_corr,matched,fold,level,n,Statistic,AUROC
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,sample,1,kNN,0.8145687500000001
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,sample,1,GradNorm,0.231807
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,sample,1,UniformCE,0.7097005000000001
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,sample,1,Entropy,0.7769896249999999
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,sample,1,Energy,0.7097242500000001
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,sample,1,MSP,0.7706390000000001
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,sample,1,Mahalanobis,0.83289225
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,sample,1,ReAct,0.178208
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,sample,1,ViM,0.839123
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,sample,1,"Max softmax (AC, DoC, ATC-MC)",0.77064825
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,sample,1,Entropy (ATC-NE),0.77699075
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,sample,1,Energy (MDE),0.7097235000000002
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,sample,1,MaNo,0.7726470000000001
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,sample,1,MaNo (Taylor),0.8005592500000001
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,10,kNN,0.9967
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,10,GradNorm,0.0236
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,10,UniformCE,0.95095
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,10,Entropy,0.99095
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,10,Energy,0.95095
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,10,MSP,0.99105
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,10,Mahalanobis,0.99805
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,10,ReAct,0.00215
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,10,ViM,0.99915
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,10,"Max softmax (AC, DoC, ATC-MC)",0.99105
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,10,Entropy (ATC-NE),0.99095
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,10,ATC-MC rate,0.9769
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,10,ATC-NE rate,0.988925
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,10,NuclearNorm,0.99315
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,10,COT,0.1425999999999999
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,10,LabelShiftL1,0.0143
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,10,MDE,0.4991
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,10,Energy (MDE),0.951
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,10,MaNo,0.97825
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,10,MaNo (Taylor),0.98485
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,10,Dispersion,0.0691
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,25,kNN,1.0
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,25,GradNorm,0.00035
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,25,UniformCE,0.99445
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,25,Entropy,1.0
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,25,Energy,0.99445
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,25,MSP,1.0
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,25,Mahalanobis,1.0
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,25,ReAct,0.0
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,25,ViM,1.0
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,25,"Max softmax (AC, DoC, ATC-MC)",1.0
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,25,Entropy (ATC-NE),1.0
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,25,ATC-MC rate,0.999775
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,25,ATC-NE rate,0.99995
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,25,NuclearNorm,1.0
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,25,COT,0.3178
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,25,LabelShiftL1,0.00025
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,25,MDE,0.42015
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,25,Energy (MDE),0.99445
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,25,MaNo,0.9999
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,25,MaNo (Taylor),1.0
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,25,Dispersion,0.0217
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,100,kNN,1.0
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,100,GradNorm,0.0
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,100,UniformCE,1.0
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,100,Entropy,1.0
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,100,Energy,1.0
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,100,MSP,1.0
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,100,Mahalanobis,1.0
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,100,ReAct,0.0
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,100,ViM,1.0
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,100,"Max softmax (AC, DoC, ATC-MC)",1.0
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,100,Entropy (ATC-NE),1.0
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,100,ATC-MC rate,1.0
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,100,ATC-NE rate,1.0
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,100,NuclearNorm,1.0
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,100,COT,0.64315
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,100,LabelShiftL1,0.0
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,100,MDE,0.306
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,100,Energy (MDE),1.0
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,100,MaNo,1.0
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,100,MaNo (Taylor),1.0
+ImageNet,resnet,0.9999997969066976,1.0,ImageNet-R,batch,100,Dispersion,0.0043
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,sample,1,kNN,0.821984
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,sample,1,GradNorm,0.2963973749999999
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,sample,1,UniformCE,0.411073125
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,sample,1,Entropy,0.4991095
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,sample,1,Energy,0.4120392499999999
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,sample,1,MSP,0.5775965
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,sample,1,Mahalanobis,0.69404075
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,sample,1,ReAct,0.6069242499999999
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,sample,1,ViM,0.715109875
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,sample,1,"Max softmax (AC, DoC, ATC-MC)",0.5775995
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,sample,1,Entropy (ATC-NE),0.49910625
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,sample,1,Energy (MDE),0.41207625
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,sample,1,MaNo,0.574801
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,sample,1,MaNo (Taylor),0.4932554999999999
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,10,kNN,0.99765
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,10,GradNorm,0.0252
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,10,UniformCE,0.19585
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,10,Entropy,0.43025
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,10,Energy,0.2011
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,10,MSP,0.6759999999999999
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,10,Mahalanobis,0.93475
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,10,ReAct,0.7418
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,10,ViM,0.9531
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,10,"Max softmax (AC, DoC, ATC-MC)",0.6759999999999999
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,10,Entropy (ATC-NE),0.43025
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,10,ATC-MC rate,0.7786249999999999
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,10,ATC-NE rate,0.620425
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,10,NuclearNorm,0.6479
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,10,COT,0.2587
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,10,LabelShiftL1,0.69725
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,10,MDE,0.2565
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,10,Energy (MDE),0.2013
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,10,MaNo,0.4931999999999999
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,10,MaNo (Taylor),0.39205
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,10,Dispersion,0.03765
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,25,kNN,1.0
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,25,GradNorm,0.0067
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,25,UniformCE,0.12265
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,25,Entropy,0.4225
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,25,Energy,0.1307
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,25,MSP,0.7514000000000001
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,25,Mahalanobis,0.98715
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,25,ReAct,0.8743000000000001
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,25,ViM,0.99265
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,25,"Max softmax (AC, DoC, ATC-MC)",0.75135
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,25,Entropy (ATC-NE),0.4225
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,25,ATC-MC rate,0.89445
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,25,ATC-NE rate,0.6687000000000001
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,25,NuclearNorm,0.745
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,25,COT,0.33645
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,25,LabelShiftL1,0.6927
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,25,MDE,0.18455
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,25,Energy (MDE),0.1308
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,25,MaNo,0.51145
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,25,MaNo (Taylor),0.3835
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,25,Dispersion,0.02105
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,100,kNN,1.0
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,100,GradNorm,0.0
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,100,UniformCE,0.0029
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,100,Entropy,0.28415
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,100,Energy,0.0032
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,100,MSP,0.8923
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,100,Mahalanobis,1.0
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,100,ReAct,0.9834
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,100,ViM,1.0
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,100,"Max softmax (AC, DoC, ATC-MC)",0.89235
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,100,Entropy (ATC-NE),0.2841
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,100,ATC-MC rate,0.9886
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,100,ATC-NE rate,0.7780499999999999
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,100,NuclearNorm,0.9719
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,100,COT,0.4672499999999999
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,100,LabelShiftL1,0.8930499999999999
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,100,MDE,0.02395
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,100,Energy (MDE),0.0032
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,100,MaNo,0.4348999999999999
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,100,MaNo (Taylor),0.21335
+ImageNet,vit,0.999999920309951,1.0,ImageNet-R,batch,100,Dispersion,0.00525
+CCT,resnet,0.9999991201332344,1.0,OoD Test,sample,1,kNN,0.9875228365384616
+CCT,resnet,0.9999991201332344,1.0,OoD Test,sample,1,GradNorm,0.5803305288461538
+CCT,resnet,0.9999991201332344,1.0,OoD Test,sample,1,UniformCE,0.876967548076923
+CCT,resnet,0.9999991201332344,1.0,OoD Test,sample,1,Entropy,0.9044065504807692
+CCT,resnet,0.9999991201332344,1.0,OoD Test,sample,1,Energy,0.9052947716346154
+CCT,resnet,0.9999991201332344,1.0,OoD Test,sample,1,MSP,0.9050055588942306
+CCT,resnet,0.9999991201332344,1.0,OoD Test,sample,1,Mahalanobis,0.963768329326923
+CCT,resnet,0.9999991201332344,1.0,OoD Test,sample,1,ReAct,0.9140417668269232
+CCT,resnet,0.9999991201332344,1.0,OoD Test,sample,1,ViM,0.9649387019230772
+CCT,resnet,0.9999991201332344,1.0,OoD Test,sample,1,"Max softmax (AC, DoC, ATC-MC)",0.8527134915865384
+CCT,resnet,0.9999991201332344,1.0,OoD Test,sample,1,Entropy (ATC-NE),0.9065920973557692
+CCT,resnet,0.9999991201332344,1.0,OoD Test,sample,1,Energy (MDE),0.905286358173077
+CCT,resnet,0.9999991201332344,1.0,OoD Test,sample,1,MaNo,0.9036314603365384
+CCT,resnet,0.9999991201332344,1.0,OoD Test,sample,1,MaNo (Taylor),0.4978933293269231
+CCT,resnet,0.9999991201332344,1.0,OoD Val,sample,1,kNN,0.9869729567307692
+CCT,resnet,0.9999991201332344,1.0,OoD Val,sample,1,GradNorm,0.585748798076923
+CCT,resnet,0.9999991201332344,1.0,OoD Val,sample,1,UniformCE,0.8866021634615384
+CCT,resnet,0.9999991201332344,1.0,OoD Val,sample,1,Entropy,0.904412560096154
+CCT,resnet,0.9999991201332344,1.0,OoD Val,sample,1,Energy,0.9138383413461538
+CCT,resnet,0.9999991201332344,1.0,OoD Val,sample,1,MSP,0.9041233473557692
+CCT,resnet,0.9999991201332344,1.0,OoD Val,sample,1,Mahalanobis,0.9610231370192308
+CCT,resnet,0.9999991201332344,1.0,OoD Val,sample,1,ReAct,0.918834435096154
+CCT,resnet,0.9999991201332344,1.0,OoD Val,sample,1,ViM,0.964411658653846
+CCT,resnet,0.9999991201332344,1.0,OoD Val,sample,1,"Max softmax (AC, DoC, ATC-MC)",0.8507220552884615
+CCT,resnet,0.9999991201332344,1.0,OoD Val,sample,1,Entropy (ATC-NE),0.904913311298077
+CCT,resnet,0.9999991201332344,1.0,OoD Val,sample,1,Energy (MDE),0.9138368389423076
+CCT,resnet,0.9999991201332344,1.0,OoD Val,sample,1,MaNo,0.90359765625
+CCT,resnet,0.9999991201332344,1.0,OoD Val,sample,1,MaNo (Taylor),0.5208759014423077
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,10,kNN,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,10,GradNorm,0.7314499999999999
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,10,UniformCE,0.99935
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,10,Entropy,0.9997
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,10,Energy,0.99985
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,10,MSP,0.9982
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,10,Mahalanobis,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,10,ReAct,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,10,ViM,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,10,"Max softmax (AC, DoC, ATC-MC)",0.9982
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,10,Entropy (ATC-NE),0.9997
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,10,ATC-MC rate,0.99775
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,10,ATC-NE rate,0.99775
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,10,NuclearNorm,0.73295
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,10,COT,0.6485000000000001
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,10,LabelShiftL1,0.5262
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,10,MDE,0.44205
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,10,Energy (MDE),0.99985
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,10,MaNo,0.9994
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,10,MaNo (Taylor),0.72545
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,10,Dispersion,0.8724500000000001
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,10,kNN,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,10,GradNorm,0.75935
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,10,UniformCE,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,10,Entropy,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,10,Energy,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,10,MSP,0.9984
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,10,Mahalanobis,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,10,ReAct,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,10,ViM,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,10,"Max softmax (AC, DoC, ATC-MC)",0.9984
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,10,Entropy (ATC-NE),1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,10,ATC-MC rate,0.999875
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,10,ATC-NE rate,0.999925
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,10,NuclearNorm,0.707
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,10,COT,0.6184000000000001
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,10,LabelShiftL1,0.4872499999999999
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,10,MDE,0.4256500000000001
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,10,Energy (MDE),1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,10,MaNo,0.99955
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,10,MaNo (Taylor),0.7953499999999999
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,10,Dispersion,0.88705
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,25,kNN,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,25,GradNorm,0.8389
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,25,UniformCE,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,25,Entropy,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,25,Energy,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,25,MSP,0.99995
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,25,Mahalanobis,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,25,ReAct,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,25,ViM,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,25,"Max softmax (AC, DoC, ATC-MC)",0.99995
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,25,Entropy (ATC-NE),1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,25,ATC-MC rate,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,25,ATC-NE rate,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,25,NuclearNorm,0.8774
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,25,COT,0.8394999999999999
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,25,LabelShiftL1,0.75
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,25,MDE,0.47905
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,25,Energy (MDE),1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,25,MaNo,0.99995
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,25,MaNo (Taylor),0.8242499999999999
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,25,Dispersion,0.99245
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,25,kNN,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,25,GradNorm,0.8474499999999999
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,25,UniformCE,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,25,Entropy,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,25,Energy,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,25,MSP,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,25,Mahalanobis,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,25,ReAct,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,25,ViM,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,25,"Max softmax (AC, DoC, ATC-MC)",1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,25,Entropy (ATC-NE),1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,25,ATC-MC rate,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,25,ATC-NE rate,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,25,NuclearNorm,0.8498499999999999
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,25,COT,0.8199
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,25,LabelShiftL1,0.7243999999999999
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,25,MDE,0.50265
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,25,Energy (MDE),1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,25,MaNo,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,25,MaNo (Taylor),0.9162
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,25,Dispersion,0.9886
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,100,kNN,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,100,GradNorm,0.9747
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,100,UniformCE,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,100,Entropy,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,100,Energy,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,100,MSP,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,100,Mahalanobis,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,100,ReAct,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,100,ViM,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,100,"Max softmax (AC, DoC, ATC-MC)",1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,100,Entropy (ATC-NE),1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,100,ATC-MC rate,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,100,ATC-NE rate,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,100,NuclearNorm,0.99965
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,100,COT,0.99105
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,100,LabelShiftL1,0.9861
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,100,MDE,0.4922999999999999
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,100,Energy (MDE),1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,100,MaNo,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,100,MaNo (Taylor),0.98465
+CCT,resnet,0.9999991201332344,1.0,OoD Test,batch,100,Dispersion,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,100,kNN,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,100,GradNorm,0.9816
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,100,UniformCE,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,100,Entropy,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,100,Energy,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,100,MSP,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,100,Mahalanobis,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,100,ReAct,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,100,ViM,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,100,"Max softmax (AC, DoC, ATC-MC)",1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,100,Entropy (ATC-NE),1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,100,ATC-MC rate,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,100,ATC-NE rate,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,100,NuclearNorm,0.99965
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,100,COT,0.9971
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,100,LabelShiftL1,0.99135
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,100,MDE,0.5838000000000001
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,100,Energy (MDE),1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,100,MaNo,1.0
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,100,MaNo (Taylor),0.9979
+CCT,resnet,0.9999991201332344,1.0,OoD Val,batch,100,Dispersion,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,sample,1,kNN,0.9920694110576922
+CCT,vit,0.9999988769963136,1.0,OoD Test,sample,1,GradNorm,0.9064103064903846
+CCT,vit,0.9999988769963136,1.0,OoD Test,sample,1,UniformCE,0.9267845552884614
+CCT,vit,0.9999988769963136,1.0,OoD Test,sample,1,Entropy,0.9092701322115384
+CCT,vit,0.9999988769963136,1.0,OoD Test,sample,1,Energy,0.9158353365384616
+CCT,vit,0.9999988769963136,1.0,OoD Test,sample,1,MSP,0.9055222355769232
+CCT,vit,0.9999988769963136,1.0,OoD Test,sample,1,Mahalanobis,0.9833984375
+CCT,vit,0.9999988769963136,1.0,OoD Test,sample,1,ReAct,0.9181174879807692
+CCT,vit,0.9999988769963136,1.0,OoD Test,sample,1,ViM,0.9854786658653846
+CCT,vit,0.9999988769963136,1.0,OoD Test,sample,1,"Max softmax (AC, DoC, ATC-MC)",0.9023278245192308
+CCT,vit,0.9999988769963136,1.0,OoD Test,sample,1,Entropy (ATC-NE),0.9092841045673078
+CCT,vit,0.9999988769963136,1.0,OoD Test,sample,1,Energy (MDE),0.9157836538461538
+CCT,vit,0.9999988769963136,1.0,OoD Test,sample,1,MaNo,0.9057872596153846
+CCT,vit,0.9999988769963136,1.0,OoD Test,sample,1,MaNo (Taylor),0.90873828125
+CCT,vit,0.9999988769963136,1.0,OoD Val,sample,1,kNN,0.9913118990384616
+CCT,vit,0.9999988769963136,1.0,OoD Val,sample,1,GradNorm,0.903978515625
+CCT,vit,0.9999988769963136,1.0,OoD Val,sample,1,UniformCE,0.9226293569711538
+CCT,vit,0.9999988769963136,1.0,OoD Val,sample,1,Entropy,0.9050582932692308
+CCT,vit,0.9999988769963136,1.0,OoD Val,sample,1,Energy,0.9129598858173076
+CCT,vit,0.9999988769963136,1.0,OoD Val,sample,1,MSP,0.9014866286057692
+CCT,vit,0.9999988769963136,1.0,OoD Val,sample,1,Mahalanobis,0.9803419471153848
+CCT,vit,0.9999988769963136,1.0,OoD Val,sample,1,ReAct,0.915522235576923
+CCT,vit,0.9999988769963136,1.0,OoD Val,sample,1,ViM,0.9826207932692308
+CCT,vit,0.9999988769963136,1.0,OoD Val,sample,1,"Max softmax (AC, DoC, ATC-MC)",0.9002340745192308
+CCT,vit,0.9999988769963136,1.0,OoD Val,sample,1,Entropy (ATC-NE),0.9050682091346152
+CCT,vit,0.9999988769963136,1.0,OoD Val,sample,1,Energy (MDE),0.9129323918269232
+CCT,vit,0.9999988769963136,1.0,OoD Val,sample,1,MaNo,0.9017418870192307
+CCT,vit,0.9999988769963136,1.0,OoD Val,sample,1,MaNo (Taylor),0.9042911658653846
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,10,kNN,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,10,GradNorm,0.99995
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,10,UniformCE,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,10,Entropy,0.99985
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,10,Energy,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,10,MSP,0.99835
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,10,Mahalanobis,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,10,ReAct,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,10,ViM,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,10,"Max softmax (AC, DoC, ATC-MC)",0.99835
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,10,Entropy (ATC-NE),0.99985
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,10,ATC-MC rate,0.996075
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,10,ATC-NE rate,0.9966
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,10,NuclearNorm,0.6900499999999999
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,10,COT,0.6234500000000001
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,10,LabelShiftL1,0.41445
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,10,MDE,0.3203
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,10,Energy (MDE),1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,10,MaNo,0.9996
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,10,MaNo (Taylor),1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,10,Dispersion,0.8209500000000001
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,10,kNN,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,10,GradNorm,0.9998
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,10,UniformCE,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,10,Entropy,0.99945
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,10,Energy,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,10,MSP,0.99665
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,10,Mahalanobis,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,10,ReAct,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,10,ViM,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,10,"Max softmax (AC, DoC, ATC-MC)",0.99665
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,10,Entropy (ATC-NE),0.99945
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,10,ATC-MC rate,0.998075
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,10,ATC-NE rate,0.9985
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,10,NuclearNorm,0.7462500000000001
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,10,COT,0.6025
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,10,LabelShiftL1,0.44315
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,10,MDE,0.3097
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,10,Energy (MDE),1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,10,MaNo,0.9987
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,10,MaNo (Taylor),1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,10,Dispersion,0.8881
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,25,kNN,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,25,GradNorm,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,25,UniformCE,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,25,Entropy,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,25,Energy,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,25,MSP,0.9999
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,25,Mahalanobis,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,25,ReAct,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,25,ViM,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,25,"Max softmax (AC, DoC, ATC-MC)",0.9999
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,25,Entropy (ATC-NE),1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,25,ATC-MC rate,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,25,ATC-NE rate,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,25,NuclearNorm,0.8988499999999999
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,25,COT,0.9087
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,25,LabelShiftL1,0.7591
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,25,MDE,0.39835
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,25,Energy (MDE),1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,25,MaNo,0.99995
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,25,MaNo (Taylor),1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,25,Dispersion,0.9997
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,25,kNN,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,25,GradNorm,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,25,UniformCE,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,25,Entropy,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,25,Energy,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,25,MSP,0.99995
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,25,Mahalanobis,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,25,ReAct,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,25,ViM,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,25,"Max softmax (AC, DoC, ATC-MC)",0.99995
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,25,Entropy (ATC-NE),1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,25,ATC-MC rate,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,25,ATC-NE rate,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,25,NuclearNorm,0.90565
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,25,COT,0.8776499999999999
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,25,LabelShiftL1,0.70995
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,25,MDE,0.3499
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,25,Energy (MDE),1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,25,MaNo,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,25,MaNo (Taylor),1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,25,Dispersion,0.9998
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,100,kNN,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,100,GradNorm,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,100,UniformCE,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,100,Entropy,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,100,Energy,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,100,MSP,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,100,Mahalanobis,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,100,ReAct,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,100,ViM,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,100,"Max softmax (AC, DoC, ATC-MC)",1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,100,Entropy (ATC-NE),1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,100,ATC-MC rate,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,100,ATC-NE rate,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,100,NuclearNorm,0.99975
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,100,COT,0.9981
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,100,LabelShiftL1,0.9563
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,100,MDE,0.4801500000000001
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,100,Energy (MDE),1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,100,MaNo,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,100,MaNo (Taylor),1.0
+CCT,vit,0.9999988769963136,1.0,OoD Test,batch,100,Dispersion,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,100,kNN,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,100,GradNorm,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,100,UniformCE,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,100,Entropy,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,100,Energy,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,100,MSP,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,100,Mahalanobis,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,100,ReAct,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,100,ViM,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,100,"Max softmax (AC, DoC, ATC-MC)",1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,100,Entropy (ATC-NE),1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,100,ATC-MC rate,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,100,ATC-NE rate,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,100,NuclearNorm,0.9998
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,100,COT,0.99835
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,100,LabelShiftL1,0.9667
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,100,MDE,0.3988
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,100,Energy (MDE),1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,100,MaNo,1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,100,MaNo (Taylor),1.0
+CCT,vit,0.9999988769963136,1.0,OoD Val,batch,100,Dispersion,1.0
+OfficeHome,resnet,0.9999998890037932,1.0,Art,sample,1,kNN,0.5598090277777777
+OfficeHome,resnet,0.9999998890037932,1.0,Art,sample,1,GradNorm,0.5654417438271604
+OfficeHome,resnet,0.9999998890037932,1.0,Art,sample,1,UniformCE,0.6138792438271604
+OfficeHome,resnet,0.9999998890037932,1.0,Art,sample,1,Entropy,0.5993441358024691
+OfficeHome,resnet,0.9999998890037932,1.0,Art,sample,1,Energy,0.6094425154320987
+OfficeHome,resnet,0.9999998890037932,1.0,Art,sample,1,MSP,0.5772087191358025
+OfficeHome,resnet,0.9999998890037932,1.0,Art,sample,1,Mahalanobis,0.5091145833333334
+OfficeHome,resnet,0.9999998890037932,1.0,Art,sample,1,ReAct,0.5828125
+OfficeHome,resnet,0.9999998890037932,1.0,Art,sample,1,ViM,0.6140528549382717
+OfficeHome,resnet,0.9999998890037932,1.0,Art,sample,1,"Max softmax (AC, DoC, ATC-MC)",0.5771556712962963
+OfficeHome,resnet,0.9999998890037932,1.0,Art,sample,1,Entropy (ATC-NE),0.5993344907407407
+OfficeHome,resnet,0.9999998890037932,1.0,Art,sample,1,Energy (MDE),0.6094425154320987
+OfficeHome,resnet,0.9999998890037932,1.0,Art,sample,1,MaNo,0.5811053240740741
+OfficeHome,resnet,0.9999998890037932,1.0,Art,sample,1,MaNo (Taylor),0.4969714506172839
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,sample,1,kNN,0.6913687414266119
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,sample,1,GradNorm,0.4128193587105624
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,sample,1,UniformCE,0.4377893518518518
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,sample,1,Entropy,0.4787755058299039
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,sample,1,Energy,0.5421757115912208
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,sample,1,MSP,0.4887340320644718
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,sample,1,Mahalanobis,0.7363790294924553
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,sample,1,ReAct,0.5774819958847737
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,sample,1,ViM,0.6050775891632374
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,sample,1,"Max softmax (AC, DoC, ATC-MC)",0.4886777692043896
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,sample,1,Entropy (ATC-NE),0.4787915809327846
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,sample,1,Energy (MDE),0.5421542781207133
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,sample,1,MaNo,0.4882223079561042
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,sample,1,MaNo (Taylor),0.6429344564471879
+OfficeHome,resnet,0.9999998890037932,1.0,Product,sample,1,kNN,0.4753836591220851
+OfficeHome,resnet,0.9999998890037932,1.0,Product,sample,1,GradNorm,0.546076603223594
+OfficeHome,resnet,0.9999998890037932,1.0,Product,sample,1,UniformCE,0.4991480195473251
+OfficeHome,resnet,0.9999998890037932,1.0,Product,sample,1,Entropy,0.5116115826474623
+OfficeHome,resnet,0.9999998890037932,1.0,Product,sample,1,Energy,0.4711880572702331
+OfficeHome,resnet,0.9999998890037932,1.0,Product,sample,1,MSP,0.5088922110768176
+OfficeHome,resnet,0.9999998890037932,1.0,Product,sample,1,Mahalanobis,0.5483539094650206
+OfficeHome,resnet,0.9999998890037932,1.0,Product,sample,1,ReAct,0.4378161436899864
+OfficeHome,resnet,0.9999998890037932,1.0,Product,sample,1,ViM,0.4807420267489712
+OfficeHome,resnet,0.9999998890037932,1.0,Product,sample,1,"Max softmax (AC, DoC, ATC-MC)",0.5087689686213992
+OfficeHome,resnet,0.9999998890037932,1.0,Product,sample,1,Entropy (ATC-NE),0.5116330161179699
+OfficeHome,resnet,0.9999998890037932,1.0,Product,sample,1,Energy (MDE),0.4711880572702332
+OfficeHome,resnet,0.9999998890037932,1.0,Product,sample,1,MaNo,0.5090127743484225
+OfficeHome,resnet,0.9999998890037932,1.0,Product,sample,1,MaNo (Taylor),0.5278367198216736
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,10,kNN,0.6394500000000001
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,10,GradNorm,0.6698
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,10,UniformCE,0.8131999999999999
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,10,Entropy,0.80695
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,10,Energy,0.83545
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,10,MSP,0.7559999999999999
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,10,Mahalanobis,0.5440499999999999
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,10,ReAct,0.764
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,10,ViM,0.8439500000000001
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,10,"Max softmax (AC, DoC, ATC-MC)",0.7560000000000001
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,10,Entropy (ATC-NE),0.80695
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,10,ATC-MC rate,0.7756749999999999
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,10,ATC-NE rate,0.76705
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,10,NuclearNorm,0.7847999999999999
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,10,COT,0.46785
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,10,LabelShiftL1,0.2460999999999999
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,10,MDE,0.69595
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,10,Energy (MDE),0.83545
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,10,MaNo,0.79715
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,10,MaNo (Taylor),0.45835
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,10,Dispersion,0.5397000000000001
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,10,kNN,0.9519
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,10,GradNorm,0.17915
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,10,UniformCE,0.2917499999999999
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,10,Entropy,0.41115
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,10,Energy,0.6379
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,10,MSP,0.4346
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,10,Mahalanobis,0.9796
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,10,ReAct,0.7354
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,10,ViM,0.799
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,10,"Max softmax (AC, DoC, ATC-MC)",0.4344
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,10,Entropy (ATC-NE),0.41115
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,10,ATC-MC rate,0.4664
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,10,ATC-NE rate,0.3919749999999999
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,10,NuclearNorm,0.51995
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,10,COT,0.64435
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,10,LabelShiftL1,0.743
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,10,MDE,0.4862
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,10,Energy (MDE),0.63785
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,10,MaNo,0.4766500000000001
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,10,MaNo (Taylor),0.91175
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,10,Dispersion,0.1297
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,10,kNN,0.49995
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,10,GradNorm,0.5882499999999999
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,10,UniformCE,0.4629999999999999
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,10,Entropy,0.5207999999999999
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,10,Energy,0.4030999999999999
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,10,MSP,0.54055
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,10,Mahalanobis,0.6708500000000001
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,10,ReAct,0.27615
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,10,ViM,0.44105
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,10,"Max softmax (AC, DoC, ATC-MC)",0.540575
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,10,Entropy (ATC-NE),0.5207499999999999
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,10,ATC-MC rate,0.5302250000000001
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,10,ATC-NE rate,0.502425
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,10,NuclearNorm,0.5318999999999999
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,10,COT,0.6026
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,10,LabelShiftL1,0.5492
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,10,MDE,0.495
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,10,Energy (MDE),0.4030999999999999
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,10,MaNo,0.5427
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,10,MaNo (Taylor),0.7262000000000001
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,10,Dispersion,0.4492
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,25,kNN,0.72095
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,25,GradNorm,0.75895
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,25,UniformCE,0.92015
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,25,Entropy,0.9038
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,25,Energy,0.95885
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,25,MSP,0.8403999999999999
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,25,Mahalanobis,0.5572000000000001
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,25,ReAct,0.90595
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,25,ViM,0.9615
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,25,"Max softmax (AC, DoC, ATC-MC)",0.84035
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,25,Entropy (ATC-NE),0.9038
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,25,ATC-MC rate,0.864875
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,25,ATC-NE rate,0.8474499999999999
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,25,NuclearNorm,0.8733
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,25,COT,0.366
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,25,LabelShiftL1,0.2915999999999999
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,25,MDE,0.6474500000000001
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,25,Energy (MDE),0.95885
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,25,MaNo,0.8671000000000001
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,25,MaNo (Taylor),0.40605
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,25,Dispersion,0.6476000000000001
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,25,kNN,0.9944
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,25,GradNorm,0.06815
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,25,UniformCE,0.19885
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,25,Entropy,0.3587499999999999
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,25,Energy,0.6895000000000001
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,25,MSP,0.4111
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,25,Mahalanobis,0.99845
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,25,ReAct,0.8561
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,25,ViM,0.9195
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,25,"Max softmax (AC, DoC, ATC-MC)",0.4112
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,25,Entropy (ATC-NE),0.3587999999999999
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,25,ATC-MC rate,0.4660499999999999
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,25,ATC-NE rate,0.34965
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,25,NuclearNorm,0.6376000000000001
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,25,COT,0.62585
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,25,LabelShiftL1,0.92515
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,25,MDE,0.35805
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,25,Energy (MDE),0.6895000000000001
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,25,MaNo,0.4314
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,25,MaNo (Taylor),0.98205
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,25,Dispersion,0.08245
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,25,kNN,0.4116
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,25,GradNorm,0.7237
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,25,UniformCE,0.5352500000000001
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,25,Entropy,0.5434
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,25,Energy,0.4157499999999999
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,25,MSP,0.5327500000000001
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,25,Mahalanobis,0.6743
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,25,ReAct,0.1846
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,25,ViM,0.4419
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,25,"Max softmax (AC, DoC, ATC-MC)",0.53275
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,25,Entropy (ATC-NE),0.5433
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,25,ATC-MC rate,0.5570749999999999
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,25,ATC-NE rate,0.515375
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,25,NuclearNorm,0.5797
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,25,COT,0.3631999999999999
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,25,LabelShiftL1,0.63745
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,25,MDE,0.3616499999999999
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,25,Energy (MDE),0.41585
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,25,MaNo,0.5411500000000001
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,25,MaNo (Taylor),0.81665
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,25,Dispersion,0.5591999999999999
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,100,kNN,0.94875
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,100,GradNorm,0.9574
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,100,UniformCE,0.9996
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,100,Entropy,0.99975
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,100,Energy,0.99965
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,100,MSP,0.99385
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,100,Mahalanobis,0.7336000000000001
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,100,ReAct,0.99375
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,100,ViM,0.99965
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,100,"Max softmax (AC, DoC, ATC-MC)",0.99385
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,100,Entropy (ATC-NE),0.99975
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,100,ATC-MC rate,0.997
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,100,ATC-NE rate,0.995825
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,100,NuclearNorm,0.9995
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,100,COT,0.9051
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,100,LabelShiftL1,0.8102999999999999
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,100,MDE,0.8018500000000001
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,100,Energy (MDE),0.99965
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,100,MaNo,0.99765
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,100,MaNo (Taylor),0.3947
+OfficeHome,resnet,0.9999998890037932,1.0,Art,batch,100,Dispersion,0.6231000000000002
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,100,kNN,1.0
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,100,GradNorm,0.00025
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,100,UniformCE,0.05365
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,100,Entropy,0.28615
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,100,Energy,0.9245
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,100,MSP,0.35975
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,100,Mahalanobis,1.0
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,100,ReAct,0.99145
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,100,ViM,0.99915
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,100,"Max softmax (AC, DoC, ATC-MC)",0.3599
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,100,Entropy (ATC-NE),0.28615
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,100,ATC-MC rate,0.50385
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,100,ATC-NE rate,0.2276
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,100,NuclearNorm,0.9957
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,100,COT,0.9944
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,100,LabelShiftL1,1.0
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,100,MDE,0.17695
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,100,Energy (MDE),0.9245
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,100,MaNo,0.4599499999999999
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,100,MaNo (Taylor),1.0
+OfficeHome,resnet,0.9999998890037932,1.0,Clipart,batch,100,Dispersion,0.0068
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,100,kNN,0.4689
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,100,GradNorm,0.8428499999999999
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,100,UniformCE,0.56645
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,100,Entropy,0.6228000000000001
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,100,Energy,0.40965
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,100,MSP,0.58845
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,100,Mahalanobis,0.9061
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,100,ReAct,0.05025
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,100,ViM,0.5126000000000001
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,100,"Max softmax (AC, DoC, ATC-MC)",0.5885
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,100,Entropy (ATC-NE),0.6228500000000001
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,100,ATC-MC rate,0.627275
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,100,ATC-NE rate,0.524
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,100,NuclearNorm,0.7964
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,100,COT,0.4357
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,100,LabelShiftL1,0.90285
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,100,MDE,0.11855
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,100,Energy (MDE),0.4097
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,100,MaNo,0.6248
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,100,MaNo (Taylor),0.99225
+OfficeHome,resnet,0.9999998890037932,1.0,Product,batch,100,Dispersion,0.3997499999999999
+OfficeHome,vit,0.9999998360314474,1.0,Art,sample,1,kNN,0.7142746913580247
+OfficeHome,vit,0.9999998360314474,1.0,Art,sample,1,GradNorm,0.6688175154320988
+OfficeHome,vit,0.9999998360314474,1.0,Art,sample,1,UniformCE,0.6772858796296297
+OfficeHome,vit,0.9999998360314474,1.0,Art,sample,1,Entropy,0.659104938271605
+OfficeHome,vit,0.9999998360314474,1.0,Art,sample,1,Energy,0.6760127314814814
+OfficeHome,vit,0.9999998360314474,1.0,Art,sample,1,MSP,0.6438464506172841
+OfficeHome,vit,0.9999998360314474,1.0,Art,sample,1,Mahalanobis,0.7274016203703704
+OfficeHome,vit,0.9999998360314474,1.0,Art,sample,1,ReAct,0.676880787037037
+OfficeHome,vit,0.9999998360314474,1.0,Art,sample,1,ViM,0.7187789351851852
+OfficeHome,vit,0.9999998360314474,1.0,Art,sample,1,"Max softmax (AC, DoC, ATC-MC)",0.6438368055555557
+OfficeHome,vit,0.9999998360314474,1.0,Art,sample,1,Entropy (ATC-NE),0.6591724537037038
+OfficeHome,vit,0.9999998360314474,1.0,Art,sample,1,Energy (MDE),0.6759741512345678
+OfficeHome,vit,0.9999998360314474,1.0,Art,sample,1,MaNo,0.6446952160493826
+OfficeHome,vit,0.9999998360314474,1.0,Art,sample,1,MaNo (Taylor),0.6674479166666666
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,sample,1,kNN,0.7012710048010973
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,sample,1,GradNorm,0.6800786608367627
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,sample,1,UniformCE,0.6873178155006859
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,sample,1,Entropy,0.6702835648148149
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,sample,1,Energy,0.6866212277091907
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,sample,1,MSP,0.6585165895061729
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,sample,1,Mahalanobis,0.6805984224965707
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,sample,1,ReAct,0.6890164180384089
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,sample,1,ViM,0.6877625600137174
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,sample,1,"Max softmax (AC, DoC, ATC-MC)",0.6583933470507544
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,sample,1,Entropy (ATC-NE),0.6703317901234568
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,sample,1,Energy (MDE),0.6866265860768176
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,sample,1,MaNo,0.6589023919753088
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,sample,1,MaNo (Taylor),0.6793820730452675
+OfficeHome,vit,0.9999998360314474,1.0,Product,sample,1,kNN,0.5632019461591221
+OfficeHome,vit,0.9999998360314474,1.0,Product,sample,1,GradNorm,0.5440082733196159
+OfficeHome,vit,0.9999998360314474,1.0,Product,sample,1,UniformCE,0.5569540895061729
+OfficeHome,vit,0.9999998360314474,1.0,Product,sample,1,Entropy,0.5516868141289438
+OfficeHome,vit,0.9999998360314474,1.0,Product,sample,1,Energy,0.5566004372427984
+OfficeHome,vit,0.9999998360314474,1.0,Product,sample,1,MSP,0.5473090277777779
+OfficeHome,vit,0.9999998360314474,1.0,Product,sample,1,Mahalanobis,0.5415862911522634
+OfficeHome,vit,0.9999998360314474,1.0,Product,sample,1,ReAct,0.556241426611797
+OfficeHome,vit,0.9999998360314474,1.0,Product,sample,1,ViM,0.5481395747599451
+OfficeHome,vit,0.9999998360314474,1.0,Product,sample,1,"Max softmax (AC, DoC, ATC-MC)",0.5478502229080933
+OfficeHome,vit,0.9999998360314474,1.0,Product,sample,1,Entropy (ATC-NE),0.5517511145404664
+OfficeHome,vit,0.9999998360314474,1.0,Product,sample,1,Energy (MDE),0.5565361368312758
+OfficeHome,vit,0.9999998360314474,1.0,Product,sample,1,MaNo,0.5470625428669411
+OfficeHome,vit,0.9999998360314474,1.0,Product,sample,1,MaNo (Taylor),0.5555019718792866
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,10,kNN,0.95195
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,10,GradNorm,0.9215
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,10,UniformCE,0.9176
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,10,Entropy,0.8998499999999999
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,10,Energy,0.9157
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,10,MSP,0.8531
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,10,Mahalanobis,0.9692
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,10,ReAct,0.9147
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,10,ViM,0.96505
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,10,"Max softmax (AC, DoC, ATC-MC)",0.8531249999999999
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,10,Entropy (ATC-NE),0.8998499999999999
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,10,ATC-MC rate,0.81275
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,10,ATC-NE rate,0.8609500000000001
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,10,NuclearNorm,0.86245
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,10,COT,0.48845
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,10,LabelShiftL1,0.12505
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,10,MDE,0.6803
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,10,Energy (MDE),0.91565
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,10,MaNo,0.8499
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,10,MaNo (Taylor),0.8419
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,10,Dispersion,0.6007
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,10,kNN,0.94925
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,10,GradNorm,0.91175
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,10,UniformCE,0.9391
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,10,Entropy,0.89445
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,10,Energy,0.9386
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,10,MSP,0.857
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,10,Mahalanobis,0.9071
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,10,ReAct,0.94155
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,10,ViM,0.93045
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,10,"Max softmax (AC, DoC, ATC-MC)",0.857075
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,10,Entropy (ATC-NE),0.89445
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,10,ATC-MC rate,0.815075
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,10,ATC-NE rate,0.8643749999999999
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,10,NuclearNorm,0.8935500000000001
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,10,COT,0.6941499999999999
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,10,LabelShiftL1,0.2090499999999999
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,10,MDE,0.78555
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,10,Energy (MDE),0.9385
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,10,MaNo,0.8765999999999999
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,10,MaNo (Taylor),0.9193
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,10,Dispersion,0.719
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,10,kNN,0.7141000000000001
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,10,GradNorm,0.6722000000000001
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,10,UniformCE,0.6977
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,10,Entropy,0.6726499999999999
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,10,Energy,0.6988
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,10,MSP,0.6576000000000001
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,10,Mahalanobis,0.59815
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,10,ReAct,0.69555
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,10,ViM,0.6456000000000001
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,10,"Max softmax (AC, DoC, ATC-MC)",0.657625
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,10,Entropy (ATC-NE),0.6726499999999999
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,10,ATC-MC rate,0.66705
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,10,ATC-NE rate,0.6358249999999999
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,10,NuclearNorm,0.6242
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,10,COT,0.5746
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,10,LabelShiftL1,0.38405
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,10,MDE,0.5857000000000001
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,10,Energy (MDE),0.6988999999999999
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,10,MaNo,0.67045
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,10,MaNo (Taylor),0.6991999999999999
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,10,Dispersion,0.5345
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,25,kNN,0.9934
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,25,GradNorm,0.98645
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,25,UniformCE,0.98965
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,25,Entropy,0.9799
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,25,Energy,0.98955
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,25,MSP,0.95825
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,25,Mahalanobis,0.99755
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,25,ReAct,0.98945
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,25,ViM,0.99635
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,25,"Max softmax (AC, DoC, ATC-MC)",0.95825
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,25,Entropy (ATC-NE),0.9799
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,25,ATC-MC rate,0.929025
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,25,ATC-NE rate,0.9674
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,25,NuclearNorm,0.96325
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,25,COT,0.5287000000000001
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,25,LabelShiftL1,0.17545
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,25,MDE,0.8607499999999999
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,25,Energy (MDE),0.98955
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,25,MaNo,0.9534
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,25,MaNo (Taylor),0.95805
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,25,Dispersion,0.8600500000000001
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,25,kNN,0.99415
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,25,GradNorm,0.97895
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,25,UniformCE,0.9933
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,25,Entropy,0.976
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,25,Energy,0.993
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,25,MSP,0.958
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,25,Mahalanobis,0.9844
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,25,ReAct,0.9933
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,25,ViM,0.99025
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,25,"Max softmax (AC, DoC, ATC-MC)",0.958
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,25,Entropy (ATC-NE),0.976
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,25,ATC-MC rate,0.939625
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,25,ATC-NE rate,0.9648
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,25,NuclearNorm,0.98335
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,25,COT,0.7750499999999999
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,25,LabelShiftL1,0.3087
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,25,MDE,0.93355
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,25,Energy (MDE),0.993
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,25,MaNo,0.96515
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,25,MaNo (Taylor),0.9889
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,25,Dispersion,0.92455
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,25,kNN,0.7739999999999999
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,25,GradNorm,0.6536
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,25,UniformCE,0.74235
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,25,Entropy,0.65965
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,25,Energy,0.7441
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,25,MSP,0.6467499999999999
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,25,Mahalanobis,0.63425
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,25,ReAct,0.7419999999999999
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,25,ViM,0.6874
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,25,"Max softmax (AC, DoC, ATC-MC)",0.646725
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,25,Entropy (ATC-NE),0.6596
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,25,ATC-MC rate,0.660525
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,25,ATC-NE rate,0.6596000000000001
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,25,NuclearNorm,0.6751999999999998
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,25,COT,0.49105
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,25,LabelShiftL1,0.54345
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,25,MDE,0.7194000000000002
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,25,Energy (MDE),0.74405
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,25,MaNo,0.6845
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,25,MaNo (Taylor),0.74855
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,25,Dispersion,0.6724
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,100,kNN,1.0
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,100,GradNorm,1.0
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,100,UniformCE,1.0
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,100,Entropy,1.0
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,100,Energy,1.0
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,100,MSP,1.0
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,100,Mahalanobis,1.0
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,100,ReAct,1.0
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,100,ViM,1.0
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,100,"Max softmax (AC, DoC, ATC-MC)",1.0
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,100,Entropy (ATC-NE),1.0
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,100,ATC-MC rate,0.999475
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,100,ATC-NE rate,1.0
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,100,NuclearNorm,0.9998
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,100,COT,0.97885
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,100,LabelShiftL1,0.50975
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,100,MDE,0.99875
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,100,Energy (MDE),1.0
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,100,MaNo,0.99995
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,100,MaNo (Taylor),1.0
+OfficeHome,vit,0.9999998360314474,1.0,Art,batch,100,Dispersion,0.99995
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,100,kNN,1.0
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,100,GradNorm,1.0
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,100,UniformCE,1.0
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,100,Entropy,1.0
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,100,Energy,1.0
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,100,MSP,0.99955
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,100,Mahalanobis,1.0
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,100,ReAct,1.0
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,100,ViM,1.0
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,100,"Max softmax (AC, DoC, ATC-MC)",0.99955
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,100,Entropy (ATC-NE),1.0
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,100,ATC-MC rate,0.9977
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,100,ATC-NE rate,0.999675
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,100,NuclearNorm,1.0
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,100,COT,0.9992
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,100,LabelShiftL1,0.96665
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,100,MDE,0.99935
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,100,Energy (MDE),1.0
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,100,MaNo,0.99985
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,100,MaNo (Taylor),1.0
+OfficeHome,vit,0.9999998360314474,1.0,Clipart,batch,100,Dispersion,1.0
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,100,kNN,0.9758
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,100,GradNorm,0.88505
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,100,UniformCE,0.95555
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,100,Entropy,0.88945
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,100,Energy,0.9552500000000002
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,100,MSP,0.8449000000000001
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,100,Mahalanobis,0.8411
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,100,ReAct,0.95195
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,100,ViM,0.896
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,100,"Max softmax (AC, DoC, ATC-MC)",0.8449249999999999
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,100,Entropy (ATC-NE),0.88945
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,100,ATC-MC rate,0.863775
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,100,ATC-NE rate,0.8774250000000001
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,100,NuclearNorm,0.8797499999999999
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,100,COT,0.6266
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,100,LabelShiftL1,0.67865
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,100,MDE,0.89285
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,100,Energy (MDE),0.9553
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,100,MaNo,0.89815
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,100,MaNo (Taylor),0.95655
+OfficeHome,vit,0.9999998360314474,1.0,Product,batch,100,Dispersion,0.78305
+Office31,resnet,0.9999997989650188,1.0,dslr,sample,1,kNN,0.9014616935483872
+Office31,resnet,0.9999997989650188,1.0,dslr,sample,1,GradNorm,0.6178768382352942
+Office31,resnet,0.9999997989650188,1.0,dslr,sample,1,UniformCE,0.7888030716318786
+Office31,resnet,0.9999997989650188,1.0,dslr,sample,1,Entropy,0.8118625474383301
+Office31,resnet,0.9999997989650188,1.0,dslr,sample,1,Energy,0.821565168406072
+Office31,resnet,0.9999997989650188,1.0,dslr,sample,1,MSP,0.8084492113377608
+Office31,resnet,0.9999997989650188,1.0,dslr,sample,1,Mahalanobis,0.8982225450664136
+Office31,resnet,0.9999997989650188,1.0,dslr,sample,1,ReAct,0.8481009843453511
+Office31,resnet,0.9999997989650188,1.0,dslr,sample,1,ViM,0.9369663187855788
+Office31,resnet,0.9999997989650188,1.0,dslr,sample,1,"Max softmax (AC, DoC, ATC-MC)",0.8030531012808348
+Office31,resnet,0.9999997989650188,1.0,dslr,sample,1,Entropy (ATC-NE),0.811936669829222
+Office31,resnet,0.9999997989650188,1.0,dslr,sample,1,Energy (MDE),0.8215503439278937
+Office31,resnet,0.9999997989650188,1.0,dslr,sample,1,MaNo,0.8086233989563567
+Office31,resnet,0.9999997989650188,1.0,dslr,sample,1,MaNo (Taylor),0.460737369544592
+Office31,resnet,0.9999997989650188,1.0,webcam,sample,1,kNN,0.8779918217286915
+Office31,resnet,0.9999997989650188,1.0,webcam,sample,1,GradNorm,0.7132165366146459
+Office31,resnet,0.9999997989650188,1.0,webcam,sample,1,UniformCE,0.8384416266506602
+Office31,resnet,0.9999997989650188,1.0,webcam,sample,1,Entropy,0.8316326530612246
+Office31,resnet,0.9999997989650188,1.0,webcam,sample,1,Energy,0.8551217361944777
+Office31,resnet,0.9999997989650188,1.0,webcam,sample,1,MSP,0.8258389293217286
+Office31,resnet,0.9999997989650188,1.0,webcam,sample,1,Mahalanobis,0.8431310024009603
+Office31,resnet,0.9999997989650188,1.0,webcam,sample,1,ReAct,0.8661230117046819
+Office31,resnet,0.9999997989650188,1.0,webcam,sample,1,ViM,0.9270520708283312
+Office31,resnet,0.9999997989650188,1.0,webcam,sample,1,"Max softmax (AC, DoC, ATC-MC)",0.8192714585834333
+Office31,resnet,0.9999997989650188,1.0,webcam,sample,1,Entropy (ATC-NE),0.8316701680672269
+Office31,resnet,0.9999997989650188,1.0,webcam,sample,1,Energy (MDE),0.855093599939976
+Office31,resnet,0.9999997989650188,1.0,webcam,sample,1,MaNo,0.8266572253901562
+Office31,resnet,0.9999997989650188,1.0,webcam,sample,1,MaNo (Taylor),0.3419445903361344
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,10,kNN,1.0
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,10,GradNorm,0.8163
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,10,UniformCE,0.99455
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,10,Entropy,0.9808
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,10,Energy,0.99845
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,10,MSP,0.95445
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,10,Mahalanobis,0.9987
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,10,ReAct,0.99955
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,10,ViM,1.0
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,10,"Max softmax (AC, DoC, ATC-MC)",0.95445
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,10,Entropy (ATC-NE),0.9808
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,10,ATC-MC rate,0.9868
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,10,ATC-NE rate,0.984
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,10,NuclearNorm,0.9541
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,10,COT,0.7178
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,10,LabelShiftL1,0.56265
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,10,MDE,0.94555
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,10,Energy (MDE),0.99845
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,10,MaNo,0.98395
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,10,MaNo (Taylor),0.4389
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,10,Dispersion,0.9832
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,10,kNN,1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,10,GradNorm,0.9646
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,10,UniformCE,0.9998
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,10,Entropy,0.98605
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,10,Energy,0.99985
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,10,MSP,0.96895
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,10,Mahalanobis,0.9866
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,10,ReAct,0.9999
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,10,ViM,1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,10,"Max softmax (AC, DoC, ATC-MC)",0.96895
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,10,Entropy (ATC-NE),0.98605
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,10,ATC-MC rate,0.989125
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,10,ATC-NE rate,0.990675
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,10,NuclearNorm,0.96695
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,10,COT,0.7386499999999999
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,10,LabelShiftL1,0.3953
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,10,MDE,0.97725
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,10,Energy (MDE),0.99985
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,10,MaNo,0.98535
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,10,MaNo (Taylor),0.10585
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,10,Dispersion,0.99695
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,25,kNN,1.0
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,25,GradNorm,0.93065
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,25,UniformCE,1.0
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,25,Entropy,0.9997
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,25,Energy,1.0
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,25,MSP,0.9969
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,25,Mahalanobis,1.0
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,25,ReAct,1.0
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,25,ViM,1.0
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,25,"Max softmax (AC, DoC, ATC-MC)",0.9969
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,25,Entropy (ATC-NE),0.9997
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,25,ATC-MC rate,1.0
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,25,ATC-NE rate,1.0
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,25,NuclearNorm,0.9977
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,25,COT,0.9518
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,25,LabelShiftL1,0.9367
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,25,MDE,0.9984
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,25,Energy (MDE),1.0
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,25,MaNo,1.0
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,25,MaNo (Taylor),0.30915
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,25,Dispersion,1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,25,kNN,1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,25,GradNorm,0.99805
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,25,UniformCE,1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,25,Entropy,1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,25,Energy,1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,25,MSP,0.99965
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,25,Mahalanobis,1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,25,ReAct,1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,25,ViM,1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,25,"Max softmax (AC, DoC, ATC-MC)",0.99965
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,25,Entropy (ATC-NE),1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,25,ATC-MC rate,1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,25,ATC-NE rate,1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,25,NuclearNorm,0.9994
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,25,COT,0.9692
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,25,LabelShiftL1,0.89845
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,25,MDE,1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,25,Energy (MDE),1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,25,MaNo,1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,25,MaNo (Taylor),0.0455
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,25,Dispersion,1.0
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,100,kNN,1.0
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,100,GradNorm,0.9985
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,100,UniformCE,1.0
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,100,Entropy,1.0
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,100,Energy,1.0
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,100,MSP,1.0
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,100,Mahalanobis,1.0
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,100,ReAct,1.0
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,100,ViM,1.0
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,100,"Max softmax (AC, DoC, ATC-MC)",1.0
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,100,Entropy (ATC-NE),1.0
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,100,ATC-MC rate,1.0
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,100,ATC-NE rate,1.0
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,100,NuclearNorm,1.0
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,100,COT,1.0
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,100,LabelShiftL1,1.0
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,100,MDE,1.0
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,100,Energy (MDE),1.0
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,100,MaNo,1.0
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,100,MaNo (Taylor),0.20555
+Office31,resnet,0.9999997989650188,1.0,dslr,batch,100,Dispersion,1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,100,kNN,1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,100,GradNorm,1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,100,UniformCE,1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,100,Entropy,1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,100,Energy,1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,100,MSP,1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,100,Mahalanobis,1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,100,ReAct,1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,100,ViM,1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,100,"Max softmax (AC, DoC, ATC-MC)",1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,100,Entropy (ATC-NE),1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,100,ATC-MC rate,1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,100,ATC-NE rate,1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,100,NuclearNorm,1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,100,COT,1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,100,LabelShiftL1,1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,100,MDE,1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,100,Energy (MDE),1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,100,MaNo,1.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,100,MaNo (Taylor),0.0
+Office31,resnet,0.9999997989650188,1.0,webcam,batch,100,Dispersion,1.0
+Office31,vit,0.9999997517447268,1.0,dslr,sample,1,kNN,0.637726814516129
+Office31,vit,0.9999997517447268,1.0,dslr,sample,1,GradNorm,0.6758553723908919
+Office31,vit,0.9999997517447268,1.0,dslr,sample,1,UniformCE,0.7009013282732448
+Office31,vit,0.9999997517447268,1.0,dslr,sample,1,Entropy,0.5383286883301708
+Office31,vit,0.9999997517447268,1.0,dslr,sample,1,Energy,0.6877742528462998
+Office31,vit,0.9999997517447268,1.0,dslr,sample,1,MSP,0.5292746382827325
+Office31,vit,0.9999997517447268,1.0,dslr,sample,1,Mahalanobis,0.9597515417457304
+Office31,vit,0.9999997517447268,1.0,dslr,sample,1,ReAct,0.6585922675521821
+Office31,vit,0.9999997517447268,1.0,dslr,sample,1,ViM,0.9238614800759012
+Office31,vit,0.9999997517447268,1.0,dslr,sample,1,"Max softmax (AC, DoC, ATC-MC)",0.5291226873814042
+Office31,vit,0.9999997517447268,1.0,dslr,sample,1,Entropy (ATC-NE),0.5383138638519924
+Office31,vit,0.9999997517447268,1.0,dslr,sample,1,Energy (MDE),0.6878113140417458
+Office31,vit,0.9999997517447268,1.0,dslr,sample,1,MaNo,0.5292042220113852
+Office31,vit,0.9999997517447268,1.0,dslr,sample,1,MaNo (Taylor),0.4486702443074004
+Office31,vit,0.9999997517447268,1.0,webcam,sample,1,kNN,0.7343703106242496
+Office31,vit,0.9999997517447268,1.0,webcam,sample,1,GradNorm,0.6792373199279712
+Office31,vit,0.9999997517447268,1.0,webcam,sample,1,UniformCE,0.7777611044417768
+Office31,vit,0.9999997517447268,1.0,webcam,sample,1,Entropy,0.6399403511404561
+Office31,vit,0.9999997517447268,1.0,webcam,sample,1,Energy,0.7774281587635055
+Office31,vit,0.9999997517447268,1.0,webcam,sample,1,MSP,0.6239636479591838
+Office31,vit,0.9999997517447268,1.0,webcam,sample,1,Mahalanobis,0.9102406587635056
+Office31,vit,0.9999997517447268,1.0,webcam,sample,1,ReAct,0.7663518532412965
+Office31,vit,0.9999997517447268,1.0,webcam,sample,1,ViM,0.9068502400960384
+Office31,vit,0.9999997517447268,1.0,webcam,sample,1,"Max softmax (AC, DoC, ATC-MC)",0.6235298807022809
+Office31,vit,0.9999997517447268,1.0,webcam,sample,1,Entropy (ATC-NE),0.6399778661464586
+Office31,vit,0.9999997517447268,1.0,webcam,sample,1,Energy (MDE),0.7774703631452581
+Office31,vit,0.9999997517447268,1.0,webcam,sample,1,MaNo,0.6247842887154862
+Office31,vit,0.9999997517447268,1.0,webcam,sample,1,MaNo (Taylor),0.6126059798919568
+Office31,vit,0.9999997517447268,1.0,dslr,batch,10,kNN,0.904
+Office31,vit,0.9999997517447268,1.0,dslr,batch,10,GradNorm,0.8803000000000001
+Office31,vit,0.9999997517447268,1.0,dslr,batch,10,UniformCE,0.9438
+Office31,vit,0.9999997517447268,1.0,dslr,batch,10,Entropy,0.5827
+Office31,vit,0.9999997517447268,1.0,dslr,batch,10,Energy,0.93065
+Office31,vit,0.9999997517447268,1.0,dslr,batch,10,MSP,0.5348
+Office31,vit,0.9999997517447268,1.0,dslr,batch,10,Mahalanobis,1.0
+Office31,vit,0.9999997517447268,1.0,dslr,batch,10,ReAct,0.8905000000000001
+Office31,vit,0.9999997517447268,1.0,dslr,batch,10,ViM,1.0
+Office31,vit,0.9999997517447268,1.0,dslr,batch,10,"Max softmax (AC, DoC, ATC-MC)",0.53495
+Office31,vit,0.9999997517447268,1.0,dslr,batch,10,Entropy (ATC-NE),0.5826500000000001
+Office31,vit,0.9999997517447268,1.0,dslr,batch,10,ATC-MC rate,0.585875
+Office31,vit,0.9999997517447268,1.0,dslr,batch,10,ATC-NE rate,0.605775
+Office31,vit,0.9999997517447268,1.0,dslr,batch,10,NuclearNorm,0.98825
+Office31,vit,0.9999997517447268,1.0,dslr,batch,10,COT,0.94165
+Office31,vit,0.9999997517447268,1.0,dslr,batch,10,LabelShiftL1,0.9812
+Office31,vit,0.9999997517447268,1.0,dslr,batch,10,MDE,0.6965500000000001
+Office31,vit,0.9999997517447268,1.0,dslr,batch,10,Energy (MDE),0.93065
+Office31,vit,0.9999997517447268,1.0,dslr,batch,10,MaNo,0.5498
+Office31,vit,0.9999997517447268,1.0,dslr,batch,10,MaNo (Taylor),0.3748
+Office31,vit,0.9999997517447268,1.0,dslr,batch,10,Dispersion,1.0
+Office31,vit,0.9999997517447268,1.0,webcam,batch,10,kNN,0.9808
+Office31,vit,0.9999997517447268,1.0,webcam,batch,10,GradNorm,0.9164
+Office31,vit,0.9999997517447268,1.0,webcam,batch,10,UniformCE,0.98955
+Office31,vit,0.9999997517447268,1.0,webcam,batch,10,Entropy,0.8030999999999999
+Office31,vit,0.9999997517447268,1.0,webcam,batch,10,Energy,0.9884
+Office31,vit,0.9999997517447268,1.0,webcam,batch,10,MSP,0.71995
+Office31,vit,0.9999997517447268,1.0,webcam,batch,10,Mahalanobis,1.0
+Office31,vit,0.9999997517447268,1.0,webcam,batch,10,ReAct,0.98075
+Office31,vit,0.9999997517447268,1.0,webcam,batch,10,ViM,1.0
+Office31,vit,0.9999997517447268,1.0,webcam,batch,10,"Max softmax (AC, DoC, ATC-MC)",0.7199249999999999
+Office31,vit,0.9999997517447268,1.0,webcam,batch,10,Entropy (ATC-NE),0.8030499999999999
+Office31,vit,0.9999997517447268,1.0,webcam,batch,10,ATC-MC rate,0.76925
+Office31,vit,0.9999997517447268,1.0,webcam,batch,10,ATC-NE rate,0.7879750000000001
+Office31,vit,0.9999997517447268,1.0,webcam,batch,10,NuclearNorm,0.8845500000000001
+Office31,vit,0.9999997517447268,1.0,webcam,batch,10,COT,0.69805
+Office31,vit,0.9999997517447268,1.0,webcam,batch,10,LabelShiftL1,0.6306
+Office31,vit,0.9999997517447268,1.0,webcam,batch,10,MDE,0.74605
+Office31,vit,0.9999997517447268,1.0,webcam,batch,10,Energy (MDE),0.98845
+Office31,vit,0.9999997517447268,1.0,webcam,batch,10,MaNo,0.7414
+Office31,vit,0.9999997517447268,1.0,webcam,batch,10,MaNo (Taylor),0.79055
+Office31,vit,0.9999997517447268,1.0,webcam,batch,10,Dispersion,0.9822
+Office31,vit,0.9999997517447268,1.0,dslr,batch,25,kNN,0.99005
+Office31,vit,0.9999997517447268,1.0,dslr,batch,25,GradNorm,0.97195
+Office31,vit,0.9999997517447268,1.0,dslr,batch,25,UniformCE,0.9947
+Office31,vit,0.9999997517447268,1.0,dslr,batch,25,Entropy,0.6052
+Office31,vit,0.9999997517447268,1.0,dslr,batch,25,Energy,0.9902
+Office31,vit,0.9999997517447268,1.0,dslr,batch,25,MSP,0.51035
+Office31,vit,0.9999997517447268,1.0,dslr,batch,25,Mahalanobis,1.0
+Office31,vit,0.9999997517447268,1.0,dslr,batch,25,ReAct,0.96545
+Office31,vit,0.9999997517447268,1.0,dslr,batch,25,ViM,1.0
+Office31,vit,0.9999997517447268,1.0,dslr,batch,25,"Max softmax (AC, DoC, ATC-MC)",0.510275
+Office31,vit,0.9999997517447268,1.0,dslr,batch,25,Entropy (ATC-NE),0.6052
+Office31,vit,0.9999997517447268,1.0,dslr,batch,25,ATC-MC rate,0.590125
+Office31,vit,0.9999997517447268,1.0,dslr,batch,25,ATC-NE rate,0.629775
+Office31,vit,0.9999997517447268,1.0,dslr,batch,25,NuclearNorm,1.0
+Office31,vit,0.9999997517447268,1.0,dslr,batch,25,COT,1.0
+Office31,vit,0.9999997517447268,1.0,dslr,batch,25,LabelShiftL1,1.0
+Office31,vit,0.9999997517447268,1.0,dslr,batch,25,MDE,0.86455
+Office31,vit,0.9999997517447268,1.0,dslr,batch,25,Energy (MDE),0.9902
+Office31,vit,0.9999997517447268,1.0,dslr,batch,25,MaNo,0.5391
+Office31,vit,0.9999997517447268,1.0,dslr,batch,25,MaNo (Taylor),0.3066
+Office31,vit,0.9999997517447268,1.0,dslr,batch,25,Dispersion,1.0
+Office31,vit,0.9999997517447268,1.0,webcam,batch,25,kNN,0.99985
+Office31,vit,0.9999997517447268,1.0,webcam,batch,25,GradNorm,0.98605
+Office31,vit,0.9999997517447268,1.0,webcam,batch,25,UniformCE,1.0
+Office31,vit,0.9999997517447268,1.0,webcam,batch,25,Entropy,0.93935
+Office31,vit,0.9999997517447268,1.0,webcam,batch,25,Energy,1.0
+Office31,vit,0.9999997517447268,1.0,webcam,batch,25,MSP,0.8717500000000001
+Office31,vit,0.9999997517447268,1.0,webcam,batch,25,Mahalanobis,1.0
+Office31,vit,0.9999997517447268,1.0,webcam,batch,25,ReAct,1.0
+Office31,vit,0.9999997517447268,1.0,webcam,batch,25,ViM,1.0
+Office31,vit,0.9999997517447268,1.0,webcam,batch,25,"Max softmax (AC, DoC, ATC-MC)",0.871825
+Office31,vit,0.9999997517447268,1.0,webcam,batch,25,Entropy (ATC-NE),0.93935
+Office31,vit,0.9999997517447268,1.0,webcam,batch,25,ATC-MC rate,0.9586
+Office31,vit,0.9999997517447268,1.0,webcam,batch,25,ATC-NE rate,0.969025
+Office31,vit,0.9999997517447268,1.0,webcam,batch,25,NuclearNorm,0.9939
+Office31,vit,0.9999997517447268,1.0,webcam,batch,25,COT,0.9167
+Office31,vit,0.9999997517447268,1.0,webcam,batch,25,LabelShiftL1,0.9314
+Office31,vit,0.9999997517447268,1.0,webcam,batch,25,MDE,0.93595
+Office31,vit,0.9999997517447268,1.0,webcam,batch,25,Energy (MDE),1.0
+Office31,vit,0.9999997517447268,1.0,webcam,batch,25,MaNo,0.8936
+Office31,vit,0.9999997517447268,1.0,webcam,batch,25,MaNo (Taylor),0.93425
+Office31,vit,0.9999997517447268,1.0,webcam,batch,25,Dispersion,0.9986
+Office31,vit,0.9999997517447268,1.0,dslr,batch,100,kNN,1.0
+Office31,vit,0.9999997517447268,1.0,dslr,batch,100,GradNorm,1.0
+Office31,vit,0.9999997517447268,1.0,dslr,batch,100,UniformCE,1.0
+Office31,vit,0.9999997517447268,1.0,dslr,batch,100,Entropy,0.7773500000000001
+Office31,vit,0.9999997517447268,1.0,dslr,batch,100,Energy,1.0
+Office31,vit,0.9999997517447268,1.0,dslr,batch,100,MSP,0.5934
+Office31,vit,0.9999997517447268,1.0,dslr,batch,100,Mahalanobis,1.0
+Office31,vit,0.9999997517447268,1.0,dslr,batch,100,ReAct,1.0
+Office31,vit,0.9999997517447268,1.0,dslr,batch,100,ViM,1.0
+Office31,vit,0.9999997517447268,1.0,dslr,batch,100,"Max softmax (AC, DoC, ATC-MC)",0.5931000000000001
+Office31,vit,0.9999997517447268,1.0,dslr,batch,100,Entropy (ATC-NE),0.7772500000000001
+Office31,vit,0.9999997517447268,1.0,dslr,batch,100,ATC-MC rate,0.764975
+Office31,vit,0.9999997517447268,1.0,dslr,batch,100,ATC-NE rate,0.8527
+Office31,vit,0.9999997517447268,1.0,dslr,batch,100,NuclearNorm,1.0
+Office31,vit,0.9999997517447268,1.0,dslr,batch,100,COT,1.0
+Office31,vit,0.9999997517447268,1.0,dslr,batch,100,LabelShiftL1,1.0
+Office31,vit,0.9999997517447268,1.0,dslr,batch,100,MDE,0.9903
+Office31,vit,0.9999997517447268,1.0,dslr,batch,100,Energy (MDE),1.0
+Office31,vit,0.9999997517447268,1.0,dslr,batch,100,MaNo,0.6315500000000001
+Office31,vit,0.9999997517447268,1.0,dslr,batch,100,MaNo (Taylor),0.13355
+Office31,vit,0.9999997517447268,1.0,dslr,batch,100,Dispersion,1.0
+Office31,vit,0.9999997517447268,1.0,webcam,batch,100,kNN,1.0
+Office31,vit,0.9999997517447268,1.0,webcam,batch,100,GradNorm,1.0
+Office31,vit,0.9999997517447268,1.0,webcam,batch,100,UniformCE,1.0
+Office31,vit,0.9999997517447268,1.0,webcam,batch,100,Entropy,1.0
+Office31,vit,0.9999997517447268,1.0,webcam,batch,100,Energy,1.0
+Office31,vit,0.9999997517447268,1.0,webcam,batch,100,MSP,0.9943
+Office31,vit,0.9999997517447268,1.0,webcam,batch,100,Mahalanobis,1.0
+Office31,vit,0.9999997517447268,1.0,webcam,batch,100,ReAct,1.0
+Office31,vit,0.9999997517447268,1.0,webcam,batch,100,ViM,1.0
+Office31,vit,0.9999997517447268,1.0,webcam,batch,100,"Max softmax (AC, DoC, ATC-MC)",0.99435
+Office31,vit,0.9999997517447268,1.0,webcam,batch,100,Entropy (ATC-NE),1.0
+Office31,vit,0.9999997517447268,1.0,webcam,batch,100,ATC-MC rate,0.999975
+Office31,vit,0.9999997517447268,1.0,webcam,batch,100,ATC-NE rate,1.0
+Office31,vit,0.9999997517447268,1.0,webcam,batch,100,NuclearNorm,1.0
+Office31,vit,0.9999997517447268,1.0,webcam,batch,100,COT,1.0
+Office31,vit,0.9999997517447268,1.0,webcam,batch,100,LabelShiftL1,1.0
+Office31,vit,0.9999997517447268,1.0,webcam,batch,100,MDE,1.0
+Office31,vit,0.9999997517447268,1.0,webcam,batch,100,Energy (MDE),1.0
+Office31,vit,0.9999997517447268,1.0,webcam,batch,100,MaNo,0.99905
+Office31,vit,0.9999997517447268,1.0,webcam,batch,100,MaNo (Taylor),0.99995
+Office31,vit,0.9999997517447268,1.0,webcam,batch,100,Dispersion,1.0
+NICO,resnet,0.999999810932277,1.0,autumn,sample,1,kNN,0.8051221955128204
+NICO,resnet,0.999999810932277,1.0,autumn,sample,1,GradNorm,0.532691907051282
+NICO,resnet,0.999999810932277,1.0,autumn,sample,1,UniformCE,0.6330821314102564
+NICO,resnet,0.999999810932277,1.0,autumn,sample,1,Entropy,0.6841710737179487
+NICO,resnet,0.999999810932277,1.0,autumn,sample,1,Energy,0.6625897435897437
+NICO,resnet,0.999999810932277,1.0,autumn,sample,1,MSP,0.6796790865384615
+NICO,resnet,0.999999810932277,1.0,autumn,sample,1,Mahalanobis,0.7477588141025641
+NICO,resnet,0.999999810932277,1.0,autumn,sample,1,ReAct,0.7013842147435897
+NICO,resnet,0.999999810932277,1.0,autumn,sample,1,ViM,0.7244763621794872
+NICO,resnet,0.999999810932277,1.0,autumn,sample,1,"Max softmax (AC, DoC, ATC-MC)",0.6794312900641025
+NICO,resnet,0.999999810932277,1.0,autumn,sample,1,Entropy (ATC-NE),0.6841820913461538
+NICO,resnet,0.999999810932277,1.0,autumn,sample,1,Energy (MDE),0.662588141025641
+NICO,resnet,0.999999810932277,1.0,autumn,sample,1,MaNo,0.6800713141025642
+NICO,resnet,0.999999810932277,1.0,autumn,sample,1,MaNo (Taylor),0.4170685096153846
+NICO,resnet,0.999999810932277,1.0,grass,sample,1,kNN,0.8055645032051282
+NICO,resnet,0.999999810932277,1.0,grass,sample,1,GradNorm,0.5213141025641026
+NICO,resnet,0.999999810932277,1.0,grass,sample,1,UniformCE,0.5320572916666666
+NICO,resnet,0.999999810932277,1.0,grass,sample,1,Entropy,0.6475717147435897
+NICO,resnet,0.999999810932277,1.0,grass,sample,1,Energy,0.5590885416666667
+NICO,resnet,0.999999810932277,1.0,grass,sample,1,MSP,0.6476139823717948
+NICO,resnet,0.999999810932277,1.0,grass,sample,1,Mahalanobis,0.7777307692307692
+NICO,resnet,0.999999810932277,1.0,grass,sample,1,ReAct,0.6305472756410256
+NICO,resnet,0.999999810932277,1.0,grass,sample,1,ViM,0.6387071314102565
+NICO,resnet,0.999999810932277,1.0,grass,sample,1,"Max softmax (AC, DoC, ATC-MC)",0.647443108974359
+NICO,resnet,0.999999810932277,1.0,grass,sample,1,Entropy (ATC-NE),0.6475616987179487
+NICO,resnet,0.999999810932277,1.0,grass,sample,1,Energy (MDE),0.5590865384615384
+NICO,resnet,0.999999810932277,1.0,grass,sample,1,MaNo,0.6478786057692307
+NICO,resnet,0.999999810932277,1.0,grass,sample,1,MaNo (Taylor),0.331889423076923
+NICO,resnet,0.999999810932277,1.0,outdoor,sample,1,kNN,0.7540196314102564
+NICO,resnet,0.999999810932277,1.0,outdoor,sample,1,GradNorm,0.5546530448717949
+NICO,resnet,0.999999810932277,1.0,outdoor,sample,1,UniformCE,0.6136318108974359
+NICO,resnet,0.999999810932277,1.0,outdoor,sample,1,Entropy,0.6681750801282051
+NICO,resnet,0.999999810932277,1.0,outdoor,sample,1,Energy,0.6217475961538461
+NICO,resnet,0.999999810932277,1.0,outdoor,sample,1,MSP,0.6626883012820513
+NICO,resnet,0.999999810932277,1.0,outdoor,sample,1,Mahalanobis,0.7091280048076923
+NICO,resnet,0.999999810932277,1.0,outdoor,sample,1,ReAct,0.6502632211538462
+NICO,resnet,0.999999810932277,1.0,outdoor,sample,1,ViM,0.6671286057692307
+NICO,resnet,0.999999810932277,1.0,outdoor,sample,1,"Max softmax (AC, DoC, ATC-MC)",0.6635160256410255
+NICO,resnet,0.999999810932277,1.0,outdoor,sample,1,Entropy (ATC-NE),0.6682391826923078
+NICO,resnet,0.999999810932277,1.0,outdoor,sample,1,Energy (MDE),0.6217419871794871
+NICO,resnet,0.999999810932277,1.0,outdoor,sample,1,MaNo,0.663230969551282
+NICO,resnet,0.999999810932277,1.0,outdoor,sample,1,MaNo (Taylor),0.3709158653846154
+NICO,resnet,0.999999810932277,1.0,rock,sample,1,kNN,0.7450460737179487
+NICO,resnet,0.999999810932277,1.0,rock,sample,1,GradNorm,0.6086326121794872
+NICO,resnet,0.999999810932277,1.0,rock,sample,1,UniformCE,0.6457784455128205
+NICO,resnet,0.999999810932277,1.0,rock,sample,1,Entropy,0.6877207532051284
+NICO,resnet,0.999999810932277,1.0,rock,sample,1,Energy,0.6201514423076923
+NICO,resnet,0.999999810932277,1.0,rock,sample,1,MSP,0.681189903846154
+NICO,resnet,0.999999810932277,1.0,rock,sample,1,Mahalanobis,0.6938297275641025
+NICO,resnet,0.999999810932277,1.0,rock,sample,1,ReAct,0.6418441506410257
+NICO,resnet,0.999999810932277,1.0,rock,sample,1,ViM,0.66690625
+NICO,resnet,0.999999810932277,1.0,rock,sample,1,"Max softmax (AC, DoC, ATC-MC)",0.6807704326923076
+NICO,resnet,0.999999810932277,1.0,rock,sample,1,Entropy (ATC-NE),0.687700921474359
+NICO,resnet,0.999999810932277,1.0,rock,sample,1,Energy (MDE),0.6201478365384616
+NICO,resnet,0.999999810932277,1.0,rock,sample,1,MaNo,0.6819745592948718
+NICO,resnet,0.999999810932277,1.0,rock,sample,1,MaNo (Taylor),0.3367548076923077
+NICO,resnet,0.999999810932277,1.0,water,sample,1,kNN,0.7665867387820513
+NICO,resnet,0.999999810932277,1.0,water,sample,1,GradNorm,0.549845953525641
+NICO,resnet,0.999999810932277,1.0,water,sample,1,UniformCE,0.6335080128205128
+NICO,resnet,0.999999810932277,1.0,water,sample,1,Entropy,0.6762307692307693
+NICO,resnet,0.999999810932277,1.0,water,sample,1,Energy,0.6460440705128205
+NICO,resnet,0.999999810932277,1.0,water,sample,1,MSP,0.6714058493589743
+NICO,resnet,0.999999810932277,1.0,water,sample,1,Mahalanobis,0.6960370592948718
+NICO,resnet,0.999999810932277,1.0,water,sample,1,ReAct,0.6782672275641026
+NICO,resnet,0.999999810932277,1.0,water,sample,1,ViM,0.6910360576923077
+NICO,resnet,0.999999810932277,1.0,water,sample,1,"Max softmax (AC, DoC, ATC-MC)",0.6706750801282051
+NICO,resnet,0.999999810932277,1.0,water,sample,1,Entropy (ATC-NE),0.6762115384615385
+NICO,resnet,0.999999810932277,1.0,water,sample,1,Energy (MDE),0.6460436698717948
+NICO,resnet,0.999999810932277,1.0,water,sample,1,MaNo,0.6718625801282052
+NICO,resnet,0.999999810932277,1.0,water,sample,1,MaNo (Taylor),0.4244118589743589
+NICO,resnet,0.999999810932277,1.0,autumn,batch,10,kNN,0.99715
+NICO,resnet,0.999999810932277,1.0,autumn,batch,10,GradNorm,0.589
+NICO,resnet,0.999999810932277,1.0,autumn,batch,10,UniformCE,0.8861
+NICO,resnet,0.999999810932277,1.0,autumn,batch,10,Entropy,0.8834
+NICO,resnet,0.999999810932277,1.0,autumn,batch,10,Energy,0.9251
+NICO,resnet,0.999999810932277,1.0,autumn,batch,10,MSP,0.8457
+NICO,resnet,0.999999810932277,1.0,autumn,batch,10,Mahalanobis,0.93815
+NICO,resnet,0.999999810932277,1.0,autumn,batch,10,ReAct,0.95195
+NICO,resnet,0.999999810932277,1.0,autumn,batch,10,ViM,0.9756
+NICO,resnet,0.999999810932277,1.0,autumn,batch,10,"Max softmax (AC, DoC, ATC-MC)",0.845725
+NICO,resnet,0.999999810932277,1.0,autumn,batch,10,Entropy (ATC-NE),0.8834
+NICO,resnet,0.999999810932277,1.0,autumn,batch,10,ATC-MC rate,0.9017
+NICO,resnet,0.999999810932277,1.0,autumn,batch,10,ATC-NE rate,0.9055
+NICO,resnet,0.999999810932277,1.0,autumn,batch,10,NuclearNorm,0.8627
+NICO,resnet,0.999999810932277,1.0,autumn,batch,10,COT,0.74965
+NICO,resnet,0.999999810932277,1.0,autumn,batch,10,LabelShiftL1,0.4419
+NICO,resnet,0.999999810932277,1.0,autumn,batch,10,MDE,0.67645
+NICO,resnet,0.999999810932277,1.0,autumn,batch,10,Energy (MDE),0.925
+NICO,resnet,0.999999810932277,1.0,autumn,batch,10,MaNo,0.8929
+NICO,resnet,0.999999810932277,1.0,autumn,batch,10,MaNo (Taylor),0.1919
+NICO,resnet,0.999999810932277,1.0,autumn,batch,10,Dispersion,0.44505
+NICO,resnet,0.999999810932277,1.0,grass,batch,10,kNN,0.99595
+NICO,resnet,0.999999810932277,1.0,grass,batch,10,GradNorm,0.5845
+NICO,resnet,0.999999810932277,1.0,grass,batch,10,UniformCE,0.6218
+NICO,resnet,0.999999810932277,1.0,grass,batch,10,Entropy,0.80425
+NICO,resnet,0.999999810932277,1.0,grass,batch,10,Energy,0.6591499999999999
+NICO,resnet,0.999999810932277,1.0,grass,batch,10,MSP,0.76475
+NICO,resnet,0.999999810932277,1.0,grass,batch,10,Mahalanobis,0.95465
+NICO,resnet,0.999999810932277,1.0,grass,batch,10,ReAct,0.8249500000000001
+NICO,resnet,0.999999810932277,1.0,grass,batch,10,ViM,0.8459500000000001
+NICO,resnet,0.999999810932277,1.0,grass,batch,10,"Max softmax (AC, DoC, ATC-MC)",0.764725
+NICO,resnet,0.999999810932277,1.0,grass,batch,10,Entropy (ATC-NE),0.80425
+NICO,resnet,0.999999810932277,1.0,grass,batch,10,ATC-MC rate,0.82285
+NICO,resnet,0.999999810932277,1.0,grass,batch,10,ATC-NE rate,0.8216000000000001
+NICO,resnet,0.999999810932277,1.0,grass,batch,10,NuclearNorm,0.8353
+NICO,resnet,0.999999810932277,1.0,grass,batch,10,COT,0.82055
+NICO,resnet,0.999999810932277,1.0,grass,batch,10,LabelShiftL1,0.62885
+NICO,resnet,0.999999810932277,1.0,grass,batch,10,MDE,0.47815
+NICO,resnet,0.999999810932277,1.0,grass,batch,10,Energy (MDE),0.6591
+NICO,resnet,0.999999810932277,1.0,grass,batch,10,MaNo,0.81415
+NICO,resnet,0.999999810932277,1.0,grass,batch,10,MaNo (Taylor),0.1034
+NICO,resnet,0.999999810932277,1.0,grass,batch,10,Dispersion,0.35795
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,10,kNN,0.98645
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,10,GradNorm,0.6844499999999998
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,10,UniformCE,0.8238000000000001
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,10,Entropy,0.8714000000000001
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,10,Energy,0.8167000000000001
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,10,MSP,0.83895
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,10,Mahalanobis,0.8653500000000001
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,10,ReAct,0.8662500000000001
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,10,ViM,0.8889499999999999
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,10,"Max softmax (AC, DoC, ATC-MC)",0.8389749999999999
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,10,Entropy (ATC-NE),0.8714000000000001
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,10,ATC-MC rate,0.874275
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,10,ATC-NE rate,0.87875
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,10,NuclearNorm,0.8347500000000001
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,10,COT,0.6627000000000001
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,10,LabelShiftL1,0.3756
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,10,MDE,0.62975
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,10,Energy (MDE),0.8167000000000001
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,10,MaNo,0.87255
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,10,MaNo (Taylor),0.1564
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,10,Dispersion,0.508
+NICO,resnet,0.999999810932277,1.0,rock,batch,10,kNN,0.98215
+NICO,resnet,0.999999810932277,1.0,rock,batch,10,GradNorm,0.8286499999999999
+NICO,resnet,0.999999810932277,1.0,rock,batch,10,UniformCE,0.909
+NICO,resnet,0.999999810932277,1.0,rock,batch,10,Entropy,0.90445
+NICO,resnet,0.999999810932277,1.0,rock,batch,10,Energy,0.86
+NICO,resnet,0.999999810932277,1.0,rock,batch,10,MSP,0.8798
+NICO,resnet,0.999999810932277,1.0,rock,batch,10,Mahalanobis,0.8694000000000001
+NICO,resnet,0.999999810932277,1.0,rock,batch,10,ReAct,0.8837999999999999
+NICO,resnet,0.999999810932277,1.0,rock,batch,10,ViM,0.92175
+NICO,resnet,0.999999810932277,1.0,rock,batch,10,"Max softmax (AC, DoC, ATC-MC)",0.8797250000000001
+NICO,resnet,0.999999810932277,1.0,rock,batch,10,Entropy (ATC-NE),0.90445
+NICO,resnet,0.999999810932277,1.0,rock,batch,10,ATC-MC rate,0.908425
+NICO,resnet,0.999999810932277,1.0,rock,batch,10,ATC-NE rate,0.906775
+NICO,resnet,0.999999810932277,1.0,rock,batch,10,NuclearNorm,0.8763500000000001
+NICO,resnet,0.999999810932277,1.0,rock,batch,10,COT,0.75195
+NICO,resnet,0.999999810932277,1.0,rock,batch,10,LabelShiftL1,0.39775
+NICO,resnet,0.999999810932277,1.0,rock,batch,10,MDE,0.7263000000000001
+NICO,resnet,0.999999810932277,1.0,rock,batch,10,Energy (MDE),0.8601
+NICO,resnet,0.999999810932277,1.0,rock,batch,10,MaNo,0.906
+NICO,resnet,0.999999810932277,1.0,rock,batch,10,MaNo (Taylor),0.0606
+NICO,resnet,0.999999810932277,1.0,rock,batch,10,Dispersion,0.5741
+NICO,resnet,0.999999810932277,1.0,water,batch,10,kNN,0.99055
+NICO,resnet,0.999999810932277,1.0,water,batch,10,GradNorm,0.6851499999999999
+NICO,resnet,0.999999810932277,1.0,water,batch,10,UniformCE,0.87305
+NICO,resnet,0.999999810932277,1.0,water,batch,10,Entropy,0.8999
+NICO,resnet,0.999999810932277,1.0,water,batch,10,Energy,0.87955
+NICO,resnet,0.999999810932277,1.0,water,batch,10,MSP,0.8681
+NICO,resnet,0.999999810932277,1.0,water,batch,10,Mahalanobis,0.8662
+NICO,resnet,0.999999810932277,1.0,water,batch,10,ReAct,0.91365
+NICO,resnet,0.999999810932277,1.0,water,batch,10,ViM,0.9449
+NICO,resnet,0.999999810932277,1.0,water,batch,10,"Max softmax (AC, DoC, ATC-MC)",0.868075
+NICO,resnet,0.999999810932277,1.0,water,batch,10,Entropy (ATC-NE),0.8999
+NICO,resnet,0.999999810932277,1.0,water,batch,10,ATC-MC rate,0.916925
+NICO,resnet,0.999999810932277,1.0,water,batch,10,ATC-NE rate,0.915425
+NICO,resnet,0.999999810932277,1.0,water,batch,10,NuclearNorm,0.8476
+NICO,resnet,0.999999810932277,1.0,water,batch,10,COT,0.6502
+NICO,resnet,0.999999810932277,1.0,water,batch,10,LabelShiftL1,0.39515
+NICO,resnet,0.999999810932277,1.0,water,batch,10,MDE,0.7502
+NICO,resnet,0.999999810932277,1.0,water,batch,10,Energy (MDE),0.8795
+NICO,resnet,0.999999810932277,1.0,water,batch,10,MaNo,0.90835
+NICO,resnet,0.999999810932277,1.0,water,batch,10,MaNo (Taylor),0.26575
+NICO,resnet,0.999999810932277,1.0,water,batch,10,Dispersion,0.5195000000000001
+NICO,resnet,0.999999810932277,1.0,autumn,batch,25,kNN,0.99995
+NICO,resnet,0.999999810932277,1.0,autumn,batch,25,GradNorm,0.6437999999999999
+NICO,resnet,0.999999810932277,1.0,autumn,batch,25,UniformCE,0.96255
+NICO,resnet,0.999999810932277,1.0,autumn,batch,25,Entropy,0.97935
+NICO,resnet,0.999999810932277,1.0,autumn,batch,25,Energy,0.99055
+NICO,resnet,0.999999810932277,1.0,autumn,batch,25,MSP,0.9692
+NICO,resnet,0.999999810932277,1.0,autumn,batch,25,Mahalanobis,0.9746
+NICO,resnet,0.999999810932277,1.0,autumn,batch,25,ReAct,0.9993
+NICO,resnet,0.999999810932277,1.0,autumn,batch,25,ViM,0.9997
+NICO,resnet,0.999999810932277,1.0,autumn,batch,25,"Max softmax (AC, DoC, ATC-MC)",0.96915
+NICO,resnet,0.999999810932277,1.0,autumn,batch,25,Entropy (ATC-NE),0.97935
+NICO,resnet,0.999999810932277,1.0,autumn,batch,25,ATC-MC rate,0.975675
+NICO,resnet,0.999999810932277,1.0,autumn,batch,25,ATC-NE rate,0.977625
+NICO,resnet,0.999999810932277,1.0,autumn,batch,25,NuclearNorm,0.96645
+NICO,resnet,0.999999810932277,1.0,autumn,batch,25,COT,0.94275
+NICO,resnet,0.999999810932277,1.0,autumn,batch,25,LabelShiftL1,0.6759499999999998
+NICO,resnet,0.999999810932277,1.0,autumn,batch,25,MDE,0.76175
+NICO,resnet,0.999999810932277,1.0,autumn,batch,25,Energy (MDE),0.99055
+NICO,resnet,0.999999810932277,1.0,autumn,batch,25,MaNo,0.9844
+NICO,resnet,0.999999810932277,1.0,autumn,batch,25,MaNo (Taylor),0.0819
+NICO,resnet,0.999999810932277,1.0,autumn,batch,25,Dispersion,0.44005
+NICO,resnet,0.999999810932277,1.0,grass,batch,25,kNN,0.99995
+NICO,resnet,0.999999810932277,1.0,grass,batch,25,GradNorm,0.5433500000000001
+NICO,resnet,0.999999810932277,1.0,grass,batch,25,UniformCE,0.66085
+NICO,resnet,0.999999810932277,1.0,grass,batch,25,Entropy,0.91505
+NICO,resnet,0.999999810932277,1.0,grass,batch,25,Energy,0.7622
+NICO,resnet,0.999999810932277,1.0,grass,batch,25,MSP,0.9066
+NICO,resnet,0.999999810932277,1.0,grass,batch,25,Mahalanobis,0.98885
+NICO,resnet,0.999999810932277,1.0,grass,batch,25,ReAct,0.9607
+NICO,resnet,0.999999810932277,1.0,grass,batch,25,ViM,0.96565
+NICO,resnet,0.999999810932277,1.0,grass,batch,25,"Max softmax (AC, DoC, ATC-MC)",0.90665
+NICO,resnet,0.999999810932277,1.0,grass,batch,25,Entropy (ATC-NE),0.91505
+NICO,resnet,0.999999810932277,1.0,grass,batch,25,ATC-MC rate,0.939675
+NICO,resnet,0.999999810932277,1.0,grass,batch,25,ATC-NE rate,0.933325
+NICO,resnet,0.999999810932277,1.0,grass,batch,25,NuclearNorm,0.9332
+NICO,resnet,0.999999810932277,1.0,grass,batch,25,COT,0.97035
+NICO,resnet,0.999999810932277,1.0,grass,batch,25,LabelShiftL1,0.8958999999999999
+NICO,resnet,0.999999810932277,1.0,grass,batch,25,MDE,0.5191499999999999
+NICO,resnet,0.999999810932277,1.0,grass,batch,25,Energy (MDE),0.7622
+NICO,resnet,0.999999810932277,1.0,grass,batch,25,MaNo,0.9417
+NICO,resnet,0.999999810932277,1.0,grass,batch,25,MaNo (Taylor),0.032
+NICO,resnet,0.999999810932277,1.0,grass,batch,25,Dispersion,0.238
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,25,kNN,0.99955
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,25,GradNorm,0.70025
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,25,UniformCE,0.91715
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,25,Entropy,0.9595
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,25,Energy,0.9389
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,25,MSP,0.93385
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,25,Mahalanobis,0.9622
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,25,ReAct,0.98285
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,25,ViM,0.9839
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,25,"Max softmax (AC, DoC, ATC-MC)",0.933875
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,25,Entropy (ATC-NE),0.9596
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,25,ATC-MC rate,0.955
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,25,ATC-NE rate,0.9594
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,25,NuclearNorm,0.8931
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,25,COT,0.85575
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,25,LabelShiftL1,0.5987
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,25,MDE,0.7383000000000001
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,25,Energy (MDE),0.9389
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,25,MaNo,0.9643
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,25,MaNo (Taylor),0.05135
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,25,Dispersion,0.4025500000000001
+NICO,resnet,0.999999810932277,1.0,rock,batch,25,kNN,0.999
+NICO,resnet,0.999999810932277,1.0,rock,batch,25,GradNorm,0.93295
+NICO,resnet,0.999999810932277,1.0,rock,batch,25,UniformCE,0.98165
+NICO,resnet,0.999999810932277,1.0,rock,batch,25,Entropy,0.9854
+NICO,resnet,0.999999810932277,1.0,rock,batch,25,Energy,0.9562
+NICO,resnet,0.999999810932277,1.0,rock,batch,25,MSP,0.9718
+NICO,resnet,0.999999810932277,1.0,rock,batch,25,Mahalanobis,0.94645
+NICO,resnet,0.999999810932277,1.0,rock,batch,25,ReAct,0.979
+NICO,resnet,0.999999810932277,1.0,rock,batch,25,ViM,0.9877
+NICO,resnet,0.999999810932277,1.0,rock,batch,25,"Max softmax (AC, DoC, ATC-MC)",0.97175
+NICO,resnet,0.999999810932277,1.0,rock,batch,25,Entropy (ATC-NE),0.9854
+NICO,resnet,0.999999810932277,1.0,rock,batch,25,ATC-MC rate,0.991075
+NICO,resnet,0.999999810932277,1.0,rock,batch,25,ATC-NE rate,0.9932
+NICO,resnet,0.999999810932277,1.0,rock,batch,25,NuclearNorm,0.9364
+NICO,resnet,0.999999810932277,1.0,rock,batch,25,COT,0.8879
+NICO,resnet,0.999999810932277,1.0,rock,batch,25,LabelShiftL1,0.6825
+NICO,resnet,0.999999810932277,1.0,rock,batch,25,MDE,0.83895
+NICO,resnet,0.999999810932277,1.0,rock,batch,25,Energy (MDE),0.9562
+NICO,resnet,0.999999810932277,1.0,rock,batch,25,MaNo,0.9888
+NICO,resnet,0.999999810932277,1.0,rock,batch,25,MaNo (Taylor),0.0055
+NICO,resnet,0.999999810932277,1.0,rock,batch,25,Dispersion,0.58865
+NICO,resnet,0.999999810932277,1.0,water,batch,25,kNN,0.9999
+NICO,resnet,0.999999810932277,1.0,water,batch,25,GradNorm,0.71885
+NICO,resnet,0.999999810932277,1.0,water,batch,25,UniformCE,0.95825
+NICO,resnet,0.999999810932277,1.0,water,batch,25,Entropy,0.97725
+NICO,resnet,0.999999810932277,1.0,water,batch,25,Energy,0.96535
+NICO,resnet,0.999999810932277,1.0,water,batch,25,MSP,0.9594
+NICO,resnet,0.999999810932277,1.0,water,batch,25,Mahalanobis,0.9636
+NICO,resnet,0.999999810932277,1.0,water,batch,25,ReAct,0.99165
+NICO,resnet,0.999999810932277,1.0,water,batch,25,ViM,0.99365
+NICO,resnet,0.999999810932277,1.0,water,batch,25,"Max softmax (AC, DoC, ATC-MC)",0.95935
+NICO,resnet,0.999999810932277,1.0,water,batch,25,Entropy (ATC-NE),0.97725
+NICO,resnet,0.999999810932277,1.0,water,batch,25,ATC-MC rate,0.97775
+NICO,resnet,0.999999810932277,1.0,water,batch,25,ATC-NE rate,0.977925
+NICO,resnet,0.999999810932277,1.0,water,batch,25,NuclearNorm,0.9198
+NICO,resnet,0.999999810932277,1.0,water,batch,25,COT,0.91235
+NICO,resnet,0.999999810932277,1.0,water,batch,25,LabelShiftL1,0.68925
+NICO,resnet,0.999999810932277,1.0,water,batch,25,MDE,0.8457
+NICO,resnet,0.999999810932277,1.0,water,batch,25,Energy (MDE),0.96535
+NICO,resnet,0.999999810932277,1.0,water,batch,25,MaNo,0.98255
+NICO,resnet,0.999999810932277,1.0,water,batch,25,MaNo (Taylor),0.14265
+NICO,resnet,0.999999810932277,1.0,water,batch,25,Dispersion,0.5057
+NICO,resnet,0.999999810932277,1.0,autumn,batch,100,kNN,1.0
+NICO,resnet,0.999999810932277,1.0,autumn,batch,100,GradNorm,0.7956
+NICO,resnet,0.999999810932277,1.0,autumn,batch,100,UniformCE,0.99835
+NICO,resnet,0.999999810932277,1.0,autumn,batch,100,Entropy,1.0
+NICO,resnet,0.999999810932277,1.0,autumn,batch,100,Energy,1.0
+NICO,resnet,0.999999810932277,1.0,autumn,batch,100,MSP,0.9998
+NICO,resnet,0.999999810932277,1.0,autumn,batch,100,Mahalanobis,0.99955
+NICO,resnet,0.999999810932277,1.0,autumn,batch,100,ReAct,1.0
+NICO,resnet,0.999999810932277,1.0,autumn,batch,100,ViM,1.0
+NICO,resnet,0.999999810932277,1.0,autumn,batch,100,"Max softmax (AC, DoC, ATC-MC)",0.9998
+NICO,resnet,0.999999810932277,1.0,autumn,batch,100,Entropy (ATC-NE),1.0
+NICO,resnet,0.999999810932277,1.0,autumn,batch,100,ATC-MC rate,1.0
+NICO,resnet,0.999999810932277,1.0,autumn,batch,100,ATC-NE rate,0.99995
+NICO,resnet,0.999999810932277,1.0,autumn,batch,100,NuclearNorm,1.0
+NICO,resnet,0.999999810932277,1.0,autumn,batch,100,COT,1.0
+NICO,resnet,0.999999810932277,1.0,autumn,batch,100,LabelShiftL1,0.9998
+NICO,resnet,0.999999810932277,1.0,autumn,batch,100,MDE,0.8749
+NICO,resnet,0.999999810932277,1.0,autumn,batch,100,Energy (MDE),1.0
+NICO,resnet,0.999999810932277,1.0,autumn,batch,100,MaNo,1.0
+NICO,resnet,0.999999810932277,1.0,autumn,batch,100,MaNo (Taylor),0.0036999999999999
+NICO,resnet,0.999999810932277,1.0,autumn,batch,100,Dispersion,0.65215
+NICO,resnet,0.999999810932277,1.0,grass,batch,100,kNN,1.0
+NICO,resnet,0.999999810932277,1.0,grass,batch,100,GradNorm,0.6396999999999999
+NICO,resnet,0.999999810932277,1.0,grass,batch,100,UniformCE,0.85785
+NICO,resnet,0.999999810932277,1.0,grass,batch,100,Entropy,0.9992
+NICO,resnet,0.999999810932277,1.0,grass,batch,100,Energy,0.9659
+NICO,resnet,0.999999810932277,1.0,grass,batch,100,MSP,0.9973
+NICO,resnet,0.999999810932277,1.0,grass,batch,100,Mahalanobis,1.0
+NICO,resnet,0.999999810932277,1.0,grass,batch,100,ReAct,1.0
+NICO,resnet,0.999999810932277,1.0,grass,batch,100,ViM,1.0
+NICO,resnet,0.999999810932277,1.0,grass,batch,100,"Max softmax (AC, DoC, ATC-MC)",0.99735
+NICO,resnet,0.999999810932277,1.0,grass,batch,100,Entropy (ATC-NE),0.9992
+NICO,resnet,0.999999810932277,1.0,grass,batch,100,ATC-MC rate,0.99905
+NICO,resnet,0.999999810932277,1.0,grass,batch,100,ATC-NE rate,0.99925
+NICO,resnet,0.999999810932277,1.0,grass,batch,100,NuclearNorm,0.99915
+NICO,resnet,0.999999810932277,1.0,grass,batch,100,COT,1.0
+NICO,resnet,0.999999810932277,1.0,grass,batch,100,LabelShiftL1,1.0
+NICO,resnet,0.999999810932277,1.0,grass,batch,100,MDE,0.50565
+NICO,resnet,0.999999810932277,1.0,grass,batch,100,Energy (MDE),0.9659
+NICO,resnet,0.999999810932277,1.0,grass,batch,100,MaNo,0.9992
+NICO,resnet,0.999999810932277,1.0,grass,batch,100,MaNo (Taylor),0.0
+NICO,resnet,0.999999810932277,1.0,grass,batch,100,Dispersion,0.18465
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,100,kNN,1.0
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,100,GradNorm,0.8653
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,100,UniformCE,0.9917
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,100,Entropy,1.0
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,100,Energy,0.99565
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,100,MSP,0.9995
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,100,Mahalanobis,0.99335
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,100,ReAct,1.0
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,100,ViM,0.9996
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,100,"Max softmax (AC, DoC, ATC-MC)",0.9995
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,100,Entropy (ATC-NE),1.0
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,100,ATC-MC rate,0.999725
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,100,ATC-NE rate,0.999875
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,100,NuclearNorm,0.99245
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,100,COT,0.99565
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,100,LabelShiftL1,0.98815
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,100,MDE,0.90375
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,100,Energy (MDE),0.99565
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,100,MaNo,0.99985
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,100,MaNo (Taylor),0.0004
+NICO,resnet,0.999999810932277,1.0,outdoor,batch,100,Dispersion,0.42445
+NICO,resnet,0.999999810932277,1.0,rock,batch,100,kNN,1.0
+NICO,resnet,0.999999810932277,1.0,rock,batch,100,GradNorm,0.9915
+NICO,resnet,0.999999810932277,1.0,rock,batch,100,UniformCE,0.9993
+NICO,resnet,0.999999810932277,1.0,rock,batch,100,Entropy,1.0
+NICO,resnet,0.999999810932277,1.0,rock,batch,100,Energy,0.9995
+NICO,resnet,0.999999810932277,1.0,rock,batch,100,MSP,1.0
+NICO,resnet,0.999999810932277,1.0,rock,batch,100,Mahalanobis,0.9952
+NICO,resnet,0.999999810932277,1.0,rock,batch,100,ReAct,1.0
+NICO,resnet,0.999999810932277,1.0,rock,batch,100,ViM,1.0
+NICO,resnet,0.999999810932277,1.0,rock,batch,100,"Max softmax (AC, DoC, ATC-MC)",1.0
+NICO,resnet,0.999999810932277,1.0,rock,batch,100,Entropy (ATC-NE),1.0
+NICO,resnet,0.999999810932277,1.0,rock,batch,100,ATC-MC rate,1.0
+NICO,resnet,0.999999810932277,1.0,rock,batch,100,ATC-NE rate,1.0
+NICO,resnet,0.999999810932277,1.0,rock,batch,100,NuclearNorm,1.0
+NICO,resnet,0.999999810932277,1.0,rock,batch,100,COT,1.0
+NICO,resnet,0.999999810932277,1.0,rock,batch,100,LabelShiftL1,0.9986
+NICO,resnet,0.999999810932277,1.0,rock,batch,100,MDE,0.94945
+NICO,resnet,0.999999810932277,1.0,rock,batch,100,Energy (MDE),0.9995
+NICO,resnet,0.999999810932277,1.0,rock,batch,100,MaNo,1.0
+NICO,resnet,0.999999810932277,1.0,rock,batch,100,MaNo (Taylor),0.0
+NICO,resnet,0.999999810932277,1.0,rock,batch,100,Dispersion,0.7726500000000001
+NICO,resnet,0.999999810932277,1.0,water,batch,100,kNN,1.0
+NICO,resnet,0.999999810932277,1.0,water,batch,100,GradNorm,0.86055
+NICO,resnet,0.999999810932277,1.0,water,batch,100,UniformCE,0.99795
+NICO,resnet,0.999999810932277,1.0,water,batch,100,Entropy,1.0
+NICO,resnet,0.999999810932277,1.0,water,batch,100,Energy,0.99995
+NICO,resnet,0.999999810932277,1.0,water,batch,100,MSP,0.99985
+NICO,resnet,0.999999810932277,1.0,water,batch,100,Mahalanobis,0.9956
+NICO,resnet,0.999999810932277,1.0,water,batch,100,ReAct,1.0
+NICO,resnet,0.999999810932277,1.0,water,batch,100,ViM,1.0
+NICO,resnet,0.999999810932277,1.0,water,batch,100,"Max softmax (AC, DoC, ATC-MC)",0.99985
+NICO,resnet,0.999999810932277,1.0,water,batch,100,Entropy (ATC-NE),1.0
+NICO,resnet,0.999999810932277,1.0,water,batch,100,ATC-MC rate,1.0
+NICO,resnet,0.999999810932277,1.0,water,batch,100,ATC-NE rate,1.0
+NICO,resnet,0.999999810932277,1.0,water,batch,100,NuclearNorm,0.99985
+NICO,resnet,0.999999810932277,1.0,water,batch,100,COT,0.99995
+NICO,resnet,0.999999810932277,1.0,water,batch,100,LabelShiftL1,0.9987
+NICO,resnet,0.999999810932277,1.0,water,batch,100,MDE,0.93765
+NICO,resnet,0.999999810932277,1.0,water,batch,100,Energy (MDE),0.99995
+NICO,resnet,0.999999810932277,1.0,water,batch,100,MaNo,1.0
+NICO,resnet,0.999999810932277,1.0,water,batch,100,MaNo (Taylor),0.01825
+NICO,resnet,0.999999810932277,1.0,water,batch,100,Dispersion,0.653
+NICO,vit,0.999999787881227,1.0,autumn,sample,1,kNN,0.686923076923077
+NICO,vit,0.999999787881227,1.0,autumn,sample,1,GradNorm,0.598046875
+NICO,vit,0.999999787881227,1.0,autumn,sample,1,UniformCE,0.6117748397435898
+NICO,vit,0.999999787881227,1.0,autumn,sample,1,Entropy,0.6195032051282051
+NICO,vit,0.999999787881227,1.0,autumn,sample,1,Energy,0.5817239583333333
+NICO,vit,0.999999787881227,1.0,autumn,sample,1,MSP,0.6164340945512821
+NICO,vit,0.999999787881227,1.0,autumn,sample,1,Mahalanobis,0.5748974358974359
+NICO,vit,0.999999787881227,1.0,autumn,sample,1,ReAct,0.5473641826923077
+NICO,vit,0.999999787881227,1.0,autumn,sample,1,ViM,0.5916650641025641
+NICO,vit,0.999999787881227,1.0,autumn,sample,1,"Max softmax (AC, DoC, ATC-MC)",0.6164967948717949
+NICO,vit,0.999999787881227,1.0,autumn,sample,1,Entropy (ATC-NE),0.6195044070512821
+NICO,vit,0.999999787881227,1.0,autumn,sample,1,Energy (MDE),0.5817471955128205
+NICO,vit,0.999999787881227,1.0,autumn,sample,1,MaNo,0.6167379807692308
+NICO,vit,0.999999787881227,1.0,autumn,sample,1,MaNo (Taylor),0.5550516826923078
+NICO,vit,0.999999787881227,1.0,grass,sample,1,kNN,0.5958269230769232
+NICO,vit,0.999999787881227,1.0,grass,sample,1,GradNorm,0.5125526842948718
+NICO,vit,0.999999787881227,1.0,grass,sample,1,UniformCE,0.5320653044871795
+NICO,vit,0.999999787881227,1.0,grass,sample,1,Entropy,0.5912015224358974
+NICO,vit,0.999999787881227,1.0,grass,sample,1,Energy,0.4923397435897436
+NICO,vit,0.999999787881227,1.0,grass,sample,1,MSP,0.5933357371794872
+NICO,vit,0.999999787881227,1.0,grass,sample,1,Mahalanobis,0.5682992788461538
+NICO,vit,0.999999787881227,1.0,grass,sample,1,ReAct,0.4770120192307692
+NICO,vit,0.999999787881227,1.0,grass,sample,1,ViM,0.5101197916666667
+NICO,vit,0.999999787881227,1.0,grass,sample,1,"Max softmax (AC, DoC, ATC-MC)",0.5936229967948718
+NICO,vit,0.999999787881227,1.0,grass,sample,1,Entropy (ATC-NE),0.5912219551282051
+NICO,vit,0.999999787881227,1.0,grass,sample,1,Energy (MDE),0.4923473557692307
+NICO,vit,0.999999787881227,1.0,grass,sample,1,MaNo,0.5930749198717948
+NICO,vit,0.999999787881227,1.0,grass,sample,1,MaNo (Taylor),0.5351322115384616
+NICO,vit,0.999999787881227,1.0,outdoor,sample,1,kNN,0.6309751602564103
+NICO,vit,0.999999787881227,1.0,outdoor,sample,1,GradNorm,0.5998050881410256
+NICO,vit,0.999999787881227,1.0,outdoor,sample,1,UniformCE,0.6235390625
+NICO,vit,0.999999787881227,1.0,outdoor,sample,1,Entropy,0.6273758012820512
+NICO,vit,0.999999787881227,1.0,outdoor,sample,1,Energy,0.5963870192307692
+NICO,vit,0.999999787881227,1.0,outdoor,sample,1,MSP,0.6253008814102564
+NICO,vit,0.999999787881227,1.0,outdoor,sample,1,Mahalanobis,0.5655620993589743
+NICO,vit,0.999999787881227,1.0,outdoor,sample,1,ReAct,0.5740076121794871
+NICO,vit,0.999999787881227,1.0,outdoor,sample,1,ViM,0.5864907852564103
+NICO,vit,0.999999787881227,1.0,outdoor,sample,1,"Max softmax (AC, DoC, ATC-MC)",0.6252580128205127
+NICO,vit,0.999999787881227,1.0,outdoor,sample,1,Entropy (ATC-NE),0.6273778044871795
+NICO,vit,0.999999787881227,1.0,outdoor,sample,1,Energy (MDE),0.5963741987179487
+NICO,vit,0.999999787881227,1.0,outdoor,sample,1,MaNo,0.6252636217948717
+NICO,vit,0.999999787881227,1.0,outdoor,sample,1,MaNo (Taylor),0.5583076923076924
+NICO,vit,0.999999787881227,1.0,rock,sample,1,kNN,0.6303549679487179
+NICO,vit,0.999999787881227,1.0,rock,sample,1,GradNorm,0.6290152243589744
+NICO,vit,0.999999787881227,1.0,rock,sample,1,UniformCE,0.6477387820512821
+NICO,vit,0.999999787881227,1.0,rock,sample,1,Entropy,0.6416089743589743
+NICO,vit,0.999999787881227,1.0,rock,sample,1,Energy,0.6289611378205128
+NICO,vit,0.999999787881227,1.0,rock,sample,1,MSP,0.6363471554487179
+NICO,vit,0.999999787881227,1.0,rock,sample,1,Mahalanobis,0.5378429487179488
+NICO,vit,0.999999787881227,1.0,rock,sample,1,ReAct,0.6065324519230768
+NICO,vit,0.999999787881227,1.0,rock,sample,1,ViM,0.5988992387820513
+NICO,vit,0.999999787881227,1.0,rock,sample,1,"Max softmax (AC, DoC, ATC-MC)",0.6363727964743588
+NICO,vit,0.999999787881227,1.0,rock,sample,1,Entropy (ATC-NE),0.6416181891025641
+NICO,vit,0.999999787881227,1.0,rock,sample,1,Energy (MDE),0.6289627403846154
+NICO,vit,0.999999787881227,1.0,rock,sample,1,MaNo,0.6370124198717948
+NICO,vit,0.999999787881227,1.0,rock,sample,1,MaNo (Taylor),0.5549695512820512
+NICO,vit,0.999999787881227,1.0,water,sample,1,kNN,0.6110969551282052
+NICO,vit,0.999999787881227,1.0,water,sample,1,GradNorm,0.5885875400641025
+NICO,vit,0.999999787881227,1.0,water,sample,1,UniformCE,0.6030152243589744
+NICO,vit,0.999999787881227,1.0,water,sample,1,Entropy,0.6018449519230769
+NICO,vit,0.999999787881227,1.0,water,sample,1,Energy,0.5726334134615385
+NICO,vit,0.999999787881227,1.0,water,sample,1,MSP,0.5978567708333333
+NICO,vit,0.999999787881227,1.0,water,sample,1,Mahalanobis,0.5705260416666667
+NICO,vit,0.999999787881227,1.0,water,sample,1,ReAct,0.5519499198717948
+NICO,vit,0.999999787881227,1.0,water,sample,1,ViM,0.5665965544871795
+NICO,vit,0.999999787881227,1.0,water,sample,1,"Max softmax (AC, DoC, ATC-MC)",0.5980721153846155
+NICO,vit,0.999999787881227,1.0,water,sample,1,Entropy (ATC-NE),0.6018497596153847
+NICO,vit,0.999999787881227,1.0,water,sample,1,Energy (MDE),0.5726109775641026
+NICO,vit,0.999999787881227,1.0,water,sample,1,MaNo,0.598576923076923
+NICO,vit,0.999999787881227,1.0,water,sample,1,MaNo (Taylor),0.5448361378205129
+NICO,vit,0.999999787881227,1.0,autumn,batch,10,kNN,0.9843
+NICO,vit,0.999999787881227,1.0,autumn,batch,10,GradNorm,0.80875
+NICO,vit,0.999999787881227,1.0,autumn,batch,10,UniformCE,0.87555
+NICO,vit,0.999999787881227,1.0,autumn,batch,10,Entropy,0.8307
+NICO,vit,0.999999787881227,1.0,autumn,batch,10,Energy,0.81965
+NICO,vit,0.999999787881227,1.0,autumn,batch,10,MSP,0.8068000000000001
+NICO,vit,0.999999787881227,1.0,autumn,batch,10,Mahalanobis,0.7472000000000001
+NICO,vit,0.999999787881227,1.0,autumn,batch,10,ReAct,0.71605
+NICO,vit,0.999999787881227,1.0,autumn,batch,10,ViM,0.80905
+NICO,vit,0.999999787881227,1.0,autumn,batch,10,"Max softmax (AC, DoC, ATC-MC)",0.8069000000000001
+NICO,vit,0.999999787881227,1.0,autumn,batch,10,Entropy (ATC-NE),0.8307000000000001
+NICO,vit,0.999999787881227,1.0,autumn,batch,10,ATC-MC rate,0.84325
+NICO,vit,0.999999787881227,1.0,autumn,batch,10,ATC-NE rate,0.844325
+NICO,vit,0.999999787881227,1.0,autumn,batch,10,NuclearNorm,0.8139000000000001
+NICO,vit,0.999999787881227,1.0,autumn,batch,10,COT,0.6683500000000001
+NICO,vit,0.999999787881227,1.0,autumn,batch,10,LabelShiftL1,0.4091
+NICO,vit,0.999999787881227,1.0,autumn,batch,10,MDE,0.66345
+NICO,vit,0.999999787881227,1.0,autumn,batch,10,Energy (MDE),0.8197000000000001
+NICO,vit,0.999999787881227,1.0,autumn,batch,10,MaNo,0.82565
+NICO,vit,0.999999787881227,1.0,autumn,batch,10,MaNo (Taylor),0.70835
+NICO,vit,0.999999787881227,1.0,autumn,batch,10,Dispersion,0.6864999999999999
+NICO,vit,0.999999787881227,1.0,grass,batch,10,kNN,0.9325
+NICO,vit,0.999999787881227,1.0,grass,batch,10,GradNorm,0.50725
+NICO,vit,0.999999787881227,1.0,grass,batch,10,UniformCE,0.57555
+NICO,vit,0.999999787881227,1.0,grass,batch,10,Entropy,0.7671500000000001
+NICO,vit,0.999999787881227,1.0,grass,batch,10,Energy,0.4652
+NICO,vit,0.999999787881227,1.0,grass,batch,10,MSP,0.7671500000000001
+NICO,vit,0.999999787881227,1.0,grass,batch,10,Mahalanobis,0.73835
+NICO,vit,0.999999787881227,1.0,grass,batch,10,ReAct,0.40645
+NICO,vit,0.999999787881227,1.0,grass,batch,10,ViM,0.54335
+NICO,vit,0.999999787881227,1.0,grass,batch,10,"Max softmax (AC, DoC, ATC-MC)",0.767125
+NICO,vit,0.999999787881227,1.0,grass,batch,10,Entropy (ATC-NE),0.7671000000000001
+NICO,vit,0.999999787881227,1.0,grass,batch,10,ATC-MC rate,0.7908
+NICO,vit,0.999999787881227,1.0,grass,batch,10,ATC-NE rate,0.7966249999999999
+NICO,vit,0.999999787881227,1.0,grass,batch,10,NuclearNorm,0.83875
+NICO,vit,0.999999787881227,1.0,grass,batch,10,COT,0.8219000000000001
+NICO,vit,0.999999787881227,1.0,grass,batch,10,LabelShiftL1,0.6197999999999999
+NICO,vit,0.999999787881227,1.0,grass,batch,10,MDE,0.51155
+NICO,vit,0.999999787881227,1.0,grass,batch,10,Energy (MDE),0.46505
+NICO,vit,0.999999787881227,1.0,grass,batch,10,MaNo,0.79325
+NICO,vit,0.999999787881227,1.0,grass,batch,10,MaNo (Taylor),0.6175
+NICO,vit,0.999999787881227,1.0,grass,batch,10,Dispersion,0.7618499999999999
+NICO,vit,0.999999787881227,1.0,outdoor,batch,10,kNN,0.94995
+NICO,vit,0.999999787881227,1.0,outdoor,batch,10,GradNorm,0.7958
+NICO,vit,0.999999787881227,1.0,outdoor,batch,10,UniformCE,0.8654
+NICO,vit,0.999999787881227,1.0,outdoor,batch,10,Entropy,0.8277999999999999
+NICO,vit,0.999999787881227,1.0,outdoor,batch,10,Energy,0.82155
+NICO,vit,0.999999787881227,1.0,outdoor,batch,10,MSP,0.81465
+NICO,vit,0.999999787881227,1.0,outdoor,batch,10,Mahalanobis,0.7224499999999999
+NICO,vit,0.999999787881227,1.0,outdoor,batch,10,ReAct,0.7827
+NICO,vit,0.999999787881227,1.0,outdoor,batch,10,ViM,0.7988000000000001
+NICO,vit,0.999999787881227,1.0,outdoor,batch,10,"Max softmax (AC, DoC, ATC-MC)",0.8146499999999999
+NICO,vit,0.999999787881227,1.0,outdoor,batch,10,Entropy (ATC-NE),0.82785
+NICO,vit,0.999999787881227,1.0,outdoor,batch,10,ATC-MC rate,0.838075
+NICO,vit,0.999999787881227,1.0,outdoor,batch,10,ATC-NE rate,0.839925
+NICO,vit,0.999999787881227,1.0,outdoor,batch,10,NuclearNorm,0.8098
+NICO,vit,0.999999787881227,1.0,outdoor,batch,10,COT,0.7093
+NICO,vit,0.999999787881227,1.0,outdoor,batch,10,LabelShiftL1,0.39955
+NICO,vit,0.999999787881227,1.0,outdoor,batch,10,MDE,0.6588999999999999
+NICO,vit,0.999999787881227,1.0,outdoor,batch,10,Energy (MDE),0.8215
+NICO,vit,0.999999787881227,1.0,outdoor,batch,10,MaNo,0.8271499999999999
+NICO,vit,0.999999787881227,1.0,outdoor,batch,10,MaNo (Taylor),0.7037000000000001
+NICO,vit,0.999999787881227,1.0,outdoor,batch,10,Dispersion,0.62395
+NICO,vit,0.999999787881227,1.0,rock,batch,10,kNN,0.95695
+NICO,vit,0.999999787881227,1.0,rock,batch,10,GradNorm,0.8916499999999999
+NICO,vit,0.999999787881227,1.0,rock,batch,10,UniformCE,0.94345
+NICO,vit,0.999999787881227,1.0,rock,batch,10,Entropy,0.8846
+NICO,vit,0.999999787881227,1.0,rock,batch,10,Energy,0.92245
+NICO,vit,0.999999787881227,1.0,rock,batch,10,MSP,0.8618
+NICO,vit,0.999999787881227,1.0,rock,batch,10,Mahalanobis,0.6434000000000001
+NICO,vit,0.999999787881227,1.0,rock,batch,10,ReAct,0.87825
+NICO,vit,0.999999787881227,1.0,rock,batch,10,ViM,0.8288
+NICO,vit,0.999999787881227,1.0,rock,batch,10,"Max softmax (AC, DoC, ATC-MC)",0.861775
+NICO,vit,0.999999787881227,1.0,rock,batch,10,Entropy (ATC-NE),0.8847
+NICO,vit,0.999999787881227,1.0,rock,batch,10,ATC-MC rate,0.850725
+NICO,vit,0.999999787881227,1.0,rock,batch,10,ATC-NE rate,0.8633
+NICO,vit,0.999999787881227,1.0,rock,batch,10,NuclearNorm,0.8259500000000001
+NICO,vit,0.999999787881227,1.0,rock,batch,10,COT,0.6691
+NICO,vit,0.999999787881227,1.0,rock,batch,10,LabelShiftL1,0.34605
+NICO,vit,0.999999787881227,1.0,rock,batch,10,MDE,0.6800999999999999
+NICO,vit,0.999999787881227,1.0,rock,batch,10,Energy (MDE),0.92225
+NICO,vit,0.999999787881227,1.0,rock,batch,10,MaNo,0.8638
+NICO,vit,0.999999787881227,1.0,rock,batch,10,MaNo (Taylor),0.7177499999999999
+NICO,vit,0.999999787881227,1.0,rock,batch,10,Dispersion,0.6653500000000001
+NICO,vit,0.999999787881227,1.0,water,batch,10,kNN,0.9319
+NICO,vit,0.999999787881227,1.0,water,batch,10,GradNorm,0.7658
+NICO,vit,0.999999787881227,1.0,water,batch,10,UniformCE,0.78435
+NICO,vit,0.999999787881227,1.0,water,batch,10,Entropy,0.74925
+NICO,vit,0.999999787881227,1.0,water,batch,10,Energy,0.72435
+NICO,vit,0.999999787881227,1.0,water,batch,10,MSP,0.7145999999999999
+NICO,vit,0.999999787881227,1.0,water,batch,10,Mahalanobis,0.7487
+NICO,vit,0.999999787881227,1.0,water,batch,10,ReAct,0.66905
+NICO,vit,0.999999787881227,1.0,water,batch,10,ViM,0.7029500000000001
+NICO,vit,0.999999787881227,1.0,water,batch,10,"Max softmax (AC, DoC, ATC-MC)",0.71445
+NICO,vit,0.999999787881227,1.0,water,batch,10,Entropy (ATC-NE),0.7492
+NICO,vit,0.999999787881227,1.0,water,batch,10,ATC-MC rate,0.735725
+NICO,vit,0.999999787881227,1.0,water,batch,10,ATC-NE rate,0.7436499999999999
+NICO,vit,0.999999787881227,1.0,water,batch,10,NuclearNorm,0.7137
+NICO,vit,0.999999787881227,1.0,water,batch,10,COT,0.7052999999999999
+NICO,vit,0.999999787881227,1.0,water,batch,10,LabelShiftL1,0.55705
+NICO,vit,0.999999787881227,1.0,water,batch,10,MDE,0.5827
+NICO,vit,0.999999787881227,1.0,water,batch,10,Energy (MDE),0.7242500000000001
+NICO,vit,0.999999787881227,1.0,water,batch,10,MaNo,0.7226999999999999
+NICO,vit,0.999999787881227,1.0,water,batch,10,MaNo (Taylor),0.59565
+NICO,vit,0.999999787881227,1.0,water,batch,10,Dispersion,0.6459
+NICO,vit,0.999999787881227,1.0,autumn,batch,25,kNN,0.9997
+NICO,vit,0.999999787881227,1.0,autumn,batch,25,GradNorm,0.8907
+NICO,vit,0.999999787881227,1.0,autumn,batch,25,UniformCE,0.94365
+NICO,vit,0.999999787881227,1.0,autumn,batch,25,Entropy,0.91965
+NICO,vit,0.999999787881227,1.0,autumn,batch,25,Energy,0.8822
+NICO,vit,0.999999787881227,1.0,autumn,batch,25,MSP,0.8783500000000001
+NICO,vit,0.999999787881227,1.0,autumn,batch,25,Mahalanobis,0.84065
+NICO,vit,0.999999787881227,1.0,autumn,batch,25,ReAct,0.75785
+NICO,vit,0.999999787881227,1.0,autumn,batch,25,ViM,0.9043
+NICO,vit,0.999999787881227,1.0,autumn,batch,25,"Max softmax (AC, DoC, ATC-MC)",0.8783500000000001
+NICO,vit,0.999999787881227,1.0,autumn,batch,25,Entropy (ATC-NE),0.91965
+NICO,vit,0.999999787881227,1.0,autumn,batch,25,ATC-MC rate,0.92845
+NICO,vit,0.999999787881227,1.0,autumn,batch,25,ATC-NE rate,0.927575
+NICO,vit,0.999999787881227,1.0,autumn,batch,25,NuclearNorm,0.87155
+NICO,vit,0.999999787881227,1.0,autumn,batch,25,COT,0.7366
+NICO,vit,0.999999787881227,1.0,autumn,batch,25,LabelShiftL1,0.56655
+NICO,vit,0.999999787881227,1.0,autumn,batch,25,MDE,0.6515500000000001
+NICO,vit,0.999999787881227,1.0,autumn,batch,25,Energy (MDE),0.8823
+NICO,vit,0.999999787881227,1.0,autumn,batch,25,MaNo,0.90755
+NICO,vit,0.999999787881227,1.0,autumn,batch,25,MaNo (Taylor),0.7923
+NICO,vit,0.999999787881227,1.0,autumn,batch,25,Dispersion,0.7318
+NICO,vit,0.999999787881227,1.0,grass,batch,25,kNN,0.98745
+NICO,vit,0.999999787881227,1.0,grass,batch,25,GradNorm,0.5691
+NICO,vit,0.999999787881227,1.0,grass,batch,25,UniformCE,0.6106499999999999
+NICO,vit,0.999999787881227,1.0,grass,batch,25,Entropy,0.8502500000000001
+NICO,vit,0.999999787881227,1.0,grass,batch,25,Energy,0.4132
+NICO,vit,0.999999787881227,1.0,grass,batch,25,MSP,0.84155
+NICO,vit,0.999999787881227,1.0,grass,batch,25,Mahalanobis,0.84575
+NICO,vit,0.999999787881227,1.0,grass,batch,25,ReAct,0.30605
+NICO,vit,0.999999787881227,1.0,grass,batch,25,ViM,0.5357
+NICO,vit,0.999999787881227,1.0,grass,batch,25,"Max softmax (AC, DoC, ATC-MC)",0.8414499999999999
+NICO,vit,0.999999787881227,1.0,grass,batch,25,Entropy (ATC-NE),0.8502500000000001
+NICO,vit,0.999999787881227,1.0,grass,batch,25,ATC-MC rate,0.8801749999999999
+NICO,vit,0.999999787881227,1.0,grass,batch,25,ATC-NE rate,0.878525
+NICO,vit,0.999999787881227,1.0,grass,batch,25,NuclearNorm,0.9493
+NICO,vit,0.999999787881227,1.0,grass,batch,25,COT,0.93375
+NICO,vit,0.999999787881227,1.0,grass,batch,25,LabelShiftL1,0.9195
+NICO,vit,0.999999787881227,1.0,grass,batch,25,MDE,0.42755
+NICO,vit,0.999999787881227,1.0,grass,batch,25,Energy (MDE),0.4134
+NICO,vit,0.999999787881227,1.0,grass,batch,25,MaNo,0.8597
+NICO,vit,0.999999787881227,1.0,grass,batch,25,MaNo (Taylor),0.6737
+NICO,vit,0.999999787881227,1.0,grass,batch,25,Dispersion,0.8635
+NICO,vit,0.999999787881227,1.0,outdoor,batch,25,kNN,0.9932
+NICO,vit,0.999999787881227,1.0,outdoor,batch,25,GradNorm,0.9142
+NICO,vit,0.999999787881227,1.0,outdoor,batch,25,UniformCE,0.95905
+NICO,vit,0.999999787881227,1.0,outdoor,batch,25,Entropy,0.9467
+NICO,vit,0.999999787881227,1.0,outdoor,batch,25,Energy,0.90735
+NICO,vit,0.999999787881227,1.0,outdoor,batch,25,MSP,0.9244
+NICO,vit,0.999999787881227,1.0,outdoor,batch,25,Mahalanobis,0.8151
+NICO,vit,0.999999787881227,1.0,outdoor,batch,25,ReAct,0.8555
+NICO,vit,0.999999787881227,1.0,outdoor,batch,25,ViM,0.87975
+NICO,vit,0.999999787881227,1.0,outdoor,batch,25,"Max softmax (AC, DoC, ATC-MC)",0.9244
+NICO,vit,0.999999787881227,1.0,outdoor,batch,25,Entropy (ATC-NE),0.94675
+NICO,vit,0.999999787881227,1.0,outdoor,batch,25,ATC-MC rate,0.93895
+NICO,vit,0.999999787881227,1.0,outdoor,batch,25,ATC-NE rate,0.9391500000000002
+NICO,vit,0.999999787881227,1.0,outdoor,batch,25,NuclearNorm,0.9043
+NICO,vit,0.999999787881227,1.0,outdoor,batch,25,COT,0.88115
+NICO,vit,0.999999787881227,1.0,outdoor,batch,25,LabelShiftL1,0.57485
+NICO,vit,0.999999787881227,1.0,outdoor,batch,25,MDE,0.6355500000000001
+NICO,vit,0.999999787881227,1.0,outdoor,batch,25,Energy (MDE),0.9074
+NICO,vit,0.999999787881227,1.0,outdoor,batch,25,MaNo,0.94255
+NICO,vit,0.999999787881227,1.0,outdoor,batch,25,MaNo (Taylor),0.75875
+NICO,vit,0.999999787881227,1.0,outdoor,batch,25,Dispersion,0.6345500000000001
+NICO,vit,0.999999787881227,1.0,rock,batch,25,kNN,0.99515
+NICO,vit,0.999999787881227,1.0,rock,batch,25,GradNorm,0.95405
+NICO,vit,0.999999787881227,1.0,rock,batch,25,UniformCE,0.9831
+NICO,vit,0.999999787881227,1.0,rock,batch,25,Entropy,0.94975
+NICO,vit,0.999999787881227,1.0,rock,batch,25,Energy,0.96365
+NICO,vit,0.999999787881227,1.0,rock,batch,25,MSP,0.92055
+NICO,vit,0.999999787881227,1.0,rock,batch,25,Mahalanobis,0.7088
+NICO,vit,0.999999787881227,1.0,rock,batch,25,ReAct,0.93835
+NICO,vit,0.999999787881227,1.0,rock,batch,25,ViM,0.9254
+NICO,vit,0.999999787881227,1.0,rock,batch,25,"Max softmax (AC, DoC, ATC-MC)",0.92055
+NICO,vit,0.999999787881227,1.0,rock,batch,25,Entropy (ATC-NE),0.94975
+NICO,vit,0.999999787881227,1.0,rock,batch,25,ATC-MC rate,0.95845
+NICO,vit,0.999999787881227,1.0,rock,batch,25,ATC-NE rate,0.9546
+NICO,vit,0.999999787881227,1.0,rock,batch,25,NuclearNorm,0.896
+NICO,vit,0.999999787881227,1.0,rock,batch,25,COT,0.8111
+NICO,vit,0.999999787881227,1.0,rock,batch,25,LabelShiftL1,0.5416500000000001
+NICO,vit,0.999999787881227,1.0,rock,batch,25,MDE,0.7463500000000001
+NICO,vit,0.999999787881227,1.0,rock,batch,25,Energy (MDE),0.9637
+NICO,vit,0.999999787881227,1.0,rock,batch,25,MaNo,0.94485
+NICO,vit,0.999999787881227,1.0,rock,batch,25,MaNo (Taylor),0.76755
+NICO,vit,0.999999787881227,1.0,rock,batch,25,Dispersion,0.73945
+NICO,vit,0.999999787881227,1.0,water,batch,25,kNN,0.98915
+NICO,vit,0.999999787881227,1.0,water,batch,25,GradNorm,0.8699
+NICO,vit,0.999999787881227,1.0,water,batch,25,UniformCE,0.91175
+NICO,vit,0.999999787881227,1.0,water,batch,25,Entropy,0.88565
+NICO,vit,0.999999787881227,1.0,water,batch,25,Energy,0.8231999999999999
+NICO,vit,0.999999787881227,1.0,water,batch,25,MSP,0.84265
+NICO,vit,0.999999787881227,1.0,water,batch,25,Mahalanobis,0.83765
+NICO,vit,0.999999787881227,1.0,water,batch,25,ReAct,0.7620999999999999
+NICO,vit,0.999999787881227,1.0,water,batch,25,ViM,0.8145
+NICO,vit,0.999999787881227,1.0,water,batch,25,"Max softmax (AC, DoC, ATC-MC)",0.8427749999999999
+NICO,vit,0.999999787881227,1.0,water,batch,25,Entropy (ATC-NE),0.88565
+NICO,vit,0.999999787881227,1.0,water,batch,25,ATC-MC rate,0.8575750000000001
+NICO,vit,0.999999787881227,1.0,water,batch,25,ATC-NE rate,0.872675
+NICO,vit,0.999999787881227,1.0,water,batch,25,NuclearNorm,0.8504499999999999
+NICO,vit,0.999999787881227,1.0,water,batch,25,COT,0.8823
+NICO,vit,0.999999787881227,1.0,water,batch,25,LabelShiftL1,0.7317999999999999
+NICO,vit,0.999999787881227,1.0,water,batch,25,MDE,0.56195
+NICO,vit,0.999999787881227,1.0,water,batch,25,Energy (MDE),0.82325
+NICO,vit,0.999999787881227,1.0,water,batch,25,MaNo,0.8625499999999999
+NICO,vit,0.999999787881227,1.0,water,batch,25,MaNo (Taylor),0.66995
+NICO,vit,0.999999787881227,1.0,water,batch,25,Dispersion,0.6829000000000001
+NICO,vit,0.999999787881227,1.0,autumn,batch,100,kNN,1.0
+NICO,vit,0.999999787881227,1.0,autumn,batch,100,GradNorm,0.9977
+NICO,vit,0.999999787881227,1.0,autumn,batch,100,UniformCE,0.9992
+NICO,vit,0.999999787881227,1.0,autumn,batch,100,Entropy,0.9999
+NICO,vit,0.999999787881227,1.0,autumn,batch,100,Energy,0.9925
+NICO,vit,0.999999787881227,1.0,autumn,batch,100,MSP,0.9996
+NICO,vit,0.999999787881227,1.0,autumn,batch,100,Mahalanobis,0.97325
+NICO,vit,0.999999787881227,1.0,autumn,batch,100,ReAct,0.93265
+NICO,vit,0.999999787881227,1.0,autumn,batch,100,ViM,0.99845
+NICO,vit,0.999999787881227,1.0,autumn,batch,100,"Max softmax (AC, DoC, ATC-MC)",0.9996
+NICO,vit,0.999999787881227,1.0,autumn,batch,100,Entropy (ATC-NE),0.9999
+NICO,vit,0.999999787881227,1.0,autumn,batch,100,ATC-MC rate,0.99965
+NICO,vit,0.999999787881227,1.0,autumn,batch,100,ATC-NE rate,0.999875
+NICO,vit,0.999999787881227,1.0,autumn,batch,100,NuclearNorm,0.97915
+NICO,vit,0.999999787881227,1.0,autumn,batch,100,COT,0.9947
+NICO,vit,0.999999787881227,1.0,autumn,batch,100,LabelShiftL1,0.9678
+NICO,vit,0.999999787881227,1.0,autumn,batch,100,MDE,0.742
+NICO,vit,0.999999787881227,1.0,autumn,batch,100,Energy (MDE),0.9925
+NICO,vit,0.999999787881227,1.0,autumn,batch,100,MaNo,0.99975
+NICO,vit,0.999999787881227,1.0,autumn,batch,100,MaNo (Taylor),0.94725
+NICO,vit,0.999999787881227,1.0,autumn,batch,100,Dispersion,0.7809
+NICO,vit,0.999999787881227,1.0,grass,batch,100,kNN,1.0
+NICO,vit,0.999999787881227,1.0,grass,batch,100,GradNorm,0.61535
+NICO,vit,0.999999787881227,1.0,grass,batch,100,UniformCE,0.77
+NICO,vit,0.999999787881227,1.0,grass,batch,100,Entropy,0.98905
+NICO,vit,0.999999787881227,1.0,grass,batch,100,Energy,0.4165
+NICO,vit,0.999999787881227,1.0,grass,batch,100,MSP,0.9882
+NICO,vit,0.999999787881227,1.0,grass,batch,100,Mahalanobis,0.967
+NICO,vit,0.999999787881227,1.0,grass,batch,100,ReAct,0.2759
+NICO,vit,0.999999787881227,1.0,grass,batch,100,ViM,0.6416
+NICO,vit,0.999999787881227,1.0,grass,batch,100,"Max softmax (AC, DoC, ATC-MC)",0.9882
+NICO,vit,0.999999787881227,1.0,grass,batch,100,Entropy (ATC-NE),0.98905
+NICO,vit,0.999999787881227,1.0,grass,batch,100,ATC-MC rate,0.99255
+NICO,vit,0.999999787881227,1.0,grass,batch,100,ATC-NE rate,0.992275
+NICO,vit,0.999999787881227,1.0,grass,batch,100,NuclearNorm,0.99995
+NICO,vit,0.999999787881227,1.0,grass,batch,100,COT,1.0
+NICO,vit,0.999999787881227,1.0,grass,batch,100,LabelShiftL1,1.0
+NICO,vit,0.999999787881227,1.0,grass,batch,100,MDE,0.41905
+NICO,vit,0.999999787881227,1.0,grass,batch,100,Energy (MDE),0.4165
+NICO,vit,0.999999787881227,1.0,grass,batch,100,MaNo,0.99655
+NICO,vit,0.999999787881227,1.0,grass,batch,100,MaNo (Taylor),0.7460499999999999
+NICO,vit,0.999999787881227,1.0,grass,batch,100,Dispersion,0.7992
+NICO,vit,0.999999787881227,1.0,outdoor,batch,100,kNN,1.0
+NICO,vit,0.999999787881227,1.0,outdoor,batch,100,GradNorm,0.99695
+NICO,vit,0.999999787881227,1.0,outdoor,batch,100,UniformCE,0.9995
+NICO,vit,0.999999787881227,1.0,outdoor,batch,100,Entropy,0.99975
+NICO,vit,0.999999787881227,1.0,outdoor,batch,100,Energy,0.99485
+NICO,vit,0.999999787881227,1.0,outdoor,batch,100,MSP,0.99955
+NICO,vit,0.999999787881227,1.0,outdoor,batch,100,Mahalanobis,0.9648
+NICO,vit,0.999999787881227,1.0,outdoor,batch,100,ReAct,0.9766
+NICO,vit,0.999999787881227,1.0,outdoor,batch,100,ViM,0.9894
+NICO,vit,0.999999787881227,1.0,outdoor,batch,100,"Max softmax (AC, DoC, ATC-MC)",0.99955
+NICO,vit,0.999999787881227,1.0,outdoor,batch,100,Entropy (ATC-NE),0.99975
+NICO,vit,0.999999787881227,1.0,outdoor,batch,100,ATC-MC rate,0.9997
+NICO,vit,0.999999787881227,1.0,outdoor,batch,100,ATC-NE rate,0.99995
+NICO,vit,0.999999787881227,1.0,outdoor,batch,100,NuclearNorm,0.97835
+NICO,vit,0.999999787881227,1.0,outdoor,batch,100,COT,0.99895
+NICO,vit,0.999999787881227,1.0,outdoor,batch,100,LabelShiftL1,0.98375
+NICO,vit,0.999999787881227,1.0,outdoor,batch,100,MDE,0.764
+NICO,vit,0.999999787881227,1.0,outdoor,batch,100,Energy (MDE),0.99485
+NICO,vit,0.999999787881227,1.0,outdoor,batch,100,MaNo,0.9998
+NICO,vit,0.999999787881227,1.0,outdoor,batch,100,MaNo (Taylor),0.8746
+NICO,vit,0.999999787881227,1.0,outdoor,batch,100,Dispersion,0.54295
+NICO,vit,0.999999787881227,1.0,rock,batch,100,kNN,1.0
+NICO,vit,0.999999787881227,1.0,rock,batch,100,GradNorm,0.99955
+NICO,vit,0.999999787881227,1.0,rock,batch,100,UniformCE,0.99995
+NICO,vit,0.999999787881227,1.0,rock,batch,100,Entropy,1.0
+NICO,vit,0.999999787881227,1.0,rock,batch,100,Energy,0.9997
+NICO,vit,0.999999787881227,1.0,rock,batch,100,MSP,0.99995
+NICO,vit,0.999999787881227,1.0,rock,batch,100,Mahalanobis,0.87275
+NICO,vit,0.999999787881227,1.0,rock,batch,100,ReAct,0.99755
+NICO,vit,0.999999787881227,1.0,rock,batch,100,ViM,0.9984
+NICO,vit,0.999999787881227,1.0,rock,batch,100,"Max softmax (AC, DoC, ATC-MC)",0.99995
+NICO,vit,0.999999787881227,1.0,rock,batch,100,Entropy (ATC-NE),1.0
+NICO,vit,0.999999787881227,1.0,rock,batch,100,ATC-MC rate,0.99975
+NICO,vit,0.999999787881227,1.0,rock,batch,100,ATC-NE rate,0.999675
+NICO,vit,0.999999787881227,1.0,rock,batch,100,NuclearNorm,0.99165
+NICO,vit,0.999999787881227,1.0,rock,batch,100,COT,0.9987
+NICO,vit,0.999999787881227,1.0,rock,batch,100,LabelShiftL1,0.9909
+NICO,vit,0.999999787881227,1.0,rock,batch,100,MDE,0.9071
+NICO,vit,0.999999787881227,1.0,rock,batch,100,Energy (MDE),0.9997
+NICO,vit,0.999999787881227,1.0,rock,batch,100,MaNo,1.0
+NICO,vit,0.999999787881227,1.0,rock,batch,100,MaNo (Taylor),0.85755
+NICO,vit,0.999999787881227,1.0,rock,batch,100,Dispersion,0.8227
+NICO,vit,0.999999787881227,1.0,water,batch,100,kNN,1.0
+NICO,vit,0.999999787881227,1.0,water,batch,100,GradNorm,0.99105
+NICO,vit,0.999999787881227,1.0,water,batch,100,UniformCE,0.9942
+NICO,vit,0.999999787881227,1.0,water,batch,100,Entropy,0.99085
+NICO,vit,0.999999787881227,1.0,water,batch,100,Energy,0.9601
+NICO,vit,0.999999787881227,1.0,water,batch,100,MSP,0.9841
+NICO,vit,0.999999787881227,1.0,water,batch,100,Mahalanobis,0.98105
+NICO,vit,0.999999787881227,1.0,water,batch,100,ReAct,0.91785
+NICO,vit,0.999999787881227,1.0,water,batch,100,ViM,0.9692
+NICO,vit,0.999999787881227,1.0,water,batch,100,"Max softmax (AC, DoC, ATC-MC)",0.9841
+NICO,vit,0.999999787881227,1.0,water,batch,100,Entropy (ATC-NE),0.99085
+NICO,vit,0.999999787881227,1.0,water,batch,100,ATC-MC rate,0.9801
+NICO,vit,0.999999787881227,1.0,water,batch,100,ATC-NE rate,0.983
+NICO,vit,0.999999787881227,1.0,water,batch,100,NuclearNorm,0.9798
+NICO,vit,0.999999787881227,1.0,water,batch,100,COT,0.99855
+NICO,vit,0.999999787881227,1.0,water,batch,100,LabelShiftL1,0.99445
+NICO,vit,0.999999787881227,1.0,water,batch,100,MDE,0.6993
+NICO,vit,0.999999787881227,1.0,water,batch,100,Energy (MDE),0.9599
+NICO,vit,0.999999787881227,1.0,water,batch,100,MaNo,0.98665
+NICO,vit,0.999999787881227,1.0,water,batch,100,MaNo (Taylor),0.75325
+NICO,vit,0.999999787881227,1.0,water,batch,100,Dispersion,0.5905
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,sample,1,kNN,0.56146575
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,sample,1,GradNorm,0.6836623749999999
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,sample,1,UniformCE,0.722694
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,sample,1,Entropy,0.7226946249999999
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,sample,1,Energy,0.723141375
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,sample,1,MSP,0.720566875
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,sample,1,Mahalanobis,0.6768125
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,sample,1,ReAct,0.60640125
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,sample,1,ViM,0.8007005
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,sample,1,"Max softmax (AC, DoC, ATC-MC)",0.7071630000000001
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,sample,1,Entropy (ATC-NE),0.720834625
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,sample,1,Energy (MDE),0.723159625
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,sample,1,MaNo,0.7226638749999998
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,sample,1,MaNo (Taylor),0.503397
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,sample,1,kNN,0.5477842500000001
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,sample,1,GradNorm,0.602015
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,sample,1,UniformCE,0.6886645
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,sample,1,Entropy,0.688664625
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,sample,1,Energy,0.6878525
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,sample,1,MSP,0.687953375
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,sample,1,Mahalanobis,0.54192525
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,sample,1,ReAct,0.5194525
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,sample,1,ViM,0.6948655
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,sample,1,"Max softmax (AC, DoC, ATC-MC)",0.6775917499999999
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,sample,1,Entropy (ATC-NE),0.68779825
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,sample,1,Energy (MDE),0.687827125
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,sample,1,MaNo,0.6886881250000001
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,sample,1,MaNo (Taylor),0.36546825
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,10,kNN,0.52395
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,10,GradNorm,0.91955
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,10,UniformCE,0.9373
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,10,Entropy,0.99395
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,10,Energy,0.93795
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,10,MSP,0.9934
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,10,Mahalanobis,0.9657
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,10,ReAct,0.74505
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,10,ViM,0.99015
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,10,"Max softmax (AC, DoC, ATC-MC)",0.993375
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,10,Entropy (ATC-NE),0.99395
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,10,ATC-MC rate,0.97025
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,10,ATC-NE rate,0.97025
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,10,NuclearNorm,0.96795
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,10,COT,0.66905
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,10,LabelShiftL1,0.45025
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,10,MDE,0.83865
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,10,Energy (MDE),0.93795
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,10,MaNo,0.9307
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,10,MaNo (Taylor),0.5325500000000001
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,10,Dispersion,0.95715
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,10,kNN,0.5579999999999999
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,10,GradNorm,0.80445
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,10,UniformCE,0.88025
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,10,Entropy,0.90415
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,10,Energy,0.87995
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,10,MSP,0.87235
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,10,Mahalanobis,0.5162
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,10,ReAct,0.56365
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,10,ViM,0.9101
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,10,"Max softmax (AC, DoC, ATC-MC)",0.872375
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,10,Entropy (ATC-NE),0.90405
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,10,ATC-MC rate,0.7373000000000001
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,10,ATC-NE rate,0.7373000000000001
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,10,NuclearNorm,0.834
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,10,COT,0.57995
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,10,LabelShiftL1,0.5173
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,10,MDE,0.8224
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,10,Energy (MDE),0.8800000000000001
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,10,MaNo,0.7589
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,10,MaNo (Taylor),0.1671
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,10,Dispersion,0.87375
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,25,kNN,0.45495
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,25,GradNorm,0.99325
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,25,UniformCE,0.9983
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,25,Entropy,0.99965
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,25,Energy,0.99835
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,25,MSP,0.9998
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,25,Mahalanobis,0.99905
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,25,ReAct,0.8496499999999999
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,25,ViM,1.0
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,25,"Max softmax (AC, DoC, ATC-MC)",0.9998
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,25,Entropy (ATC-NE),0.99965
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,25,ATC-MC rate,0.9989
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,25,ATC-NE rate,0.9989
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,25,NuclearNorm,0.99755
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,25,COT,0.81535
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,25,LabelShiftL1,0.4625499999999999
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,25,MDE,0.9707
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,25,Energy (MDE),0.99835
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,25,MaNo,0.95215
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,25,MaNo (Taylor),0.4344
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,25,Dispersion,1.0
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,25,kNN,0.7302000000000001
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,25,GradNorm,0.91255
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,25,UniformCE,0.97475
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,25,Entropy,0.9817
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,25,Energy,0.9746
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,25,MSP,0.961
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,25,Mahalanobis,0.6324000000000001
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,25,ReAct,0.5591
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,25,ViM,0.98345
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,25,"Max softmax (AC, DoC, ATC-MC)",0.96105
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,25,Entropy (ATC-NE),0.9817
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,25,ATC-MC rate,0.8266500000000001
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,25,ATC-NE rate,0.8266500000000001
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,25,NuclearNorm,0.9467
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,25,COT,0.6221
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,25,LabelShiftL1,0.4961
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,25,MDE,0.93555
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,25,Energy (MDE),0.9746
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,25,MaNo,0.8280000000000001
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,25,MaNo (Taylor),0.0404
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,25,Dispersion,0.9721
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,100,kNN,0.3643
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,100,GradNorm,1.0
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,100,UniformCE,1.0
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,100,Entropy,1.0
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,100,Energy,1.0
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,100,MSP,1.0
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,100,Mahalanobis,1.0
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,100,ReAct,0.9921
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,100,ViM,1.0
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,100,"Max softmax (AC, DoC, ATC-MC)",1.0
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,100,Entropy (ATC-NE),1.0
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,100,ATC-MC rate,1.0
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,100,ATC-NE rate,1.0
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,100,NuclearNorm,1.0
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,100,COT,0.99245
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,100,LabelShiftL1,0.5784
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,100,MDE,1.0
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,100,Energy (MDE),1.0
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,100,MaNo,0.9961
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,100,MaNo (Taylor),0.41395
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Test,batch,100,Dispersion,1.0
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,100,kNN,0.82895
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,100,GradNorm,0.99755
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,100,UniformCE,1.0
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,100,Entropy,1.0
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,100,Energy,1.0
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,100,MSP,0.99955
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,100,Mahalanobis,0.6888500000000001
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,100,ReAct,0.70615
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,100,ViM,1.0
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,100,"Max softmax (AC, DoC, ATC-MC)",0.99955
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,100,Entropy (ATC-NE),1.0
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,100,ATC-MC rate,0.984525
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,100,ATC-NE rate,0.984525
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,100,NuclearNorm,0.9999
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,100,COT,0.8412499999999999
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,100,LabelShiftL1,0.5941
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,100,MDE,0.9993
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,100,Energy (MDE),1.0
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,100,MaNo,0.985
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,100,MaNo (Taylor),0.0001
+Camelyon17,resnet,0.9999983094442604,1.0,OoD Val,batch,100,Dispersion,0.99975
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,sample,1,kNN,0.927568375
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,sample,1,GradNorm,0.75565825
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,sample,1,UniformCE,0.7997919999999998
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,sample,1,Entropy,0.7997919999999998
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,sample,1,Energy,0.8030189999999999
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,sample,1,MSP,0.799792
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,sample,1,Mahalanobis,0.9644715
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,sample,1,ReAct,0.899029
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,sample,1,ViM,0.93063
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,sample,1,"Max softmax (AC, DoC, ATC-MC)",0.7997026250000001
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,sample,1,Entropy (ATC-NE),0.799791
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,sample,1,Energy (MDE),0.803049625
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,sample,1,MaNo,0.443364375
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,sample,1,MaNo (Taylor),0.443364375
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,sample,1,kNN,0.7410702500000002
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,sample,1,GradNorm,0.602291
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,sample,1,UniformCE,0.594516125
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,sample,1,Entropy,0.5945162500000001
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,sample,1,Energy,0.5948107499999999
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,sample,1,MSP,0.594514875
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,sample,1,Mahalanobis,0.700565125
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,sample,1,ReAct,0.61482825
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,sample,1,ViM,0.70046875
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,sample,1,"Max softmax (AC, DoC, ATC-MC)",0.5944658749999999
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,sample,1,Entropy (ATC-NE),0.59451425
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,sample,1,Energy (MDE),0.59483375
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,sample,1,MaNo,0.5239735000000001
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,sample,1,MaNo (Taylor),0.5239735000000001
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,10,kNN,0.99995
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,10,GradNorm,0.97215
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,10,UniformCE,0.9936
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,10,Entropy,0.975
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,10,Energy,0.9941
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,10,MSP,0.94225
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,10,Mahalanobis,1.0
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,10,ReAct,0.99765
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,10,ViM,1.0
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,10,"Max softmax (AC, DoC, ATC-MC)",0.94225
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,10,Entropy (ATC-NE),0.975
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,10,ATC-MC rate,0.74545
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,10,ATC-NE rate,0.74545
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,10,NuclearNorm,0.97665
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,10,COT,0.86555
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,10,LabelShiftL1,0.7076
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,10,MDE,0.9453
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,10,Energy (MDE),0.9941
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,10,MaNo,0.32705
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,10,MaNo (Taylor),0.32705
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,10,Dispersion,0.9901
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,10,kNN,0.92935
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,10,GradNorm,0.7931
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,10,UniformCE,0.76105
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,10,Entropy,0.8021
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,10,Energy,0.7596
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,10,MSP,0.7891
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,10,Mahalanobis,0.89825
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,10,ReAct,0.7953999999999999
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,10,ViM,0.92655
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,10,"Max softmax (AC, DoC, ATC-MC)",0.7893249999999999
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,10,Entropy (ATC-NE),0.8023000000000001
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,10,ATC-MC rate,0.6438
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,10,ATC-NE rate,0.6438
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,10,NuclearNorm,0.7961
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,10,COT,0.61505
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,10,LabelShiftL1,0.5334500000000001
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,10,MDE,0.4357499999999999
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,10,Energy (MDE),0.7595500000000002
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,10,MaNo,0.56105
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,10,MaNo (Taylor),0.56105
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,10,Dispersion,0.7929750000000001
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,25,kNN,1.0
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,25,GradNorm,0.9999
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,25,UniformCE,1.0
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,25,Entropy,0.9998
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,25,Energy,1.0
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,25,MSP,0.99905
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,25,Mahalanobis,1.0
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,25,ReAct,1.0
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,25,ViM,1.0
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,25,"Max softmax (AC, DoC, ATC-MC)",0.99905
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,25,Entropy (ATC-NE),0.9998
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,25,ATC-MC rate,0.9024
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,25,ATC-NE rate,0.9024
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,25,NuclearNorm,1.0
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,25,COT,0.97245
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,25,LabelShiftL1,0.91185
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,25,MDE,0.9967
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,25,Energy (MDE),1.0
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,25,MaNo,0.41205
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,25,MaNo (Taylor),0.41205
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,25,Dispersion,1.0
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,25,kNN,0.9977
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,25,GradNorm,0.9186
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,25,UniformCE,0.88025
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,25,Entropy,0.94845
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,25,Energy,0.8777499999999999
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,25,MSP,0.93565
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,25,Mahalanobis,0.9898
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,25,ReAct,0.94045
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,25,ViM,0.99735
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,25,"Max softmax (AC, DoC, ATC-MC)",0.9357
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,25,Entropy (ATC-NE),0.9485
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,25,ATC-MC rate,0.707325
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,25,ATC-NE rate,0.707325
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,25,NuclearNorm,0.94205
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,25,COT,0.69475
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,25,LabelShiftL1,0.47265
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,25,MDE,0.313
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,25,Energy (MDE),0.8777499999999999
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,25,MaNo,0.64105
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,25,MaNo (Taylor),0.64105
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,25,Dispersion,0.9062
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,100,kNN,1.0
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,100,GradNorm,1.0
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,100,UniformCE,1.0
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,100,Entropy,1.0
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,100,Energy,1.0
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,100,MSP,1.0
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,100,Mahalanobis,1.0
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,100,ReAct,1.0
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,100,ViM,1.0
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,100,"Max softmax (AC, DoC, ATC-MC)",1.0
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,100,Entropy (ATC-NE),1.0
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,100,ATC-MC rate,0.994625
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,100,ATC-NE rate,0.994625
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,100,NuclearNorm,1.0
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,100,COT,1.0
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,100,LabelShiftL1,0.99985
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,100,MDE,1.0
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,100,Energy (MDE),1.0
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,100,MaNo,0.2722499999999999
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,100,MaNo (Taylor),0.2722499999999999
+Camelyon17,vit,0.999998621464034,1.0,OoD Test,batch,100,Dispersion,1.0
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,100,kNN,1.0
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,100,GradNorm,0.999
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,100,UniformCE,0.9956
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,100,Entropy,0.99975
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,100,Energy,0.9954
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,100,MSP,0.9993
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,100,Mahalanobis,1.0
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,100,ReAct,0.9995
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,100,ViM,1.0
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,100,"Max softmax (AC, DoC, ATC-MC)",0.9993
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,100,Entropy (ATC-NE),0.99975
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,100,ATC-MC rate,0.9345
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,100,ATC-NE rate,0.9345
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,100,NuclearNorm,0.99985
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,100,COT,0.92215
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,100,LabelShiftL1,0.6052500000000001
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,100,MDE,0.1853
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,100,Energy (MDE),0.99535
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,100,MaNo,0.7801500000000001
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,100,MaNo (Taylor),0.7801500000000001
+Camelyon17,vit,0.999998621464034,1.0,OoD Val,batch,100,Dispersion,0.99845
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,sample,1,kNN,0.767443875
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,sample,1,GradNorm,0.4396035
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,sample,1,UniformCE,0.42713825
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,sample,1,Entropy,0.45623375
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,sample,1,Energy,0.46970925
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,sample,1,MSP,0.44799775
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,sample,1,Mahalanobis,0.6935905
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,sample,1,ReAct,0.49564625
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,sample,1,ViM,0.57323475
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,sample,1,"Max softmax (AC, DoC, ATC-MC)",0.44794375
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,sample,1,Entropy (ATC-NE),0.4562502499999999
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,sample,1,Energy (MDE),0.46971175
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,sample,1,MaNo,0.4490787499999999
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,sample,1,MaNo (Taylor),0.414639
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,sample,1,kNN,0.7061181249999999
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,sample,1,GradNorm,0.537204625
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,sample,1,UniformCE,0.563153625
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,sample,1,Entropy,0.601637
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,sample,1,Energy,0.57329225
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,sample,1,MSP,0.6058085
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,sample,1,Mahalanobis,0.619124
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,sample,1,ReAct,0.53841725
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,sample,1,ViM,0.60976675
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,sample,1,"Max softmax (AC, DoC, ATC-MC)",0.6058423749999999
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,sample,1,Entropy (ATC-NE),0.60164125
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,sample,1,Energy (MDE),0.5732949999999999
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,sample,1,MaNo,0.6057887499999999
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,sample,1,MaNo (Taylor),0.55105475
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,10,kNN,0.9863
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,10,GradNorm,0.37515
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,10,UniformCE,0.36035
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,10,Entropy,0.4166499999999999
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,10,Energy,0.46455
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,10,MSP,0.37475
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,10,Mahalanobis,0.90465
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,10,ReAct,0.4764
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,10,ViM,0.7276499999999999
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,10,"Max softmax (AC, DoC, ATC-MC)",0.3749
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,10,Entropy (ATC-NE),0.4166499999999999
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,10,ATC-MC rate,0.362075
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,10,ATC-NE rate,0.39505
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,10,NuclearNorm,0.5786
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,10,COT,0.59425
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,10,LabelShiftL1,0.55585
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,10,MDE,0.4308
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,10,Energy (MDE),0.4646
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,10,MaNo,0.3934500000000001
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,10,MaNo (Taylor),0.1707499999999999
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,10,Dispersion,0.5337000000000001
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,10,kNN,0.95605
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,10,GradNorm,0.6739499999999999
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,10,UniformCE,0.7179500000000001
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,10,Entropy,0.79075
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,10,Energy,0.6871499999999999
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,10,MSP,0.7818
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,10,Mahalanobis,0.7805500000000001
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,10,ReAct,0.5935
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,10,ViM,0.7783
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,10,"Max softmax (AC, DoC, ATC-MC)",0.7818
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,10,Entropy (ATC-NE),0.7907
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,10,ATC-MC rate,0.71605
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,10,ATC-NE rate,0.71035
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,10,NuclearNorm,0.6289
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,10,COT,0.7902500000000001
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,10,LabelShiftL1,0.7112499999999999
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,10,MDE,0.41755
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,10,Energy (MDE),0.6871999999999999
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,10,MaNo,0.80935
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,10,MaNo (Taylor),0.668
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,10,Dispersion,0.58975
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,25,kNN,0.99965
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,25,GradNorm,0.32015
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,25,UniformCE,0.3161
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,25,Entropy,0.31565
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,25,Energy,0.43715
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,25,MSP,0.2795
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,25,Mahalanobis,0.97995
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,25,ReAct,0.5015999999999999
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,25,ViM,0.82625
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,25,"Max softmax (AC, DoC, ATC-MC)",0.2795999999999999
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,25,Entropy (ATC-NE),0.31565
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,25,ATC-MC rate,0.282625
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,25,ATC-NE rate,0.286
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,25,NuclearNorm,0.7498
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,25,COT,0.4865
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,25,LabelShiftL1,0.52155
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,25,MDE,0.3436499999999999
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,25,Energy (MDE),0.4371
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,25,MaNo,0.2979
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,25,MaNo (Taylor),0.03775
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,25,Dispersion,0.5241
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,25,kNN,0.99705
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,25,GradNorm,0.7508
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,25,UniformCE,0.8109500000000001
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,25,Entropy,0.9065
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,25,Energy,0.80155
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,25,MSP,0.9172
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,25,Mahalanobis,0.87625
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,25,ReAct,0.6587
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,25,ViM,0.90145
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,25,"Max softmax (AC, DoC, ATC-MC)",0.91725
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,25,Entropy (ATC-NE),0.90655
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,25,ATC-MC rate,0.8499
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,25,ATC-NE rate,0.82765
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,25,NuclearNorm,0.7242000000000001
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,25,COT,0.92275
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,25,LabelShiftL1,0.8673500000000001
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,25,MDE,0.49235
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,25,Energy (MDE),0.8015
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,25,MaNo,0.925
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,25,MaNo (Taylor),0.7814
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,25,Dispersion,0.56955
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,100,kNN,1.0
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,100,GradNorm,0.1982
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,100,UniformCE,0.1440499999999999
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,100,Entropy,0.1563
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,100,Energy,0.2966499999999999
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,100,MSP,0.1078
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,100,Mahalanobis,1.0
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,100,ReAct,0.45755
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,100,ViM,0.94295
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,100,"Max softmax (AC, DoC, ATC-MC)",0.10785
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,100,Entropy (ATC-NE),0.1563
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,100,ATC-MC rate,0.095575
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,100,ATC-NE rate,0.112525
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,100,NuclearNorm,0.9907
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,100,COT,0.5146000000000001
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,100,LabelShiftL1,0.6119
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,100,MDE,0.3978
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,100,Energy (MDE),0.2966
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,100,MaNo,0.135
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,100,MaNo (Taylor),0.0001
+IWildCam,resnet,0.999999900232053,1.0,OoD Test,batch,100,Dispersion,0.47815
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,100,kNN,1.0
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,100,GradNorm,0.93875
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,100,UniformCE,0.974
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,100,Entropy,0.99725
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,100,Energy,0.9241
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,100,MSP,0.99735
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,100,Mahalanobis,0.981
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,100,ReAct,0.7978
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,100,ViM,0.98525
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,100,"Max softmax (AC, DoC, ATC-MC)",0.99735
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,100,Entropy (ATC-NE),0.99725
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,100,ATC-MC rate,0.982325
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,100,ATC-NE rate,0.973125
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,100,NuclearNorm,0.94655
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,100,COT,0.9865
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,100,LabelShiftL1,0.9878
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,100,MDE,0.6228
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,100,Energy (MDE),0.9241
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,100,MaNo,0.99835
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,100,MaNo (Taylor),0.95425
+IWildCam,resnet,0.999999900232053,1.0,OoD Val,batch,100,Dispersion,0.72535
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,sample,1,kNN,0.7135297500000001
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,sample,1,GradNorm,0.4648165
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,sample,1,UniformCE,0.518335625
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,sample,1,Entropy,0.5308065
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,sample,1,Energy,0.547870875
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,sample,1,MSP,0.5324395000000001
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,sample,1,Mahalanobis,0.575393375
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,sample,1,ReAct,0.615055
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,sample,1,ViM,0.6323156249999999
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,sample,1,"Max softmax (AC, DoC, ATC-MC)",0.5324926249999999
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,sample,1,Entropy (ATC-NE),0.5308137500000001
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,sample,1,Energy (MDE),0.5478717500000001
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,sample,1,MaNo,0.53218025
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,sample,1,MaNo (Taylor),0.5367265
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,sample,1,kNN,0.7215016249999999
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,sample,1,GradNorm,0.528788125
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,sample,1,UniformCE,0.575445125
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,sample,1,Entropy,0.6175035
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,sample,1,Energy,0.618277
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,sample,1,MSP,0.610392
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,sample,1,Mahalanobis,0.61890175
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,sample,1,ReAct,0.612833375
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,sample,1,ViM,0.66706975
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,sample,1,"Max softmax (AC, DoC, ATC-MC)",0.6103826250000001
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,sample,1,Entropy (ATC-NE),0.6175057500000001
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,sample,1,Energy (MDE),0.618279
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,sample,1,MaNo,0.6117524999999999
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,sample,1,MaNo (Taylor),0.60341775
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,10,kNN,0.97815
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,10,GradNorm,0.38225
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,10,UniformCE,0.5223
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,10,Entropy,0.65845
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,10,Energy,0.65155
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,10,MSP,0.6678999999999999
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,10,Mahalanobis,0.7268999999999999
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,10,ReAct,0.8079000000000001
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,10,ViM,0.86985
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,10,"Max softmax (AC, DoC, ATC-MC)",0.668075
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,10,Entropy (ATC-NE),0.6584
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,10,ATC-MC rate,0.653125
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,10,ATC-NE rate,0.6936249999999999
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,10,NuclearNorm,0.7586999999999999
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,10,COT,0.4768999999999999
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,10,LabelShiftL1,0.4079
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,10,MDE,0.4987999999999999
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,10,Energy (MDE),0.6515000000000001
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,10,MaNo,0.6095
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,10,MaNo (Taylor),0.736
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,10,Dispersion,0.6991499999999999
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,10,kNN,0.979
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,10,GradNorm,0.6077500000000001
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,10,UniformCE,0.78535
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,10,Entropy,0.8549500000000001
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,10,Energy,0.8514
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,10,MSP,0.8397
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,10,Mahalanobis,0.81355
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,10,ReAct,0.8070499999999999
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,10,ViM,0.9232
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,10,"Max softmax (AC, DoC, ATC-MC)",0.8397
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,10,Entropy (ATC-NE),0.8549500000000001
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,10,ATC-MC rate,0.7924249999999999
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,10,ATC-NE rate,0.7724749999999999
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,10,NuclearNorm,0.7021
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,10,COT,0.76595
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,10,LabelShiftL1,0.65745
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,10,MDE,0.69635
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,10,Energy (MDE),0.8515
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,10,MaNo,0.8357
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,10,MaNo (Taylor),0.7635500000000002
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,10,Dispersion,0.59985
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,25,kNN,0.99705
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,25,GradNorm,0.31635
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,25,UniformCE,0.5126999999999999
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,25,Entropy,0.6807500000000001
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,25,Energy,0.7136999999999999
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,25,MSP,0.6981
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,25,Mahalanobis,0.81085
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,25,ReAct,0.929
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,25,ViM,0.94425
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,25,"Max softmax (AC, DoC, ATC-MC)",0.6980999999999999
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,25,Entropy (ATC-NE),0.6807500000000001
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,25,ATC-MC rate,0.66345
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,25,ATC-NE rate,0.767775
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,25,NuclearNorm,0.91115
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,25,COT,0.38775
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,25,LabelShiftL1,0.27635
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,25,MDE,0.53965
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,25,Energy (MDE),0.7137500000000001
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,25,MaNo,0.59015
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,25,MaNo (Taylor),0.78485
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,25,Dispersion,0.8170000000000001
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,25,kNN,0.99905
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,25,GradNorm,0.62595
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,25,UniformCE,0.84405
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,25,Entropy,0.94505
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,25,Energy,0.92595
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,25,MSP,0.91965
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,25,Mahalanobis,0.90895
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,25,ReAct,0.8866499999999999
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,25,ViM,0.975
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,25,"Max softmax (AC, DoC, ATC-MC)",0.91975
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,25,Entropy (ATC-NE),0.94505
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,25,ATC-MC rate,0.844625
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,25,ATC-NE rate,0.847825
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,25,NuclearNorm,0.73145
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,25,COT,0.8854
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,25,LabelShiftL1,0.7774500000000001
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,25,MDE,0.7835
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,25,Energy (MDE),0.9258
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,25,MaNo,0.9291
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,25,MaNo (Taylor),0.81925
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,25,Dispersion,0.72365
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,100,kNN,1.0
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,100,GradNorm,0.11425
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,100,UniformCE,0.46955
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,100,Entropy,0.7934499999999999
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,100,Energy,0.8425999999999999
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,100,MSP,0.8348
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,100,Mahalanobis,0.96325
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,100,ReAct,0.99975
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,100,ViM,1.0
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,100,"Max softmax (AC, DoC, ATC-MC)",0.8348
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,100,Entropy (ATC-NE),0.7935
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,100,ATC-MC rate,0.8256
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,100,ATC-NE rate,0.8776
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,100,NuclearNorm,0.9992
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,100,COT,0.298
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,100,LabelShiftL1,0.1518499999999999
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,100,MDE,0.62105
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,100,Energy (MDE),0.8425999999999999
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,100,MaNo,0.6519
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,100,MaNo (Taylor),0.9181
+IWildCam,vit,0.9999998738577563,1.0,OoD Test,batch,100,Dispersion,0.98225
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,100,kNN,1.0
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,100,GradNorm,0.75465
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,100,UniformCE,0.98685
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,100,Entropy,0.99885
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,100,Energy,0.9994
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,100,MSP,0.99605
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,100,Mahalanobis,0.9889
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,100,ReAct,0.9986
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,100,ViM,1.0
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,100,"Max softmax (AC, DoC, ATC-MC)",0.99595
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,100,Entropy (ATC-NE),0.99885
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,100,ATC-MC rate,0.9737
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,100,ATC-NE rate,0.96285
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,100,NuclearNorm,0.93995
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,100,COT,0.97915
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,100,LabelShiftL1,0.91935
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,100,MDE,0.976
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,100,Energy (MDE),0.9994
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,100,MaNo,0.99645
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,100,MaNo (Taylor),0.9365
+IWildCam,vit,0.9999998738577563,1.0,OoD Val,batch,100,Dispersion,0.929

@@ -1,0 +1,35 @@
+Dataset,Model,fold,Energy,Entropy,GradNorm,MSP,Mahalanobis,ReAct,UniformCE,ViM,kNN
+CCT,resnet,OoD Test,8.0,5.0,7.0,6.0,1.0,2.0,9.0,3.0,4.0
+CCT,resnet,OoD Val,9.0,5.0,7.0,6.0,1.0,2.0,8.0,3.0,4.0
+CCT,vit,OoD Test,4.0,7.0,9.0,8.0,3.0,5.0,6.0,2.0,1.0
+CCT,vit,OoD Val,5.0,7.0,9.0,8.0,3.0,4.0,6.0,2.0,1.0
+Camelyon17,resnet,OoD Test,7.0,5.0,8.0,5.0,1.0,9.0,5.0,3.0,2.0
+Camelyon17,resnet,OoD Val,6.0,8.0,5.0,8.0,3.0,4.0,8.0,1.0,2.0
+Camelyon17,vit,OoD Test,5.0,7.0,9.0,7.0,1.0,4.0,7.0,3.0,2.0
+Camelyon17,vit,OoD Val,1.0,3.0,5.0,3.0,9.0,6.0,3.0,8.0,7.0
+IWildCam,resnet,OoD Test,2.0,4.0,7.0,5.0,3.0,1.0,8.0,6.0,9.0
+IWildCam,resnet,OoD Val,1.0,8.0,5.0,9.0,6.0,3.0,4.0,7.0,2.0
+IWildCam,vit,OoD Test,5.0,4.0,7.0,1.0,2.0,6.0,3.0,8.0,9.0
+IWildCam,vit,OoD Val,2.0,8.0,7.0,9.0,4.0,5.0,6.0,3.0,1.0
+ImageNet,resnet,ImageNet-R,9.0,6.0,1.0,7.0,5.0,2.0,8.0,3.0,4.0
+ImageNet,vit,ImageNet-R,2.0,7.0,3.0,5.0,8.5,6.0,4.0,8.5,1.0
+NICO,resnet,autumn,7.0,9.0,5.0,8.0,2.0,4.0,6.0,3.0,1.0
+NICO,resnet,grass,7.0,8.0,6.0,9.0,1.0,3.0,5.0,4.0,2.0
+NICO,resnet,outdoor,6.0,9.0,5.0,8.0,2.0,4.0,7.0,3.0,1.0
+NICO,resnet,rock,5.0,9.0,6.0,8.0,2.0,4.0,7.0,3.0,1.0
+NICO,resnet,water,6.0,9.0,5.0,8.0,2.0,4.0,7.0,3.0,1.0
+NICO,vit,autumn,6.0,3.0,4.0,2.0,7.0,9.0,5.0,8.0,1.0
+NICO,vit,grass,8.0,3.0,6.0,2.0,4.0,9.0,5.0,7.0,1.0
+NICO,vit,outdoor,6.0,1.0,4.0,2.0,8.0,7.0,5.0,9.0,3.0
+NICO,vit,rock,5.0,1.0,3.0,2.0,9.0,7.0,4.0,8.0,6.0
+NICO,vit,water,7.0,1.0,4.0,2.0,6.0,8.0,5.0,9.0,3.0
+Office31,resnet,dslr,8.0,2.0,6.0,1.0,3.0,8.0,8.0,5.0,4.0
+Office31,resnet,webcam,8.0,5.0,6.0,4.0,2.0,8.0,8.0,3.0,1.0
+Office31,vit,dslr,5.0,8.0,1.0,9.0,3.0,7.0,4.0,2.0,6.0
+Office31,vit,webcam,8.0,3.0,1.0,5.0,7.0,6.0,2.0,4.0,9.0
+OfficeHome,resnet,Art,7.0,9.0,5.0,6.0,4.0,2.0,8.0,1.0,3.0
+OfficeHome,resnet,Clipart,9.0,7.0,4.0,8.0,1.0,6.0,5.0,3.0,2.0
+OfficeHome,resnet,Product,1.0,4.0,6.0,3.0,2.0,9.0,5.0,8.0,7.0
+OfficeHome,vit,Art,5.0,9.0,6.0,8.0,2.0,4.0,7.0,1.0,3.0
+OfficeHome,vit,Clipart,1.0,5.0,4.0,6.0,9.0,3.0,2.0,8.0,7.0
+OfficeHome,vit,Product,2.0,6.0,1.0,8.0,9.0,4.0,3.0,7.0,5.0

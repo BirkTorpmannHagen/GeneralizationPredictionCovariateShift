@@ -8,7 +8,6 @@
 
 # Python caches
 __pycache__/
-
 # Data, feature caches, checkpoints and training logs (regenerable, multi-GB)
 data/
 classifier_logs/
@@ -23,3 +22,9 @@ figures/ranking_method_rows.csv
 figures/shift_detection_rows.csv
 figures/seq_length_rows.csv
 figures/label_shift_rows.csv
+figures/batch_size_rows.csv
+figures/batch_size_parts/
+figures/interchange_parts/
+figures/softmax_stats_subsets*.csv
+figures/calibration_grid_data.csv
+figures/*.bak.csv
