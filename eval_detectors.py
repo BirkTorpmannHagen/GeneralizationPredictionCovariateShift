@@ -73,6 +73,10 @@ TESTBEDS = {
     "IWildCam": IWildCamTestBed,
 }
 
+# ResNet only; not part of the paper's benchmark set, so kept out of TESTBEDS (collect_all() defaults to TESTBEDS).
+from testbeds.imagenet_shift import ImageNetTestBed
+IMAGENET_TESTBEDS = {"ImageNet": ImageNetTestBed}
+
 
 def _feature_data_dir(model):
     return f"data/{model}/feature_data"
@@ -153,7 +157,7 @@ def collect_all(
     modes = modes if modes is not None else SYNTHETIC_SHIFTS + ["normal"]
 
     for dataset_name in datasets:
-        constructor = TESTBEDS[dataset_name]
+        constructor = TESTBEDS.get(dataset_name) or IMAGENET_TESTBEDS[dataset_name]
         for model in models:
             if dataset_name == "Polyp" and model not in SEG_MODELS:
                 continue

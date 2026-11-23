@@ -27,8 +27,9 @@ def _labels_from_marginal(pi, n, rng):
     return np.repeat(np.arange(len(pi)), counts)
 
 
-def cot_error(P, pi, rng):
-    """COT predicted error: W(P_pred, P_source_labels) with cost ||p - e_y||_inf."""
+def cot_costs(P, pi, rng):
+    """Per-sample transport costs of the optimal plan between the confidence vectors P and one-hot labels drawn to
+    match the source label marginal pi, with cost ||p - e_y||_inf (Lu et al., 2023)."""
     N, C = P.shape
     labels = _labels_from_marginal(pi, N, rng)
     order = np.argsort(-P, axis=1)
@@ -40,7 +41,49 @@ def cot_error(P, pi, rng):
     cost_by_class = np.maximum(1.0 - P, other_max)  # N x C
     cost = cost_by_class[:, labels]                  # N x N
     r, c = linear_sum_assignment(cost)
-    return float(cost[r, c].mean())
+    return cost[r, c]
+
+
+def cot_error(P, pi, rng):
+    """COT predicted error: W(P_pred, P_source_labels) with cost ||p - e_y||_inf (mean transport cost)."""
+    return float(cot_costs(P, pi, rng).mean())
+
+
+def cott_threshold(P_val, y_val, pi, rng):
+    """COTT threshold (Lu et al., 2023, Sec. 3.2): the transport cost t on the labeled validation set such that the
+    fraction of validation samples with cost >= t equals the validation error."""
+    err = float((P_val.argmax(1) != y_val).mean())
+    return float(np.quantile(cot_costs(P_val, pi, rng), 1.0 - err))
+
+
+def cott_error(P, pi, t, rng):
+    """COTT predicted error: fraction of samples whose transport cost is at least the validation threshold t."""
+    return float((cot_costs(P, pi, rng) >= t).mean())
+
+
+# ----------------------------------------------------------------------------
+# Temperature scaling (Guo et al., 2017), fitted on labeled in-distribution validation logits
+# ----------------------------------------------------------------------------
+def softmax_t(Z, T=1.0):
+    Z = np.asarray(Z, dtype=np.float64) / T
+    Z = Z - Z.max(1, keepdims=True)
+    P = np.exp(Z)
+    return P / P.sum(1, keepdims=True)
+
+
+def fit_temperature(Z, y):
+    """Scalar temperature minimising the negative log-likelihood of labels y under softmax(Z / T)."""
+    from scipy.optimize import minimize_scalar
+    Z = np.asarray(Z, dtype=np.float64)
+    y = np.asarray(y, dtype=int)
+
+    def nll(log_t):
+        z = Z / np.exp(log_t)
+        m = z.max(1, keepdims=True)
+        lse = m[:, 0] + np.log(np.exp(z - m).sum(1))
+        return float((lse - z[np.arange(len(y)), y]).mean())
+    res = minimize_scalar(nll, bounds=(-3.0, 4.0), method="bounded")
+    return float(np.exp(res.x))
 
 
 # ----------------------------------------------------------------------------

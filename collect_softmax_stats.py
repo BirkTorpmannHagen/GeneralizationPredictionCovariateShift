@@ -41,12 +41,12 @@ import pandas as pd
 import torch
 import torch.nn.functional as F
 
-from eval_detectors import TESTBEDS
+from eval_detectors import IMAGENET_TESTBEDS, TESTBEDS
 from features import _shared
 from uae_stats import cot_error, dispersion, mano, nuclear_norm, projection_matrix
 from utils import SYNTHETIC_SHIFTS
 
-CLASSIF = ["CCT", "OfficeHome", "Office31", "NICO", "Camelyon17", "IWildCam"]
+CLASSIF = ["CCT", "OfficeHome", "Office31", "NICO", "Camelyon17", "IWildCam", "ImageNet"]
 MODELS = ["resnet", "vit"]
 SAMPLE_CAP = 2000
 N_SUBSETS = 50
@@ -136,16 +136,24 @@ def _merge_save(new_rows, path, done):
     new.round(6).to_csv(path, index=False)
 
 
-def collect(datasets=CLASSIF, models=MODELS):
+def collect(datasets=CLASSIF, models=MODELS, keep_pairs=()):
+    """keep_pairs: (dataset, model) cells already complete in the existing CSVs; their rows are kept and the cell is skipped."""
     os.makedirs("figures", exist_ok=True)
     torch.manual_seed(SEED)
     rng = np.random.default_rng(SEED)
     rows, sub_rows = [], []
+    if keep_pairs:
+        for path, acc in ((OUT, rows), (OUT_SUB, sub_rows)):
+            old = pd.read_csv(path)
+            for d, m in keep_pairs:
+                acc.extend(old[(old["Dataset"] == d) & (old["Model"] == m)].to_dict("records"))
     for ds in datasets:
-        ctor = TESTBEDS.get(ds)
+        ctor = TESTBEDS.get(ds) or IMAGENET_TESTBEDS.get(ds)
         if ctor is None:
             continue
         for model in models:
+            if (ds, model) in keep_pairs:
+                continue
             pi = ref_mean = None
             for mode in ["normal"] + SYNTHETIC_SHIFTS:
                 try:

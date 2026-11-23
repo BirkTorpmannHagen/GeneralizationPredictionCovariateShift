@@ -8,16 +8,18 @@ Two questions, each answered with the same machinery:
      statistics the paper uses (raw mean score, and detection rate at the 0.95
      in-distribution quantile).
   B. How does the estimator rank against the UAE baselines?  The estimator enters
-     with its detector chosen by *nested* leave-one-shift-family-out selection
-     (the held-out family is never used to pick the detector), next to ATC, AC,
+     with its detector chosen by *nested* leave-one-shift-family-out selection on the
+     synthetic calibration families (no natural-shift labels are used), next to ATC, AC,
      DoC, Nuclear Norm, the COT-style score and the ATC-soft-rate regression.
 
 Protocol
 --------
+* Synthetic shifts are calibration data only: the linear accuracy map is fitted on them and the
+  nested detector selection runs on them.  Evaluation uses natural (organic) shift folds only;
+  ind_test / ind_val are not evaluation targets.
 * Block (the "dataset" of Demšar's setup) = one (Dataset, Model) pair.  Each block
-  gets one score per method: the mean MAE over its held-out folds, under the
-  leave-one-shift-family-out protocol of ``shift_type_loo_predictions``.  This is
-  computed for three scopes: all held-out folds, synthetic only, organic only.
+  gets one score per method: the mean MAE over its natural-shift folds, with the map fitted
+  on all synthetic calibration families.
 * Within a block, methods are ranked by MAE (1 = best; ties get the average rank).
 * Reported per method: average rank, median rank, number of wins (rank 1), and the
   full rank histogram (how often each method lands at each rank position).
@@ -31,8 +33,8 @@ Protocol
   incomplete.  ``detector_ranking(include_polyp=True)`` ranks the five detectors
   that do exist there.
 
-Selection never uses held-out labels: the nested selection for held-out family h
-runs an inner leave-one-family-out over the remaining calibration families.
+Selection never uses evaluation labels: the detector is chosen by a leave-one-family-out
+over the synthetic calibration families.
 
 Outputs go to figures/ranking_*.csv and figures/ranking_cd_*.pdf.
 """
@@ -61,7 +63,7 @@ from experiments.ablations import (
 from utils import DSD_PRINT_LUT, DSDS, FEATURE_COLUMN_ALIAS, load_data
 
 FIGDIR = "figures"
-CLASSIFICATION = ["CCT", "OfficeHome", "Office31", "NICO", "Camelyon17", "IWildCam"]
+CLASSIFICATION = ["CCT", "OfficeHome", "Office31", "NICO", "Camelyon17", "IWildCam", "ImageNet"]
 # Temporary exclusion for previews on a partially synced data folder, e.g.
 #   UAE_EXCLUDE_DATASETS=Camelyon17 python -m experiments.ranking_analysis
 _EXCLUDED = {d for d in os.environ.get("UAE_EXCLUDE_DATASETS", "").split(",") if d}
@@ -71,33 +73,31 @@ if _EXCLUDED:
 CLASSIFIERS = ["resnet", "vit"]
 SEGMENTORS = ["deeplabv3plus", "unet", "segformer"]
 OURS = "Ours-dr95 (nested sel.)"  # control method for the pairwise tests
+UNCALIBRATED = "Ours-dr95 (uncalibrated)"  # same selected detector, raw flag rate without the fitted map
 AGGREGATES = {
     "mean": lambda f: float(f["feature"].mean()),
     "dr95": None,  # detection rate at the 0.95 InD quantile, via _perfold_dr
 }
-# Accuracy-estimation analyses evaluate on every held-out fold (all synthetic intensities +
-# organic). The OOD-detection analysis (shift_detection.py) instead uses only organic folds and
-# the maximum-intensity fold of each synthetic family; see restrict_targets / max_intensity_only.
-SCOPES = ("All", "Synthetic", "Organic")
-MAX_SCOPES = ("All", "SyntheticMax", "Organic")
+# Synthetic shifts are used only for calibration (fitting the linear map, nested detector selection).
+# Every evaluation (accuracy estimation and shift detection) uses natural (organic) shift folds only.
+SCOPES = ("Organic",)
+EXCLUDED_FOLDS = ("train", "ind_val", "ind_test")
+# Natural-shift folds that are not evaluated. ImageNet-A is selected adversarially (images kept because a fixed
+# ResNet-50 misclassified them): a set of hard examples chosen on model failure, not a covariate shift.
+EXCLUDED_NATURAL_FOLDS = ("ImageNet-A",)
 
 
-def _fold_intensity(fold):
-    try:
-        return float(str(fold).rsplit("_", 1)[-1])
-    except ValueError:
-        return np.nan
+def is_natural_eval(rows):
+    """Boolean mask: natural (organic) shift folds that are evaluated."""
+    keep = (rows["category"] == "Organic") & ~rows["fold"].isin(EXCLUDED_FOLDS + EXCLUDED_NATURAL_FOLDS)
+    if "shift_type" in rows.columns:
+        keep &= rows["shift_type"] != "ind"
+    return keep
 
 
-def restrict_targets(rows):
-    """Keep organic folds and, per (Dataset, synthetic family), only the max-intensity fold."""
-    rows = rows.copy()
-    rows["intensity"] = rows["fold"].map(_fold_intensity)
-    syn = rows["category"] == "Synthetic"
-    max_int = rows[syn].groupby(["Dataset", "shift_type"])["intensity"].transform("max")
-    keep = ~syn
-    keep.loc[syn] = rows.loc[syn, "intensity"] == max_int
-    return rows[keep]
+def natural_eval_rows(rows):
+    """Evaluation targets: natural (organic) shift folds; train / ind_val / ind_test and synthetic folds excluded."""
+    return rows[is_natural_eval(rows)]
 
 
 # ----------------------------------------------------------------------------
@@ -148,41 +148,90 @@ def _inner_loso_mae(pf):
     return float(np.concatenate(errs).mean()) if errs else np.inf
 
 
-def _nested_selection_rows(tables, agg):
-    """Estimator with the detector chosen by nested LOSO; held-out labels never used."""
+# Methods that are computed but not reported. MaNo (Taylor) forces a normalisation outside the published
+# specification (the paper's own criterion always selects softmax on our classifiers), so only MaNo as specified is kept.
+EXCLUDED_METHODS = ("MaNo (Taylor)",)
+# Temperature scaling (fitted on the labeled InD validation fold) for the confidence-based UAE baselines.
+USE_TEMPERATURE_SCALING = True
+
+
+# Detector selection rule (label-free, synthetic calibration shifts only):
+#   "r2"   the detector whose linear map explains most of the variance of the accuracy drop over all synthetic folds
+#   "lofo" the detector with the lowest leave-one-shift-family-out MAE over the synthetic families (earlier rule)
+SELECTION = "r2"
+
+
+def _fit_r2(pf):
+    """R^2 of the linear map statistic -> accuracy drop on the synthetic folds in ``pf``."""
+    if len(pf) < 3 or pf["stat"].nunique() < 2:
+        return -np.inf
+    reg = LinearRegression().fit(pf[["stat"]].values, pf["gap"].values)
+    return float(reg.score(pf[["stat"]].values, pf["gap"].values))
+
+
+def select_detector(pools, rule=None):
+    """Pick one detector from {detector: synthetic per-fold table} by the selection rule."""
+    rule = SELECTION if rule is None else rule
+    if rule == "r2":
+        score = {d: _fit_r2(p) for d, p in pools.items()}
+        return max(score, key=score.get)
+    inner = {d: _inner_loso_mae(p) for d, p in pools.items()}
+    return min(inner, key=inner.get)
+
+
+def detects_synthetic_shift(pf):
+    """Validity check for a detection-rate candidate (no organic labels): averaged over the synthetic calibration folds,
+    the detector must flag the shifted data MORE often than the in-distribution validation fold (the calibration
+    fold; ind_test is never used). A detector that rates corrupted inputs as more in-distribution than clean ones
+    (e.g. ViM / Mahalanobis on ImageNet ViT, whose features move towards the class means under noise and low
+    contrast) cannot be calibrated on those folds."""
+    syn = pf[(pf["category"] == "Synthetic") & (pf["shift_type"] != "ind")]
+    iv = pf[pf["fold"] == "ind_val"]
+    return iv.empty or syn.empty or float(syn["stat"].mean()) > float(iv["stat"].iloc[0])
+
+
+def valid_candidates(cands, agg):
+    """Apply the validity check to the detection-rate aggregate (the raw-score aggregate is left as is). Falls back to
+    all candidates if none pass."""
+    if agg != "dr95":
+        return cands
+    kept = {d: pf for d, pf in cands.items() if detects_synthetic_shift(pf)}
+    return kept or cands
+
+
+def _nested_selection_rows(tables, agg, with_uncalibrated=False):
+    """Estimator with the detector chosen on the synthetic calibration shifts (select_detector: highest R^2 of the linear
+    map) and the linear map fitted on all of them; evaluated on the natural-shift folds (their labels are never used).
+    with_uncalibrated adds the same detector's raw flag rate without the fitted map (calibration ablation only)."""
     rows = []
     keys = sorted({(ds, m) for (ds, m, _d, a) in tables if a == agg})
     for ds, m in keys:
-        cands = {d: pf for (ds2, m2, d, a), pf in tables.items() if (ds2, m2, a) == (ds, m, agg)}
+        cands = valid_candidates({d: pf for (ds2, m2, d, a), pf in tables.items() if (ds2, m2, a) == (ds, m, agg)}, agg)
         pools = {d: pf[(pf["category"] == "Synthetic") & (pf["shift_type"] != "ind")] for d, pf in cands.items()}
-        families = sorted(set.intersection(*[set(p["shift_type"]) for p in pools.values()]))
         ind_acc = ind_acc_of(next(iter(cands.values())))  # InD-val accuracy, same for every detector
 
-        def emit(r, pred, det, st, cat):
+        def emit(r, pred, det, st, cat, method=f"Ours-{agg} (nested sel.)"):
             pred = float(clip_predicted_gap(pred, ind_acc))
             rows.append({
                 "Dataset": ds, "Model": m, "feature_name": DSD_PRINT_LUT.get(det, det),
                 "fold": r["fold"], "shift_type": st, "category": cat,
                 "observed_gap": float(r["gap"]), "predicted_gap": float(pred),
-                "MAE": abs(float(pred) - float(r["gap"])), "Method": f"Ours-{agg} (nested sel.)",
+                "MAE": abs(float(pred) - float(r["gap"])), "Method": method,
             })
 
-        for h in families:
-            inner = {d: _inner_loso_mae(p[p["shift_type"] != h]) for d, p in pools.items()}
-            det = min(inner, key=inner.get)
-            p = pools[det]
-            tr, te = p[p["shift_type"] != h], p[p["shift_type"] == h]
-            reg = LinearRegression().fit(tr[["stat"]].values, tr["gap"].values)
-            for (_, r), pred in zip(te.iterrows(), reg.predict(te[["stat"]].values)):
-                emit(r, pred, det, h, "Synthetic")
-
-        inner = {d: _inner_loso_mae(p) for d, p in pools.items()}
-        det = min(inner, key=inner.get)
+        det = select_detector(pools)
         p, pf = pools[det], cands[det]
         reg = LinearRegression().fit(p[["stat"]].values, p["gap"].values)
-        org = pf[(pf["category"] == "Organic") & (~pf["fold"].isin(["train", "ind_val"]))]
+        org = pf[(pf["category"] == "Organic") & (~pf["fold"].isin(("train", "ind_val") + EXCLUDED_NATURAL_FOLDS))]
+        iv = pf.loc[pf["fold"] == "ind_val", "stat"]
         for _, r in org.iterrows():
             emit(r, reg.predict([[r["stat"]]])[0], det, "Organic", "Organic")
+            if with_uncalibrated and agg == "dr95" and len(iv) and ind_acc is not None:
+                # Raw flag rate of the same detector, no fitted map: every flag above the in-distribution base rate
+                # counts as one lost correct prediction, accuracy = ind_acc * (1 - DR) / (1 - DR_ind_val).
+                base = float(iv.iloc[0])
+                emit(r, ind_acc * max(float(r["stat"]) - base, 0.0) / max(1.0 - base, 1e-9), det, "Organic", "Organic",
+                     method=UNCALIBRATED)
     return pd.DataFrame(rows)
 
 
@@ -207,19 +256,11 @@ def _reg_atc_rows(datasets, models):
 # ----------------------------------------------------------------------------
 # Generic ranking statistics
 # ----------------------------------------------------------------------------
-def block_scores(rows, scope="All", block=("Dataset", "Model"), max_intensity_only=False):
-    """Blocks x methods matrix of mean MAE; only complete blocks are kept.
-
-    ``max_intensity_only`` keeps organic folds and only the max-intensity fold of each
-    synthetic family (used for the OOD-detection AUROC analysis).
-    """
-    df = rows[~rows["fold"].isin(["train", "ind_val", "ind_test"]) & (rows["shift_type"] != "ind")]
-    if max_intensity_only:
-        df = restrict_targets(df)
-    if scope in ("Synthetic", "SyntheticMax"):
-        df = df[df["category"] == "Synthetic"]
-    elif scope != "All":
-        df = df[df["category"] == scope]
+def block_scores(rows, scope="Organic", block=("Dataset", "Model")):
+    """Blocks x methods matrix of mean MAE over the natural-shift folds; only complete blocks are kept."""
+    if scope != "Organic":
+        raise ValueError("synthetic folds are calibration data only; evaluation scope must be 'Organic'")
+    df = natural_eval_rows(rows)
     scores = df.pivot_table(index=list(block), columns="Method", values="MAE", aggfunc="mean")
     # Methods with no data at all (e.g. Entropy / ATC-NE before the GPU recollection) are
     # dropped as columns rather than emptying every block.
@@ -345,24 +386,23 @@ def cd_diagram(avg_ranks, cd, pairwise, title, path):
     plt.close(fig)
 
 
-FINE_BLOCK = ("Dataset", "Model", "shift_type")
+# Each natural-shift fold is its own shift family, so the fine block is (dataset, model, fold).
+FINE_BLOCK = ("Dataset", "Model", "fold")
 
 
-def analyse(rows, label, scopes=SCOPES, alpha=0.05, block=("Dataset", "Model"), max_intensity_only=False,
-            control=None):
+def analyse(rows, label, scopes=SCOPES, alpha=0.05, block=("Dataset", "Model"), control=None):
     """Run the full ranking analysis on a long-format row table; write CSVs and CD diagrams.
 
-    ``block=FINE_BLOCK`` treats each (dataset, model, shift family) as a block — the unit
-    used by accuracy_prediction.method_statistical_tests. It gives the Wilcoxon tests usable
-    power but the blocks within one dataset are not independent, so report it as a
-    sensitivity analysis next to the (Dataset, Model) design.
+    ``block=FINE_BLOCK`` treats each (dataset, model, natural-shift fold) as a block. It gives the
+    Wilcoxon tests more power but the blocks within one dataset are not independent, so report it
+    as a sensitivity analysis next to the (Dataset, Model) design.
     """
     os.makedirs(FIGDIR, exist_ok=True)
     if tuple(block) == FINE_BLOCK:
         label = f"{label}_fine"
     summaries, omnibus = [], []
     for scope in scopes:
-        scores = block_scores(rows, scope, block, max_intensity_only)
+        scores = block_scores(rows, scope, block)
         if scores.shape[0] < 2 or scores.shape[1] < 3:
             print(f"[{label}/{scope}] too few complete blocks ({scores.shape[0]})")
             continue
@@ -409,7 +449,7 @@ def detector_ranking(tables=None, include_polyp=False):
         sub = det_rows[det_rows["Method"] == f"Ours-{agg}"].copy()
         sub["Method"] = sub["feature_name"]
         analyse(sub, f"detectors_{agg}")
-        analyse(sub, f"detectors_{agg}", scopes=("All",), block=FINE_BLOCK)
+        analyse(sub, f"detectors_{agg}", block=FINE_BLOCK)
     if include_polyp:
         pt = _perfold_tables(["Polyp"], SEGMENTORS)
         prow = _detector_rows(pt)
@@ -435,9 +475,16 @@ def method_ranking(tables=None):
         # collect_softmax_stats.py has been rerun on the GPU machine.
         frames.append(_softmax_stat_predictions(nn_path))
     rows = pd.concat([f for f in frames if f is not None and not f.empty], ignore_index=True)
-    rows = rows[rows["Dataset"].isin(CLASSIFICATION)]
+    if USE_TEMPERATURE_SCALING:
+        # ATC, AC, DoC and COT are specified on temperature-scaled confidences; ts_baselines recomputes them (and COTT)
+        # from the stored logits with a temperature fitted on the labeled InD validation fold.
+        from experiments import ts_baselines
+        if not os.path.exists(ts_baselines.STATS):
+            ts_baselines.collect()
+        rows = pd.concat([rows[~rows["Method"].isin(ts_baselines.METHODS)], ts_baselines.rows()], ignore_index=True)
+    rows = rows[rows["Dataset"].isin(CLASSIFICATION) & ~rows["Method"].isin(EXCLUDED_METHODS)]
     analyse(rows, "methods", control=OURS)
-    analyse(rows, "methods", scopes=("All",), block=FINE_BLOCK, control=OURS)
+    analyse(rows, "methods", block=FINE_BLOCK, control=OURS)
     return rows
 
 
@@ -445,6 +492,8 @@ def run_ranking_analysis(include_polyp=True):
     tables = _perfold_tables(CLASSIFICATION, CLASSIFIERS)
     det_rows = detector_ranking(tables, include_polyp=include_polyp)
     method_rows = method_ranking(tables)
+    # Only the natural-shift evaluation rows are kept; LOSO predictions on synthetic folds are not evaluated.
+    det_rows, method_rows = natural_eval_rows(det_rows), natural_eval_rows(method_rows)
     det_rows.to_csv(f"{FIGDIR}/ranking_detector_rows.csv", index=False)
     method_rows.to_csv(f"{FIGDIR}/ranking_method_rows.csv", index=False)
     return det_rows, method_rows

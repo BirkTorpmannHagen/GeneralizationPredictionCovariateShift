@@ -247,25 +247,36 @@ def _perfold_stat(raw, dataset, model, feature_file, agg, performance_col=None):
 HIGHER_IS_OOD = {"knn": True, "mahalanobis": True, "vim": True, "entropy": True,
                  "softmax": False, "msp": False, "energy": False, "react": False,
                  "grad_magnitude": False, "cross_entropy": False}
-# Which in-distribution folds set the detection threshold (their q-quantile). No labels are used.
+# Which in-distribution folds set the detection threshold.
 THRESHOLD_FOLDS = ("ind_val",)
+# How the threshold is set on those folds:
+#   "error_rate"  the share of in-distribution validation inputs that is flagged equals the validation error rate
+#                 (the rule of ATC, Garg et al. 2022, applied to the detector score). Uses the validation labels, the
+#                 same resource as ATC's threshold and as temperature scaling for the confidence-based baselines.
+#   "quantile"    the q-quantile of the validation scores (label-free; q = 0.95 was the earlier default).
+THRESHOLD_RULE = "error_rate"
 
 
-def dr_calibration(sub, q=0.95, col="feature", threshold_folds=None):
+def dr_calibration(sub, q=0.95, col="feature", threshold_folds=None, rule=None):
     """Orientation and threshold of the detection rate.
 
     * orientation: a priori, from HIGHER_IS_OOD (no data involved);
-    * threshold: the q-quantile (or 1-q) of the scores on ``threshold_folds``.
+    * threshold: set on ``threshold_folds`` by THRESHOLD_RULE (see above); ``q`` is used by the "quantile" rule only.
     Returns (higher_is_ood, threshold) or None if the threshold folds are missing.
     """
+    rule = THRESHOLD_RULE if rule is None else rule
     folds = THRESHOLD_FOLDS if threshold_folds is None else threshold_folds
-    ref = sub[sub["fold"].isin(folds)][col]
+    refdf = sub[sub["fold"].isin(folds)]
+    ref = refdf[col]
     if ref.empty:
         return None
     name = sub["feature_name"].iloc[0] if "feature_name" in sub.columns else None
     if name not in HIGHER_IS_OOD:
         raise KeyError(f"no a-priori orientation for detector {name!r}; add it to HIGHER_IS_OOD")
     higher_is_ood = HIGHER_IS_OOD[name]
+    if rule == "error_rate" and "correct_prediction" in refdf.columns:
+        err = float(np.clip(1.0 - refdf["correct_prediction"].astype(float).mean(), 1e-3, 1.0 - 1e-3))
+        q = 1.0 - err  # flagged share on the validation fold = validation error rate
     thr = float(ref.quantile(q)) if higher_is_ood else float(ref.quantile(1.0 - q))
     return higher_is_ood, thr
 
@@ -545,7 +556,7 @@ def label_free_baselines(batch_size=1, datasets=None):
 
     Returns rows in the standard schema so they drop into the comparison tables.
     """
-    datasets = datasets or ["CCT", "OfficeHome", "Office31", "NICO", "Camelyon17", "IWildCam"]
+    datasets = datasets or ["CCT", "OfficeHome", "Office31", "NICO", "Camelyon17", "IWildCam", "ImageNet"]
     rows = []
     for ds in datasets:
         for model in ["resnet", "vit"]:
@@ -603,7 +614,7 @@ def _softmax_stat_predictions(path):
         if "dispersion" not in ev.columns and "dispersion_proj" in ev.columns:
             ev["dispersion"] = ev["dispersion_proj"]
         for method, col in [("NuclearNorm", "nuclear_norm"), ("COT", "cot_err"),
-                            ("LabelShiftL1", "label_shift_l1"), ("MaNo", "mano"),
+                            ("LabelShiftL1", "label_shift_l1"), ("MaNo", "mano"), ("MaNo (Taylor)", "mano_taylor"),
                             ("Dispersion", "dispersion")]:
             if col not in ev.columns or ev[col].isna().all():
                 continue
@@ -639,7 +650,7 @@ def mde_statistic(energy_scores):
 def mde_predictions(batch_size=1, datasets=None, models=("resnet", "vit")):
     """MDE with its native AutoEval pipeline: a linear map from MDE to accuracy fitted on
     labeled synthetic sets — here the same LOSO synthetic calibration as every other method."""
-    datasets = datasets or ["CCT", "OfficeHome", "Office31", "NICO", "Camelyon17", "IWildCam"]
+    datasets = datasets or ["CCT", "OfficeHome", "Office31", "NICO", "Camelyon17", "IWildCam", "ImageNet"]
     rows = []
     for ds in datasets:
         for model in models:

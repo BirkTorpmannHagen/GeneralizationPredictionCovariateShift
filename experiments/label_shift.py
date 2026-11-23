@@ -16,9 +16,10 @@ Batches (size N_BATCH, N_REP per fold and scheme, drawn with replacement):
   hard, easy : only the 25% of classes with the lowest / highest in-distribution accuracy
 Classes with fewer than MIN_PER_CLASS samples in the fold are not eligible.
 
-Folds: every held-out fold of the LOSO protocol (synthetic families held out one at a time,
-organic shifts evaluated with the full calibration pool), plus the in-distribution test split
-(category "InD"), where the class mix is the only shift.
+Folds: synthetic shifts are calibration data only. Evaluation covers the natural (organic) shift
+folds (EVAL_CATEGORIES), each estimated with the map fitted on all synthetic calibration
+families. Rows collected before this restriction also contain synthetic (leave-one-family-out)
+and in-distribution-test ("InD") folds; label_shift_tests and paper_assets filter those out.
 
 Methods (all regressions are fit on unresampled calibration folds, exactly as in the main
 protocol; nothing is re-fit on resampled data):
@@ -40,7 +41,7 @@ import pandas as pd
 from sklearn.linear_model import LinearRegression
 
 from experiments.accuracy_prediction import _atc_threshold, _is_synthetic_shift_type, _parse_shift_type_from_fold
-from experiments.ranking_analysis import CLASSIFICATION, CLASSIFIERS, _inner_loso_mae
+from experiments.ranking_analysis import CLASSIFICATION, CLASSIFIERS, select_detector, valid_candidates
 from experiments.ablations import dr_calibration, mde_statistic
 from utils import DSD_PRINT_LUT, DSDS, FEATURE_COLUMN_ALIAS, load_data
 
@@ -57,6 +58,8 @@ SCHEME_TEX = {"iid": "Original mix", "dir1": r"Dirichlet $\alpha{=}1$", "dir01":
               "k5": "5 classes", "k2": "2 classes", "k1": "1 class", "hard": "Hardest classes",
               "easy": "Easiest classes"}
 SEED = 0
+# Fold categories that are evaluated. Synthetic folds are calibration data; "InD" is the in-distribution test split.
+EVAL_CATEGORIES = ("Organic",)
 
 
 # ----------------------------------------------------------------------------
@@ -150,13 +153,12 @@ def _fit(pool):
 
 
 def _pools(tables, ds, model, agg):
-    return {d: pf[(pf["category"] == "Synthetic") & (pf["shift_type"] != "ind")]
-            for (dd, mm, d, a), pf in tables.items() if (dd, mm, a) == (ds, model, agg)}
+    cands = valid_candidates({d: pf for (dd, mm, d, a), pf in tables.items() if (dd, mm, a) == (ds, model, agg)}, agg)
+    return {d: pf[(pf["category"] == "Synthetic") & (pf["shift_type"] != "ind")] for d, pf in cands.items()}
 
 
 def _select(pools, held):
-    inner = {d: _inner_loso_mae(p if held is None else p[p["shift_type"] != held]) for d, p in pools.items()}
-    return min(inner, key=inner.get)
+    return select_detector({d: (p if held is None else p[p["shift_type"] != held]) for d, p in pools.items()})
 
 
 def _perfold(wide_full, fn):
@@ -212,7 +214,9 @@ def check_pairing(wide, ds, model):
             f"with their own samples. Recollect features with the fixed (unshuffled) loaders, see GPU_RERUN.md.")
 
 
-def run_block(ds, model, tables, rng):
+def run_block(ds, model, tables, rng, categories=None):
+    """Label-shift rows for one (dataset, model). ``categories``: fold categories to evaluate (e.g. EVAL_CATEGORIES);
+    None keeps every category (synthetic, InD, organic) for callers written before the organic-only restriction."""
     wide, meta = _load_block(ds, model, rng)
     check_pairing(wide, ds, model)
     dets = [d for d in DSDS if f"v:{d}" in wide.columns]
@@ -245,6 +249,9 @@ def run_block(ds, model, tables, rng):
 
     folds = [f for f in wide["fold"].unique() if f != "ind_val"]
     pools = {agg: _pools(tables, ds, model, agg) for agg in ("dr95", "mean")}
+    # per-detector diagnostic rows (DR:<detector>) cover every detector; the validity check only restricts selection
+    all_dr = {d: pf[(pf["category"] == "Synthetic") & (pf["shift_type"] != "ind")]
+              for (dd, mm, d, a), pf in tables.items() if (dd, mm, a) == (ds, model, "dr95")}
     families = sorted(set.intersection(*[set(p["shift_type"]) for p in pools["dr95"].values()]))
 
     rows = []
@@ -258,6 +265,8 @@ def run_block(ds, model, tables, rng):
                 continue
         else:
             cat, held = "Organic", None
+        if categories is not None and cat not in categories:
+            continue
         g = wide[wide["fold"] == f].reset_index(drop=True)
         correct = g["correct"].to_numpy(float)
 
@@ -271,7 +280,7 @@ def run_block(ds, model, tables, rng):
             vals = g[col].to_numpy(float)
             est[tag] = (lambda b, v=vals, r=reg: ind_acc - r.predict(v[b].mean(1).reshape(-1, 1)))
         for d in dets:
-            p = pools["dr95"].get(d)
+            p = all_dr.get(d)
             if p is None:
                 continue
             reg = _fit(p if held is None else p[p["shift_type"] != held])
@@ -280,6 +289,11 @@ def run_block(ds, model, tables, rng):
         if has_msp:
             m = g["s:msp"].to_numpy(float)
             est["ATC-MC"] = lambda b, m=m: (m[b] >= tau).mean(1)
+            if "s:entropy" in wide.columns:  # ATC with negative entropy as the confidence score
+                ne_ind = -ind["s:entropy"].to_numpy(float)
+                tau_ne = _atc_threshold(ne_ind, ind["correct"].values)
+                ne = -g["s:entropy"].to_numpy(float)
+                est["ATC-NE"] = lambda b, ne=ne, t=tau_ne: (ne[b] >= t).mean(1)
             est["AC"] = lambda b, m=m: m[b].mean(1)
             est["DoC"] = lambda b, m=m: ind_acc - (ind_conf - m[b].mean(1))
             pool = reg_atc_pf[reg_atc_pf["category"] == "Synthetic"]
@@ -306,19 +320,24 @@ def run_block(ds, model, tables, rng):
                 rows.append({"Dataset": ds, "Model": model, "Method": name, "scheme": scheme, "fold": f,
                              "shift_type": cat if cat != "Synthetic" else st, "category": cat,
                              "MAE": float(np.abs(err).mean()), "bias": float(err.mean()),
+                             "MAE_fold": float(np.abs(pred - fold_acc).mean()),
                              "track_r": _corr(pred, true_acc),
                              "true_gap": float(ind_acc - true_acc.mean())})
-    rows += _softmax_rows(ds, model, ind_acc, rank, families, rng)
+    sm_rows = _softmax_rows(ds, model, ind_acc, rank, families, rng, categories)
+    # the softmax-dump versions (temperature-scaled) replace the feature-based confidence baselines of the same name
+    sm_names = {r["Method"] for r in sm_rows}
+    rows = [r for r in rows if r["Method"] not in sm_names] + sm_rows
     eta_rows = [{"Dataset": ds, "Model": model, "detector": DSD_PRINT_LUT.get(d, d), "eta2": v} for d, v in eta.items()]
     return rows, eta_rows
 
 
-def _softmax_rows(ds, model, ind_acc_feat, rank, families, rng):
+def _softmax_rows(ds, model, ind_acc_feat, rank, families, rng, categories=None):
     """Nuclear Norm, COT and the label-marginal statistic on re-batched softmax matrices."""
     sm = _softmax_block(ds, model)
     if sm is None or "ind_val" not in sm:
         return []
-    from uae_stats import cot_error, dispersion, mano, nuclear_norm
+    from uae_stats import (cot_costs, cot_error, cott_threshold, dispersion, fit_temperature, mano, nuclear_norm,
+                           softmax_t)
     Pv, yv = sm["ind_val"][0], sm["ind_val"][1]
     ind_acc = float((Pv.argmax(1) == yv).mean())
     K = Pv.shape[1]
@@ -326,11 +345,27 @@ def _softmax_rows(ds, model, ind_acc_feat, rank, families, rng):
     pi /= pi.sum()
     ref = Pv.mean(0)
     # Each statistic maps (P, Z, Hp) of one batch to a scalar; Z = logits, Hp = projected features.
+    # Temperature scaling on the labeled InD validation fold for the confidence-based baselines (ATC, AC, DoC, COT,
+    # COTT), as specified by Garg et al. (2022) and Lu et al. (2023). Nuclear Norm, MaNo and Dispersion are used as is.
+    has_z = all(v[3] is not None for v in sm.values())
+    T = fit_temperature(sm["ind_val"][3], yv) if has_z else 1.0
+    cal = (lambda P, Z: softmax_t(Z, T)) if has_z else (lambda P, Z: P)
+    Pv_t = cal(Pv, sm["ind_val"][3])
+    neg_ent = lambda P: (P * np.log(np.clip(P, 1e-12, None))).sum(1)
+    cv = Pv_t.argmax(1) == yv
+    tau_mc = _atc_threshold(Pv_t.max(1), cv)
+    tau_ne = _atc_threshold(neg_ent(Pv_t), cv)
+    t_cott = cott_threshold(Pv_t, yv, pi, np.random.default_rng(SEED))
+    ind_conf = float(Pv_t.max(1).mean())
     stats = {"NuclearNorm": lambda P, Z, H: nuclear_norm(P),
-             "COT": lambda P, Z, H: cot_error(P, pi, rng),
+             "COT": lambda P, Z, H: cot_error(cal(P, Z), pi, rng),
+             "ATC (regressed)": lambda P, Z, H: float((cal(P, Z).max(1) < tau_mc).mean()),
              "LabelShiftL1": lambda P, Z, H: float(np.abs(P.mean(0) - ref).sum())}
     if all(v[3] is not None for v in sm.values()):
-        stats["MaNo"] = lambda P, Z, H: mano(Z)
+        stats["MaNo"] = lambda P, Z, H: mano(Z)  # as specified (Xie et al. 2024): Phi > 5 selects softmax
+        # Outside the specification: Taylor normalisation forced. The saturated logits of our ResNets give
+        # Phi >> 5 on every batch, so the rule always resolves to softmax, where ||P||_p carries little signal.
+        stats["MaNo (Taylor)"] = lambda P, Z, H: mano(Z, mode="taylor")
     if all(v[4] is not None for v in sm.values()):
         stats["Dispersion"] = lambda P, Z, H: dispersion(H, P.argmax(1), K=K)
 
@@ -360,7 +395,7 @@ def _softmax_rows(ds, model, ind_acc_feat, rank, families, rng):
         st = _parse_shift_type_from_fold(f)
         cat = "InD" if f == "ind_test" else ("Synthetic" if _is_synthetic_shift_type(st) else "Organic")
         held = st if cat == "Synthetic" else None
-        if cat == "Synthetic" and st not in families:
+        if (cat == "Synthetic" and st not in families) or (categories is not None and cat not in categories):
             continue
         g = pd.DataFrame({"class": y})
         correct = (P.argmax(1) == y).astype(float)
@@ -378,20 +413,30 @@ def _softmax_rows(ds, model, ind_acc_feat, rank, families, rng):
                 rows.append({"Dataset": ds, "Model": model, "Method": k, "scheme": scheme, "fold": f,
                              "shift_type": cat if cat != "Synthetic" else st, "category": cat,
                              "MAE": float(np.abs(err).mean()), "bias": float(err.mean()),
+                             "MAE_fold": float(np.abs(pred - correct.mean()).mean()),
                              "track_r": _corr(pred.ravel(), true_acc),
                              "true_gap": float(ind_acc - true_acc.mean())})
-            if "COT" in stats:  # native COT: predicted accuracy = 1 - transport cost
-                pred = np.clip(1.0 - np.array([ev(stats["COT"], P, Z, H, i) for i in b]), 0.0, 1.0)
+            # Methods that estimate accuracy directly (no fitted map), on temperature-scaled confidences
+            Pt = cal(P, Z)
+            mp, ne = Pt.max(1), neg_ent(Pt)
+            costs = [cot_costs(Pt[i], pi, rng) for i in b]
+            direct = {"ATC-MC": (mp[b] >= tau_mc).mean(1), "ATC-NE": (ne[b] >= tau_ne).mean(1), "AC": mp[b].mean(1),
+                      "DoC": ind_acc - (ind_conf - mp[b].mean(1)),
+                      "COT (native)": 1.0 - np.array([c.mean() for c in costs]),
+                      "COTT": 1.0 - np.array([(c >= t_cott).mean() for c in costs])}
+            for k, pred in direct.items():
+                pred = np.clip(np.asarray(pred, dtype=float), 0.0, 1.0)
                 err = pred - true_acc
-                rows.append({"Dataset": ds, "Model": model, "Method": "COT (native)", "scheme": scheme, "fold": f,
+                rows.append({"Dataset": ds, "Model": model, "Method": k, "scheme": scheme, "fold": f,
                              "shift_type": cat if cat != "Synthetic" else st, "category": cat,
                              "MAE": float(np.abs(err).mean()), "bias": float(err.mean()),
+                             "MAE_fold": float(np.abs(pred - correct.mean()).mean()),
                              "track_r": _corr(pred, true_acc),
                              "true_gap": float(ind_acc - true_acc.mean())})
     return rows
 
 
-def run_label_shift(datasets=CLASSIFICATION, models=CLASSIFIERS):
+def run_label_shift(datasets=CLASSIFICATION, models=CLASSIFIERS, categories=EVAL_CATEGORIES):
     import pickle
     with open(CACHE, "rb") as fh:
         tables = pickle.load(fh)
@@ -399,7 +444,7 @@ def run_label_shift(datasets=CLASSIFICATION, models=CLASSIFIERS):
     rows, eta = [], []
     for ds in datasets:
         for m in models:
-            r, e = run_block(ds, m, tables, rng)
+            r, e = run_block(ds, m, tables, rng, categories)
             rows += r
             eta += e
             print(f"[label_shift] {ds}/{m}: {len(r)} rows", flush=True)
@@ -420,26 +465,34 @@ if __name__ == "__main__":
 # ----------------------------------------------------------------------------
 PAPER = "OODDetectorsAreUAE"
 TABLE_METHODS = ["Oracle (fold accuracy)", "Ours (DR)", "Ours (mean)", "MaNo", "Dispersion", "NuclearNorm", "COT",
-                 "COT (native)", "LabelShiftL1", "ATC (regressed)", "ATC-MC", "MDE", "DoC", "AC"]
+                 "COT (native)", "COTT", "LabelShiftL1", "ATC (regressed)", "ATC-MC", "ATC-NE", "MDE", "DoC", "AC"]
 METHOD_TEX = {"Oracle (fold accuracy)": "Label-blind oracle", "Ours (DR)": "Ours (DR)",
-              "Ours (mean)": "Ours (mean score)", "NuclearNorm": "Nuclear Norm", "COT": "COT",
-              "MaNo": "MaNo", "Dispersion": "Dispersion",
-              "COT (native)": "COT (native)", "LabelShiftL1": "Label-marginal $L_1$",
-              "ATC (regressed)": "ATC (regressed)", "ATC-MC": "ATC-MC",
+              "Ours (mean)": "Ours (mean score)", "NuclearNorm": "Nuclear Norm", "COT": "COT-ER",
+              "MaNo": "MaNo", "MaNo (Taylor)": "MaNo (Taylor)$^\\ddagger$", "Dispersion": "Dispersion",
+              "COT (native)": "COT", "COTT": "COTT", "LabelShiftL1": "Label-marginal $L_1$",
+              "ATC (regressed)": "ATC-ER", "ATC-MC": "ATC-MC", "ATC-NE": "ATC-NE",
               "MDE": "MDE", "DoC": "DoC", "AC": "AC"}
 OURS = "Ours (DR)"
-COMPARE = ["MaNo", "Dispersion", "NuclearNorm", "COT", "COT (native)", "LabelShiftL1", "ATC (regressed)", "ATC-MC", "MDE", "DoC", "AC"]
+COMPARE = ["MaNo", "Dispersion", "NuclearNorm", "COT", "COT (native)", "COTT", "LabelShiftL1", "ATC (regressed)", "ATC-MC", "ATC-NE", "MDE", "DoC", "AC"]
 BLOCK = ["Dataset", "Model"]
-FINE_BLOCK = ["Dataset", "Model", "shift_type"]
+FINE_BLOCK = ["Dataset", "Model", "fold"]  # each natural-shift fold is its own shift family
+
+
+def natural_rows(rows):
+    """Evaluation rows: natural (organic) shift folds only."""
+    from experiments.ranking_analysis import EXCLUDED_NATURAL_FOLDS
+    from experiments.ranking_analysis import EXCLUDED_METHODS
+    return rows[rows["category"].isin(EVAL_CATEGORIES) & ~rows["fold"].isin(EXCLUDED_NATURAL_FOLDS)
+                & ~rows["Method"].isin(EXCLUDED_METHODS)]
 
 
 def label_shift_tests(rows=None, alpha=0.05):
-    """Per batch composition: two-sided Wilcoxon signed-rank tests of our estimator against each
-    method on block-mean MAE, Holm-corrected over the comparisons against ours (as in the main
-    analysis). Two designs: (Dataset, Model) blocks, and (Dataset, Model, shift family) blocks
-    as a sensitivity analysis (not independent within a dataset)."""
+    """Per batch composition, on natural-shift folds: two-sided Wilcoxon signed-rank tests of our
+    estimator against each method on block-mean MAE, Holm-corrected over the comparisons against
+    ours (as in the main analysis). Two designs: (Dataset, Model) blocks, and (Dataset, Model,
+    natural-shift fold) blocks as a sensitivity analysis (not independent within a dataset)."""
     from scipy.stats import wilcoxon
-    rows = pd.read_csv(f"{FIG}/label_shift_rows.csv") if rows is None else rows
+    rows = natural_rows(pd.read_csv(f"{FIG}/label_shift_rows.csv") if rows is None else rows)
     out = []
     for design, block in (("block", BLOCK), ("fine", FINE_BLOCK)):
         for sch in SCHEMES:
@@ -463,7 +516,7 @@ def label_shift_tests(rows=None, alpha=0.05):
 
 def paper_assets(rows=None):
     import matplotlib.pyplot as plt
-    rows = pd.read_csv(f"{FIG}/label_shift_rows.csv") if rows is None else rows
+    rows = natural_rows(pd.read_csv(f"{FIG}/label_shift_rows.csv") if rows is None else rows)
     tests = label_shift_tests(rows)
     sig = tests[(tests["design"] == "block") & tests["significant"]
                 & (tests["mae_ours"] < tests["mae_method"])].set_index(["method", "scheme"]).index
@@ -499,15 +552,15 @@ def paper_assets(rows=None):
     fig, (ax, ax2) = plt.subplots(1, 2, figsize=(7.2, 2.7), gridspec_kw={"width_ratios": [1.6, 1]})
     show = [m for m in ["Ours (DR)", "NuclearNorm", "COT", "MaNo", "Dispersion", "ATC-MC", "MDE"]
             if m in set(blk["Method"])]
-    colors = ["#2a78d6", "#eb6834", "#1baf7a", "#8a5cd6", "#3fb3c4", "#eda100", "#e87ba4"]
-    styles = ["-", "--", "-.", (0, (3, 1, 1, 1)), (0, (1, 1)), ":", (0, (5, 1))]
+    colors = ["#2a78d6", "#eb6834", "#1baf7a", "#8a5cd6", "#b08ad6", "#3fb3c4", "#eda100", "#e87ba4"]
+    styles = ["-", "--", "-.", (0, (3, 1, 1, 1)), (0, (3, 1)), (0, (1, 1)), ":", (0, (5, 1))]
     x = range(len(SCHEMES))
     orc = blk[blk["Method"] == "Oracle (fold accuracy)"].groupby("scheme")["MAE"].mean().reindex(SCHEMES)
     ax.fill_between(x, 0, orc.values, color="#e4e3df", lw=0, label="Label-blind oracle")
     for k, m in enumerate(show):
         y = blk[blk["Method"] == m].groupby("scheme")["MAE"].mean().reindex(SCHEMES)
         ax.plot(x, y.values, color=colors[k], ls=styles[k], marker="o", ms=3.5, lw=1.5,
-                label=METHOD_TEX[m])
+                label=METHOD_TEX[m].replace("$^\\ddagger$", ""))  # footnote marker is for the table only (not valid mathtext)
     ax.set_xticks(list(x))
     ax.set_xticklabels([SCHEME_TEX[s].replace("$", "").replace(r"\alpha{=}", "α=") for s in SCHEMES],
                        rotation=35, ha="right")
@@ -515,7 +568,7 @@ def paper_assets(rows=None):
     ax.set_ylim(0, None)
     ax.grid(color="#e4e3df", lw=0.6)
     ax.legend(frameon=False, fontsize=6.5)
-    ax.set_title("(a) Accuracy-estimation error by batch composition", fontsize=8, loc="left")
+    ax.set_title("(a) Error by batch composition (natural shifts)", fontsize=8, loc="left")
 
     d = blk[blk["Method"].str.startswith("DR:") & blk["scheme"].isin(["iid", "k1"])]
     d = d.groupby(["Method", "scheme"])["MAE"].mean().unstack().sort_values("k1")

@@ -91,35 +91,36 @@ def _make_jobs_for_dataset_feature(df, dataset, feature):
 
 
 # ---- main entry ----
-def ood_detector_correctness_prediction_accuracy(batch_size, model="resnet", shift=""):
+def ood_detector_correctness_prediction_accuracy(batch_size, model="resnet", shift="", big_datasets=("Camelyon17", "IWildCam", "ImageNet"), big_procs=3, datasets=None):
+    """Detection-rate cache for one model. Datasets are processed one at a time (peak memory = the largest
+    dataset, not the sum), and the very large ones use fewer workers (each job carries a copy of the data)."""
     prefix = "data"
-    df = load_all(batch_size=batch_size, shift=shift, samples=100)
-    df = df[df["Model"] == model]
-    df = df[df["fold"] != "train"]
-    if df.empty:
-        print("No data loaded.")
-        return
-
-    # build ALL jobs across datasets and features (parallelized at this level too)
-    all_jobs = []
-    for dataset in DATASETS:
-        for feature in DSDS:
-            all_jobs.extend(_make_jobs_for_dataset_feature(df, dataset, feature))
-
-    total_jobs = len(all_jobs)
-    if total_jobs == 0:
-        print("No jobs to run.")
-        return
-
     results_all = []
-    n_procs = max(1, cpu_count() - 1)
-
-    with Pool(processes=n_procs) as pool, tqdm(total=total_jobs, desc="Computing") as pbar:
-        for out in pool.imap_unordered(_compute_one, all_jobs, chunksize=1):
-            pbar.update(1)
-            if out is None:
+    for dataset in (DATASETS if datasets is None else datasets):
+        if dataset == "Polyp" and model not in SEG_MODELS:
+            continue
+        if dataset != "Polyp" and model in SEG_MODELS:
+            continue
+        n_procs = max(1, cpu_count() - 1)
+        if dataset in big_datasets:
+            n_procs = min(n_procs, big_procs)
+        # one detector at a time: each job only needs its own detector's rows, and the full table is too large for RAM on the big datasets
+        for feature in DSDS:
+            df = load_data(dataset, feature, batch_size=batch_size, samples=100, model=model, shift=shift)
+            if df.empty:
                 continue
-            results_all.append(out)
+            df = df[df["fold"] != "train"]
+            all_jobs = _make_jobs_for_dataset_feature(df, dataset, feature)
+            del df
+            if not all_jobs:
+                continue
+            with Pool(processes=n_procs) as pool, tqdm(total=len(all_jobs), desc=f"Computing {dataset}/{model}/{feature}") as pbar:
+                for out in pool.imap_unordered(_compute_one, all_jobs, chunksize=1):
+                    pbar.update(1)
+                    if out is None:
+                        continue
+                    results_all.append(out)
+            del all_jobs
 
     if not results_all:
         print("No results produced.")

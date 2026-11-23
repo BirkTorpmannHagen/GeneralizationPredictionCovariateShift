@@ -1,6 +1,12 @@
 """
 UAE methods scored as OOD (shift) detectors — the reverse direction of the bridge.
 
+Default (LEVEL = "sample", used in the paper): per-datum OOD detection on natural shifts only.
+Each ind_test input is a negative, each input of a natural-shift fold a positive; AUROC of the
+detector's per-sample score, oriented a priori (ablations.HIGHER_IS_OOD). Synthetic shifts are not
+used. Only per-sample scores (the OOD detectors) are scored. The set-level variant below is kept
+for reference (LEVEL = "set").
+
 Per-sample view: the per-sample scores used by UAE methods are already OOD detectors in
 our set (AC / DoC / ATC-MC read max-softmax = the MSP detector; ATC-NE reads predictive
 entropy = the Entropy detector), so their per-sample OOD quality is the detector's.
@@ -10,8 +16,10 @@ per-sample score, so we score every method on the task it can actually do: given
 unlabeled batch of SET_SIZE inputs, is it shifted?  For each (dataset, model):
 
   * negatives: N_NEG random batches from ind_test (in-distribution, held out)
-  * positives: N_POS random batches from each shifted fold (synthetic or organic)
-  * AUROC of the batch statistic, per shifted fold
+  * positives: N_POS random batches from each natural (organic) shift fold
+  * AUROC of the batch statistic, per natural-shift fold
+Synthetic shifts are calibration data only: they fix the orientation (below) and are not
+evaluated as positives.
 
 Orientation (does a larger statistic mean "shifted"?) is fixed without target data: it is
 the sign of (mean over synthetic calibration batches - mean over ind_val batches).
@@ -22,8 +30,9 @@ soft rate, and Nuclear Norm / COT from figures/softmax_stats_subsets.csv when it
 (produced on the GPU machine by collect_softmax_stats.py with the same batch size).
 
 The detection AUROCs then go through the ranking machinery of ranking_analysis (as
-1 - AUROC, so lower is better), and are correlated with each method's UAE error to test
-whether shift-detection quality and accuracy-estimation quality go together.
+1 - AUROC, so lower is better), and are correlated with each method's UAE error on the same
+natural-shift folds to test whether shift-detection quality and accuracy-estimation quality go
+together.
 """
 import os
 
@@ -33,7 +42,7 @@ from scipy.stats import spearmanr
 from sklearn.metrics import roc_auc_score
 
 from experiments.accuracy_prediction import _atc_threshold, _is_synthetic_shift_type, _parse_shift_type_from_fold
-from experiments.ranking_analysis import CLASSIFICATION, CLASSIFIERS, MAX_SCOPES, analyse, restrict_targets
+from experiments.ranking_analysis import CLASSIFICATION, CLASSIFIERS, analyse, natural_eval_rows
 from utils import DSD_PRINT_LUT, DSDS, FEATURE_COLUMN_ALIAS, load_data
 
 FIGDIR = "figures"
@@ -41,13 +50,7 @@ SET_SIZE = 100
 N_NEG = 200
 N_POS = 50
 SEED = 0
-
-
-def _intensity(fold):
-    try:
-        return float(fold.split("_")[-1])
-    except ValueError:
-        return np.nan
+LEVEL = "sample"  # "sample": per-datum OOD detection (paper); "set": batches of SET_SIZE
 
 
 def _batch_stat(values, idx, kind):
@@ -82,7 +85,7 @@ def _method_batches(df, rng, kind, transform=None):
 
 
 def _score_folds(ds, model, method, batches):
-    """AUROC per shifted fold, with orientation fixed from ind_val vs synthetic batches."""
+    """AUROC per natural-shift fold, with orientation fixed from ind_val vs synthetic (calibration) batches."""
     if "ind_test" not in batches or "ind_val" not in batches:
         return []
     synth = [f for f in batches if _is_synthetic_shift_type(_parse_shift_type_from_fold(f))]
@@ -92,20 +95,60 @@ def _score_folds(ds, model, method, batches):
     neg = sign * batches["ind_test"]
     rows = []
     for fold, b in batches.items():
-        if fold in ("ind_val", "ind_test"):
-            continue
+        st = _parse_shift_type_from_fold(fold)
+        if fold in ("ind_val", "ind_test") or _is_synthetic_shift_type(st):
+            continue  # synthetic folds are calibration data, not evaluation targets
         pos = sign * b
         y = np.r_[np.zeros(len(neg)), np.ones(len(pos))]
         auc = roc_auc_score(y, np.r_[neg, pos])
-        st = _parse_shift_type_from_fold(fold)
         rows.append({"Dataset": ds, "Model": model, "Method": method, "feature_name": method,
-                     "fold": fold, "shift_type": st,
-                     "category": "Synthetic" if _is_synthetic_shift_type(st) else "Organic",
-                     "intensity": _intensity(fold), "AUROC": auc, "MAE": 1.0 - auc})
+                     "fold": fold, "shift_type": st, "category": "Organic",
+                     "AUROC": auc, "MAE": 1.0 - auc})
     return rows
 
 
+def _score_folds_sample(ds, model, name, df, higher_is_ood):
+    """Per-datum OOD detection AUROC per natural-shift fold: each ind_test input is a negative, each input of the
+    natural-shift fold a positive. Orientation is a priori (ablations.HIGHER_IS_OOD, as for our detection rate);
+    synthetic shifts are not used."""
+    sign = 1.0 if higher_is_ood else -1.0
+    folds = {f: g["feature"].to_numpy(dtype=float) for f, g in df.groupby("fold")}
+    if "ind_test" not in folds:
+        return []
+    neg = sign * folds["ind_test"]
+    rows = []
+    for fold, v in folds.items():
+        st = _parse_shift_type_from_fold(fold)
+        if fold in ("train", "ind_val", "ind_test") or st == "ind" or _is_synthetic_shift_type(st):
+            continue
+        pos = sign * v
+        auc = roc_auc_score(np.r_[np.zeros(len(neg)), np.ones(len(pos))], np.r_[neg, pos])
+        rows.append({"Dataset": ds, "Model": model, "Method": name, "feature_name": name, "fold": fold,
+                     "shift_type": st, "category": "Organic", "AUROC": auc, "MAE": 1.0 - auc,
+                     "n_neg": len(neg), "n_pos": len(pos)})
+    return rows
+
+
+def detection_rows_sample(datasets=CLASSIFICATION, models=CLASSIFIERS):
+    """Per-datum OOD detection on natural shifts, for every per-sample detector score. Batch-level statistics
+    (MDE, Nuclear Norm, COT, MaNo, Dispersion, the ATC rate) have no per-datum score and are not included."""
+    from experiments.ablations import HIGHER_IS_OOD
+    rows = []
+    for ds in datasets:
+        for model in models:
+            for det in DSDS:
+                df = load_data(ds, det, batch_size=1, samples=1, model=model, shift="")
+                if df.empty:
+                    continue
+                col = FEATURE_COLUMN_ALIAS.get(det, det)
+                df = df[df["feature_name"] == col]
+                name = "MSP (= AC, DoC)" if det == "msp" else DSD_PRINT_LUT.get(det, det)
+                rows += _score_folds_sample(ds, model, name, df, HIGHER_IS_OOD[col])
+    return pd.DataFrame(rows)
+
+
 def detection_rows(datasets=CLASSIFICATION, models=CLASSIFIERS, softmax_subsets=f"{FIGDIR}/softmax_stats_subsets.csv"):
+    """Set-level variant (batches of SET_SIZE): no longer used for the paper, kept for reference."""
     rng = np.random.default_rng(SEED)
     rows = []
     for ds in datasets:
@@ -131,7 +174,7 @@ def detection_rows(datasets=CLASSIFICATION, models=CLASSIFIERS, softmax_subsets=
         for (ds, model), g in s.groupby(["Dataset", "Model"]):
             if "dispersion" not in g.columns and "dispersion_proj" in g.columns:
                 g = g.assign(dispersion=g["dispersion_proj"])
-            for method, col in [("NuclearNorm", "nuclear_norm"), ("COT", "cot_err"), ("MaNo", "mano"),
+            for method, col in [("NuclearNorm", "nuclear_norm"), ("COT", "cot_err"), ("MaNo", "mano"), ("MaNo (Taylor)", "mano_taylor"),
                                 ("Dispersion", "dispersion")]:
                 if col in g.columns and g[col].notna().any():
                     b = {f: gg[col].to_numpy() for f, gg in g.groupby("fold")}
@@ -145,13 +188,12 @@ def detection_rows(datasets=CLASSIFICATION, models=CLASSIFIERS, softmax_subsets=
 def uae_vs_detection(det_rows, uae_rows):
     """Does a method's shift-detection quality predict its accuracy-estimation error?
 
-    Joins per (Dataset, Model, method) the mean detection AUROC — over organic folds and the
-    max-intensity fold of each synthetic family — with the mean UAE MAE of the same statistic
-    in the accuracy-estimation setting, i.e. the LOSO protocol over all held-out folds and
-    intensities.
+    Joins per (Dataset, Model, method) the mean detection AUROC over the natural-shift folds with
+    the mean UAE MAE of the same statistic on the same natural-shift folds (map fitted on all
+    synthetic calibration families).
     """
-    d = restrict_targets(det_rows).groupby(["Dataset", "Model", "Method"], as_index=False)["AUROC"].mean()
-    u = uae_rows.groupby(["Dataset", "Model", "Method"], as_index=False)["MAE"].mean()
+    d = natural_eval_rows(det_rows).groupby(["Dataset", "Model", "Method"], as_index=False)["AUROC"].mean()
+    u = natural_eval_rows(uae_rows).groupby(["Dataset", "Model", "Method"], as_index=False)["MAE"].mean()
     j = d.merge(u, on=["Dataset", "Model", "Method"])
     rho, p = spearmanr(j["AUROC"], j["MAE"]) if len(j) > 2 else (np.nan, np.nan)
     within = []
@@ -179,27 +221,23 @@ def _uae_rows_matching(det_methods):
     if os.path.exists(f"{FIGDIR}/softmax_stats.csv"):
         frames.append(_softmax_stat_predictions(f"{FIGDIR}/softmax_stats.csv"))
     u = pd.concat(frames, ignore_index=True)
-    u = u[~u["fold"].isin(["train", "ind_val", "ind_test"])]
+    u = natural_eval_rows(u)
     return u[u["Method"].isin(det_methods)]
 
 
 def run_shift_detection():
     os.makedirs(FIGDIR, exist_ok=True)
-    rows = detection_rows()
+    rows = detection_rows_sample() if LEVEL == "sample" else detection_rows()
     rows.to_csv(f"{FIGDIR}/shift_detection_rows.csv", index=False)
 
-    targets = restrict_targets(rows)  # organic + max-intensity synthetic only
-    summary = pd.concat([
-        targets[targets["category"] == "Organic"].groupby("Method")["AUROC"].mean().rename("AUROC_organic"),
-        targets[targets["category"] == "Synthetic"].groupby("Method")["AUROC"].mean().rename("AUROC_synthetic_max"),
-        targets.groupby("Method")["AUROC"].mean().rename("AUROC_all"),
-    ], axis=1).sort_values("AUROC_all", ascending=False)
+    targets = natural_eval_rows(rows)  # natural shifts only
+    summary = targets.groupby("Method")["AUROC"].mean().rename("AUROC_organic").sort_values(ascending=False).to_frame()
     summary.round(4).to_csv(f"{FIGDIR}/shift_detection_summary.csv")
-    print("\n=== Set-level shift detection AUROC (batch size %d) ===" % SET_SIZE)
+    print(f"\n=== {'Per-datum' if LEVEL == 'sample' else 'Set-level'} OOD detection AUROC, natural shifts ===")
     print(summary.round(3).to_string())
 
     # Ranking machinery on 1 - AUROC (lower = better).
-    analyse(rows, "shiftdet", scopes=MAX_SCOPES, max_intensity_only=True)
+    analyse(rows, "shiftdet")
 
     joined, corr = uae_vs_detection(rows, _uae_rows_matching(set(rows["Method"])))
     joined.to_csv(f"{FIGDIR}/shift_detection_vs_uae.csv", index=False)

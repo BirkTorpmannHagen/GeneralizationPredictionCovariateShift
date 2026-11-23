@@ -6,14 +6,14 @@ Run after ranking_analysis, calibration_analysis and shift_detection have writte
     python -m experiments.paper_artifacts
 
 Writes:
-    paper_drafting/tables/tab_uae_ranking.tex          accuracy-estimation ranks (all intensities)
-    paper_drafting/tables/tab_detection_vs_uae.tex     per-statistic detection AUROC and UAE MAE
-    paper_drafting/tables/tab_detection_uae_corr.tex   AUROC-vs-MAE association statistics
-    paper_drafting/tables/tab_calibration.tex          calibration, all intensities and natural
-    paper_drafting/figures/detection_vs_uae.pdf        scatter + per-block correlations
+    OODDetectorsAreUAE/tables/tab_uae_ranking.tex          accuracy-estimation ranks (natural shifts)
+    OODDetectorsAreUAE/tables/tab_detection_vs_uae.tex     per-statistic detection AUROC and UAE MAE
+    OODDetectorsAreUAE/tables/tab_detection_uae_corr.tex   AUROC-vs-MAE association statistics
+    OODDetectorsAreUAE/tables/tab_calibration.tex          calibration on natural shifts
+    OODDetectorsAreUAE/figures/detection_vs_uae.pdf        scatter + per-block correlations
 
-Detection AUROC: organic folds + the max-intensity fold of each synthetic family.
-UAE MAE: the accuracy-estimation setting, i.e. every held-out fold and intensity.
+Synthetic shifts are calibration data only. Detection AUROC and UAE MAE are both measured on the
+natural (organic) shift folds.
 """
 import os
 
@@ -23,7 +23,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import kendalltau, spearmanr, wilcoxon
 
-from experiments.ranking_analysis import restrict_targets
+from experiments.ranking_analysis import natural_eval_rows
 
 FIG = "figures"
 OUT_TAB = "OODDetectorsAreUAE/tables"
@@ -32,13 +32,15 @@ OUT_FIG = "OODDetectorsAreUAE/figures"
 METHOD_TEX = {
     "Ours-dr95 (nested sel.)": "Ours (DR)",
     "Ours-mean (nested sel.)": "Ours (mean score)",
+    "Ours-dr95 (uncalibrated)": "Ours (flag rate, uncalibrated)",
     "NuclearNorm": "Nuclear Norm",
     "LabelShiftL1": "Label-marginal $L_1$",
-    "COT": "COT",
-    "COT (native)": "COT (native)",
+    "COT": "COT-ER",
+    "COT (native)": "COT",
     "MaNo": "MaNo",
+    "MaNo (Taylor)": "MaNo (Taylor)$^\\ddagger$",
     "Dispersion": "Dispersion",
-    "Reg-ATC": "ATC (regressed)",
+    "Reg-ATC": "ATC-ER",
     "ATC-MC": "ATC-MC",
     "ATC-NE": "ATC-NE",
     "MDE": "MDE",
@@ -56,14 +58,14 @@ ORIGIN = {
     "UniformCE": "OOD detector",
     "MSP (= AC, DoC)": "Both", "Entropy": "Both",
     "ATC (soft rate)": "UAE method", "MDE": "UAE method",
-    "NuclearNorm": "UAE method", "COT": "UAE method", "MaNo": "UAE method", "Dispersion": "UAE method",
+    "NuclearNorm": "UAE method", "COT": "UAE method", "MaNo": "UAE method", "MaNo (Taylor)": "UAE method", "Dispersion": "UAE method",
 }
 SIGNAL = {
     "kNN": "feature distance", "Mahalanobis": "feature distance", "ViM": "feature + logit",
     "ReAct": "clipped logit", "Energy": "logit", "GradNorm": "gradient", "UniformCE": "logit",
     "MSP (= AC, DoC)": "confidence", "Entropy": "confidence", "ATC (soft rate)": "confidence",
     "MDE": "logit (batch)", "NuclearNorm": "prediction matrix", "COT": "prediction matrix",
-    "MaNo": "normalized logits", "Dispersion": "feature clusters",
+    "MaNo": "normalized logits", "MaNo (Taylor)": "normalized logits", "Dispersion": "feature clusters",
 }
 ORIGIN_LABEL = {"OOD detector": "OOD detector", "UAE method": "UAE method",
                 "Both": "Both (OOD baseline and UAE score)"}
@@ -97,40 +99,25 @@ def _write(path, body):
 # Data
 # ----------------------------------------------------------------------------
 def detection_vs_uae_frame():
-    """Per (Dataset, Model, statistic): detection AUROC (restricted targets) and UAE MAE
-    (all held-out folds), plus the UAE MAE split by synthetic / organic."""
-    det = pd.read_csv(f"{FIG}/shift_detection_rows.csv")
-    auroc = restrict_targets(det).groupby(["Dataset", "Model", "Method"])["AUROC"].mean()
+    """Per (Dataset, Model, statistic): detection AUROC and UAE MAE, both over the natural-shift folds."""
+    det = natural_eval_rows(pd.read_csv(f"{FIG}/shift_detection_rows.csv"))
+    auroc = det.groupby(["Dataset", "Model", "Method"])["AUROC"].mean()
 
     d = pd.read_csv(f"{FIG}/ranking_detector_rows.csv")
-    d = d[d["Method"] == "Ours-mean"].copy()
+    # our estimator (detection rate, 95% ind_val threshold) with each detector held fixed
+    d = d[d["Method"] == "Ours-dr95"].copy()
     d["Method"] = d["feature_name"].replace({"MSP": "MSP (= AC, DoC)"})
-    m = pd.read_csv(f"{FIG}/ranking_method_rows.csv")
-    m = m[m["Method"].isin(["MDE", "Reg-ATC", "NuclearNorm", "COT"])].copy()
-    m["Method"] = m["Method"].replace({"Reg-ATC": "ATC (soft rate)"})
-    uae = pd.concat([d, m], ignore_index=True)
-    uae = uae[~uae["fold"].isin(["train", "ind_val", "ind_test"])]
+    uae = natural_eval_rows(d)
 
     keys = ["Dataset", "Model", "Method"]
-    out = pd.concat([
-        auroc,
-        uae.groupby(keys)["MAE"].mean().rename("MAE"),
-        uae[uae["category"] == "Synthetic"].groupby(keys)["MAE"].mean().rename("MAE_synthetic"),
-        uae[uae["category"] == "Organic"].groupby(keys)["MAE"].mean().rename("MAE_organic"),
-    ], axis=1).dropna(subset=["AUROC", "MAE"]).reset_index()
-
-    rest = restrict_targets(det)
-    split = pd.concat([
-        rest[rest["category"] == "Organic"].groupby("Method")["AUROC"].mean().rename("AUROC_natural"),
-        rest[rest["category"] == "Synthetic"].groupby("Method")["AUROC"].mean().rename("AUROC_synmax"),
-    ], axis=1)
-    return out, split
+    out = pd.concat([auroc, uae.groupby(keys)["MAE"].mean().rename("MAE")],
+                    axis=1).dropna(subset=["AUROC", "MAE"]).reset_index()
+    return out
 
 
 def association_stats(j):
     rows = []
-    for label, col in [("All held-out folds", "MAE"), ("Synthetic folds", "MAE_synthetic"),
-                       ("Natural folds", "MAE_organic")]:
+    for label, col in [("Natural shifts", "MAE")]:
         jj = j.dropna(subset=[col])
         within = np.array([spearmanr(g["AUROC"], g[col])[0]
                            for _, g in jj.groupby(["Dataset", "Model"]) if len(g) > 2])
@@ -146,8 +133,8 @@ def association_stats(j):
 # ----------------------------------------------------------------------------
 # Tables
 # ----------------------------------------------------------------------------
-def table_detection_vs_uae(j, split):
-    per = j.groupby("Method")[["AUROC", "MAE"]].mean().join(split)
+def table_detection_vs_uae(j):
+    per = j.groupby("Method")[["AUROC", "MAE"]].mean()
     per = per.sort_values("AUROC", ascending=False)
     per["r_auc"] = per["AUROC"].rank(ascending=False).astype(int)
     per["r_mae"] = per["MAE"].rank().astype(int)
@@ -161,27 +148,26 @@ def table_detection_vs_uae(j, split):
         e = f"{r['MAE']:.3f}"
         a = rf"\textbf{{{a}}}" if r["AUROC"] == best_auc else a
         e = rf"\textbf{{{e}}}" if r["MAE"] == best_mae else e
-        lines.append(f"{STAT_TEX.get(name, name)} & {ORIGIN.get(name, '')} & {SIGNAL.get(name, '')} & {r['AUROC_natural']:.3f} & "
-                     f"{r['AUROC_synmax']:.3f} & {a} & {int(r['r_auc'])} & {e} & {int(r['r_mae'])} \\\\")
+        lines.append(f"{STAT_TEX.get(name, name)} & {ORIGIN.get(name, '')} & {SIGNAL.get(name, '')} & "
+                     f"{a} & {int(r['r_auc'])} & {e} & {int(r['r_mae'])} \\\\")
     body = rf"""\begin{{table}}[t]
 \centering
-\caption{{Set-level shift detection and unsupervised accuracy estimation for the same statistics.
-Detection AUROC separates batches of 100 shifted inputs from in-distribution batches, over natural
-shifts and the maximum-intensity fold of each synthetic family. UAE MAE is the error of the same
-statistic, linearly calibrated on synthetic shifts, over all held-out folds: for an OOD detector this is
-our estimator with that detector held fixed (mean-score aggregate), for a UAE method its own
-statistic. Proposed as: the literature that introduced the statistic. MSP is the standard OOD
+\caption{{Per-datum OOD detection and unsupervised accuracy estimation for the same detector.
+Detection AUROC separates individual inputs of a natural shift from individual in-distribution test inputs,
+with each score oriented a priori as in our detection rate.
+UAE MAE is the error of our estimator (detection rate, linear map calibrated on synthetic shifts) with that
+detector held fixed, on the same natural shifts. MSP is the standard OOD
 baseline and also the score that AC and DoC average for UAE. Means over
 {j[['Dataset', 'Model']].drop_duplicates().shape[0]} dataset--architecture blocks; ranks are 1 = best.
 Across statistics, Spearman $\rho={rho:.2f}$ ($p={_fmt_p(p)}$), Kendall $\tau={tau:.2f}$.}}
 \label{{tab:detection_vs_uae}}
 \small
 \resizebox{{\linewidth}}{{!}}{{%
-\begin{{tabular}}{{lllccccrc}}
+\begin{{tabular}}{{lllcrcc}}
 \toprule
- & & & \multicolumn{{4}}{{c}}{{Shift detection (AUROC $\uparrow$)}} & \multicolumn{{2}}{{c}}{{UAE (MAE $\downarrow$)}} \\
-\cmidrule(lr){{4-7}}\cmidrule(lr){{8-9}}
-Statistic & Proposed as & Signal & Natural & Synth.\ max & Both & Rank & MAE & Rank \\
+ & & & \multicolumn{{2}}{{c}}{{Shift detection}} & \multicolumn{{2}}{{c}}{{UAE}} \\
+\cmidrule(lr){{4-5}}\cmidrule(lr){{6-7}}
+Statistic & Proposed as & Signal & AUROC $\uparrow$ & Rank & MAE $\downarrow$ & Rank \\
 \midrule
 {chr(10).join(lines)}
 \bottomrule
@@ -198,8 +184,8 @@ def table_association(stats):
              f"{_tex_p(s['pooled_p'])} \\\\" for s in stats]
     body = rf"""\begin{{table}}[t]
 \centering
-\caption{{Association between a statistic's shift-detection AUROC (natural and maximum-intensity
-synthetic shifts) and its UAE error, by the folds on which UAE error is measured. Within-block:
+\caption{{Association between a statistic's shift-detection AUROC and its UAE error, both measured on
+natural shifts (synthetic shifts only calibrate the UAE maps). Within-block:
 Spearman $\rho$ across statistics inside each dataset--architecture block; negative values mean
 better detectors are better accuracy estimators. The Wilcoxon signed-rank test asks whether the
 block-level $\rho$ are centred on zero. Pooled: Spearman $\rho$ over all (block, statistic) pairs,
@@ -222,37 +208,39 @@ UAE error on & Median $\rho$ & IQR & $\rho<0$ & Wilcoxon $p$ & $\rho$ & $p$ \\
 
 def table_uae_ranking():
     s = pd.read_csv(f"{FIG}/ranking_methods_summary.csv", index_col=0)
-    o = pd.read_csv(f"{FIG}/ranking_methods_omnibus.csv").set_index("scope")
-    piv = s.pivot_table(index=s.index, columns="scope", values="avg_rank")
-    mae = s[s["scope"] == "All"]["mean_MAE"]
-    wins = s[s["scope"] == "All"]["wins"]
-    piv = piv.join(mae.rename("MAE")).join(wins.rename("wins")).sort_values("All")
-    best = {c: piv[c].min() for c in ["All", "Synthetic", "Organic", "MAE"]}
+    s = s[s["scope"] == "Organic"].sort_values("avg_rank")
+    o = pd.read_csv(f"{FIG}/ranking_methods_omnibus.csv").set_index("scope").loc["Organic"]
+    w = pd.read_csv(f"{FIG}/ranking_methods_organic_wilcoxon_holm.csv")
+    ours = "Ours-dr95 (nested sel.)"
+    w = w[w["p_holm_control"].notna()]
+    p_ctrl = {(r["method_2"] if r["method_1"] == ours else r["method_1"]): r["p_holm_control"] for _, r in w.iterrows()}
+    best = {"avg_rank": s["avg_rank"].min(), "mean_MAE": s["mean_MAE"].min()}
 
-    def cell(v, c):
-        t = f"{v:.2f}" if c != "MAE" else f"{v:.3f}"
+    def cell(v, c, fmt):
+        t = fmt.format(v)
         return rf"\textbf{{{t}}}" if np.isclose(v, best[c]) else t
 
-    lines = [f"{METHOD_TEX.get(m, m)} & {cell(r['All'], 'All')} & {cell(r['Synthetic'], 'Synthetic')} & "
-             f"{cell(r['Organic'], 'Organic')} & {cell(r['MAE'], 'MAE')} & {int(r['wins'])} \\\\"
-             for m, r in piv.iterrows()]
-    foot = "; ".join(f"{sc}: $p={_fmt_p(o.loc[sc, 'friedman_p'])}$, $W={o.loc[sc, 'kendalls_W']:.2f}$"
-                     for sc in ["All", "Synthetic", "Organic"] if sc in o.index)
-    n = int(o.loc["All", "n_blocks"])
+    lines = []
+    for m, r in s.iterrows():
+        p = p_ctrl.get(m)
+        pt = "--" if p is None else (_tex_p(p) + ("$^*$" if p < 0.05 else ""))
+        lines.append(f"{METHOD_TEX.get(m, m)} & {cell(r['avg_rank'], 'avg_rank', '{:.2f}')} & "
+                     f"{cell(r['mean_MAE'], 'mean_MAE', '{:.3f}')} & {int(r['wins'])} & {pt} \\\\")
+    n = int(o["n_blocks"])
     body = rf"""\begin{{table}}[t]
 \centering
-\caption{{Unsupervised accuracy estimation: average rank of each method across {n}
-dataset--architecture blocks (1 = lowest MAE), under leave-one-shift-family-out evaluation over all
-held-out folds and intensities. Our estimator selects its detector by nested cross-validation on the
-calibration families. Friedman tests and Kendall's $W$ (rank agreement across blocks): {foot}.
-Wins = blocks in which the method has the lowest MAE.}}
+\caption{{Unsupervised accuracy estimation on natural shifts: average rank of each method across {n}
+dataset--architecture blocks (1 = lowest MAE) and mean MAE over the blocks. Synthetic shifts serve only
+as calibration data (linear map, detector selection); our estimator selects the detector whose
+linear map has the highest $R^2$ on the synthetic calibration shifts. Friedman test $p{'<0.001' if o['friedman_p'] < 1e-3 else '=' + format(o['friedman_p'], '.3f')}$,
+Kendall's $W={o['kendalls_W']:.2f}$ (rank agreement across blocks). Wins = blocks in which the method has
+the lowest MAE. $p$: two-sided Wilcoxon signed-rank test against Ours (DR) over blocks, Holm-corrected
+over the comparisons with Ours ($^*$: $p<0.05$).}}
 \label{{tab:uae_ranking}}
 \small
-\begin{{tabular}}{{lccccc}}
+\begin{{tabular}}{{lcccc}}
 \toprule
- & \multicolumn{{3}}{{c}}{{Average rank $\downarrow$}} & & \\
-\cmidrule(lr){{2-4}}
-Method & All & Synthetic & Natural & MAE $\downarrow$ & Wins \\
+Method & Avg. rank $\downarrow$ & MAE $\downarrow$ & Wins & $p_{{\mathrm{{Holm}}}}$ vs.\ ours \\
 \midrule
 {chr(10).join(lines)}
 \bottomrule
@@ -263,37 +251,31 @@ Method & All & Synthetic & Natural & MAE $\downarrow$ & Wins \\
 
 
 def table_calibration():
-    a = pd.read_csv(f"{FIG}/calibration_all_pooled.csv", index_col=0)
     n = pd.read_csv(f"{FIG}/calibration_organic_pooled.csv", index_col=0)
-    a = a.sort_values("binned_CE")
+    n = n.sort_values("binned_CE")
     lines = []
-    for m, r in a.iterrows():
-        q = n.loc[m] if m in n.index else None
-        nat = (f"{q['bias']:+.3f} & {q['slope']:.2f} & {100 * q['missed_rate']:.0f}\\%" if q is not None
-               else "-- & -- & --")
+    for m, r in n.iterrows():
         lines.append(f"{METHOD_TEX.get(m, m)} & {r['bias']:+.3f} & {r['slope']:.2f} & {r['R2']:.2f} & "
-                     f"{r['binned_CE']:.3f} & {100 * r['missed_rate']:.0f}\\% & {nat} \\\\")
-    body = rf"""\begin{{table*}}[t]
+                     f"{r['binned_CE']:.3f} & {100 * r['missed_rate']:.0f}\\% \\\\")
+    body = rf"""\begin{{table}}[t]
 \centering
-\caption{{Calibration of predicted against observed accuracy. Bias: mean of predicted minus
-observed accuracy (positive values overstate accuracy). Slope and $R^2$: least-squares fit of predicted
-on observed accuracy (slope 1 is ideal; slopes below 1 compress large accuracy drops toward InD accuracy).
-Binned CE: calibration error over observed-accuracy bins of width 0.1. Missed: share of accuracy drops
-larger than 0.2 whose accuracy is overestimated by more than 0.1, the failure that hides degradation
-from a monitor. All held-out folds ({int(a['n'].iloc[0])} per method)
-and natural shifts only ({int(n['n'].iloc[0])} per method, {int(n['n_large'].iloc[0])} large drops).}}
+\caption{{Calibration of predicted against observed accuracy on natural shifts
+({int(n['n'].iloc[0])} folds per method, {int(n['n_large'].iloc[0])} accuracy drops larger than 0.2).
+Bias: mean of predicted minus observed accuracy (positive values overstate accuracy). Slope and $R^2$:
+least-squares fit of predicted on observed accuracy (slope 1 is ideal; slopes below 1 compress large
+accuracy drops toward InD accuracy). Binned CE: calibration error over observed-accuracy bins of width
+0.1. Missed: share of accuracy drops larger than 0.2 whose accuracy is overestimated by more than 0.1,
+the failure that hides degradation from a monitor.}}
 \label{{tab:calibration}}
 \small
-\begin{{tabular}}{{lccccc@{{\hspace{{1.5em}}}}ccc}}
+\begin{{tabular}}{{lccccc}}
 \toprule
- & \multicolumn{{5}}{{c}}{{All held-out folds}} & \multicolumn{{3}}{{c}}{{Natural shifts}} \\
-\cmidrule(lr){{2-6}}\cmidrule(lr){{7-9}}
-Method & Bias & Slope & $R^2$ & Binned CE & Missed & Bias & Slope & Missed \\
+Method & Bias & Slope & $R^2$ & Binned CE & Missed \\
 \midrule
 {chr(10).join(lines)}
 \bottomrule
 \end{{tabular}}
-\end{{table*}}
+\end{{table}}
 """
     _write(f"{OUT_TAB}/tab_calibration.tex", body)
 
@@ -316,16 +298,24 @@ def figure_detection_vs_uae(j, per, rho, p, stats):
     coef = np.polyfit(per["AUROC"], per["MAE"], 1)
     xs = np.linspace(per["AUROC"].min() - 0.02, per["AUROC"].max() + 0.02, 50)
     ax.plot(xs, np.polyval(coef, xs), color=MUTED, lw=1, ls="--", zorder=2)
-    offsets = {"kNN": (5, 3), "ViM": (5, -10), "ReAct": (5, -2), "Mahalanobis": (6, 2), "Energy": (-6, 4),
-               "ATC (soft rate)": (6, 1), "MSP (= AC, DoC)": (-6, 3), "MDE": (-6, 2),
-               "GradNorm": (-6, 4), "UniformCE": (-6, -10), "NuclearNorm": (5, 3), "COT": (5, 3)}
+    # Label positions in data coordinates (x, y, ha), with thin leader lines; placed for the natural-shift
+    # positions of the statistic means so that labels do not overlap. Statistics without an entry get a small offset.
+    label_at = {"GradNorm": (0.572, 0.200, "center"), "ReAct": (0.64, 0.160, "center"),
+                "UniformCE": (0.645, 0.214, "right"), "Energy": (0.70, 0.190, "left"),
+                "Entropy": (0.665, 0.236, "right"), "MSP (= AC, DoC)": (0.705, 0.236, "left"),
+                "Mahalanobis": (0.73, 0.140, "right"), "ViM": (0.772, 0.180, "left"),
+                "kNN": (0.778, 0.125, "left")}
     for name, r in per.iterrows():
-        dx, dy = offsets.get(name, (5, 3))
-        ax.annotate(STAT_TEX.get(name, name), (r["AUROC"], r["MAE"]), xytext=(dx, dy),
-                    textcoords="offset points", fontsize=7, color=TEXT,
-                    ha="right" if dx < 0 else "left")
-    ax.set_xlabel("Shift-detection AUROC (natural + max-intensity synthetic) →")
-    ax.set_ylabel("UAE MAE (all held-out folds) ↓")
+        if name in label_at:
+            x, y, ha = label_at[name]
+            ax.annotate(STAT_TEX.get(name, name), (r["AUROC"], r["MAE"]), xytext=(x, y), textcoords="data",
+                        fontsize=7, color=TEXT, ha=ha, va="center",
+                        arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.5, shrinkA=1, shrinkB=3))
+        else:
+            ax.annotate(STAT_TEX.get(name, name), (r["AUROC"], r["MAE"]), xytext=(5, 3),
+                        textcoords="offset points", fontsize=7, color=TEXT)
+    ax.set_xlabel("Per-datum OOD detection AUROC (natural shifts) →")
+    ax.set_ylabel("UAE MAE (natural shifts) ↓")
     ax.grid(color=GRID, lw=0.6)
     ax.set_axisbelow(True)
     for s in ("top", "right"):
@@ -340,7 +330,7 @@ def figure_detection_vs_uae(j, per, rho, p, stats):
     ax.legend(handles=handles, frameon=False, fontsize=6.5, loc="lower left")
 
     # (b) within-block Spearman rho, per UAE scope
-    labels = ["All", "Synthetic", "Natural"]
+    labels = [s["scope"] for s in stats]
     rng = np.random.default_rng(0)
     for i, s in enumerate(stats):
         w = s["within"]
@@ -350,9 +340,9 @@ def figure_detection_vs_uae(j, per, rho, p, stats):
         ax2.annotate(f"{s['n_neg']}/{s['n_blocks']} < 0\np {'< 0.001' if s['wilcoxon_p'] < 1e-3 else '= ' + _fmt_p(s['wilcoxon_p'])}",
                      (i, 1.0), ha="center", va="top", fontsize=6.5, color=MUTED)
     ax2.axhline(0, color=MUTED, lw=0.8)
-    ax2.set_xticks(range(3))
+    ax2.set_xticks(range(len(labels)))
     ax2.set_xticklabels(labels)
-    ax2.set_xlim(-0.6, 2.6)
+    ax2.set_xlim(-0.6, len(labels) - 0.4)
     ax2.set_ylim(-1.05, 1.05)
     ax2.set_ylabel("Within-block Spearman ρ")
     ax2.set_xlabel("UAE error measured on")
@@ -370,12 +360,12 @@ def figure_detection_vs_uae(j, per, rho, p, stats):
 
 
 def run():
-    j, split = detection_vs_uae_frame()
+    j = detection_vs_uae_frame()
     j.to_csv(f"{FIG}/detection_vs_uae_joined.csv", index=False)
     stats = association_stats(j)
-    per, rho, p, tau = table_detection_vs_uae(j, split)
+    per, rho, p, tau = table_detection_vs_uae(j)
     table_association(stats)
-    table_uae_ranking()
+    # The ranking table of the paper (all detectors + UAE methods) is written by experiments/detector_vs_uae.py.
     table_calibration()
     figure_detection_vs_uae(j, per, rho, p, stats)
 

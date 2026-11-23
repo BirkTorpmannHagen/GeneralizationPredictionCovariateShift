@@ -2,7 +2,8 @@
 Calibration of the accuracy estimators: do predicted accuracies agree with observed ones?
 
 Uses the per-fold rows written by ranking_analysis (figures/ranking_method_rows.csv) and the
-same evaluation targets: every held-out fold (all synthetic intensities + organic).
+same evaluation targets: the natural (organic) shift folds only. Synthetic shifts are calibration
+data (they fit the linear maps) and are not evaluated.
 
 Estimators are fitted on the generalization gap internally (gap = InD-val accuracy - fold
 accuracy); with a fixed InD accuracy this is the same linear model as regressing accuracy
@@ -30,7 +31,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from experiments.ranking_analysis import CLASSIFICATION, CLASSIFIERS, SEGMENTORS, analyse
+from experiments.ranking_analysis import CLASSIFICATION, CLASSIFIERS, SEGMENTORS, analyse, natural_eval_rows
 from utils import load_data
 
 FIGDIR = "figures"
@@ -59,7 +60,8 @@ def fold_accuracy(refresh=False):
     return out
 
 
-SOFTMAX_METHODS = ("NuclearNorm", "LabelShiftL1", "COT", "COT (native)")
+SOFTMAX_METHODS = ("NuclearNorm", "LabelShiftL1", "COT", "COT (native)", "COTT", "AC", "DoC", "ATC-MC", "ATC-NE",
+                   "Reg-ATC")
 
 
 def _ind_anchor():
@@ -122,12 +124,9 @@ def _calib_metrics(g):
 
 
 def calibration_tables(rows):
-    rows = rows[~rows["fold"].isin(["train", "ind_val", "ind_test"])]
+    rows = natural_eval_rows(rows)
     rows = with_accuracy(rows.dropna(subset=["observed_gap", "predicted_gap"]))
-    pooled = {}
-    for scope, sub in [("All", rows), ("Synthetic", rows[rows["category"] == "Synthetic"]),
-                       ("Organic", rows[rows["category"] == "Organic"])]:
-        pooled[scope] = sub.groupby("Method").apply(_calib_metrics)
+    pooled = {"Organic": rows.groupby("Method").apply(_calib_metrics)}
     block = rows.groupby(["Dataset", "Model", "Method"]).apply(_calib_metrics).reset_index()
     return rows, pooled, block
 
@@ -142,10 +141,8 @@ def reliability_plot(rows, path, methods=None):
     lim = (0.0, 1.05)
     for ax, m in zip(axes, methods):
         g = rows[rows["Method"] == m]
-        for cat, mk, col in [("Synthetic", "o", "0.55"), ("Organic", "^", "C3")]:
-            gg = g[g["category"] == cat]
-            ax.scatter(gg["observed_acc"], gg["predicted_acc"], s=9, marker=mk, color=col, alpha=0.7,
-                       label="synthetic" if cat == "Synthetic" else "natural")
+        ax.scatter(g["observed_acc"], g["predicted_acc"], s=12, marker="^", color="C3", alpha=0.8,
+                   label="natural shifts")
         ax.plot(lim, lim, "k--", lw=0.8)
         met = _calib_metrics(g)
         ax.set_title(f"{m}\nslope {met['slope']:.2f}, bias {met['bias']:+.3f}", fontsize=8)
@@ -177,7 +174,7 @@ def run_calibration_analysis(rows_path=f"{FIGDIR}/ranking_method_rows.csv"):
         r = block[["Dataset", "Model", "Method"]].copy()
         r["MAE"] = fn(block)
         r["fold"], r["shift_type"], r["category"] = "block", "block", "Organic"
-        analyse(r, f"calib_{metric}", scopes=("All",))
+        analyse(r, f"calib_{metric}")
     reliability_plot(rows, f"{FIGDIR}/calibration_reliability.pdf")
     return pooled, block
 
