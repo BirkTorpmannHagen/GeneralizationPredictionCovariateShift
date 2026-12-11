@@ -599,7 +599,10 @@ def _softmax_stat_predictions(path):
     if "cot" in s.columns and "label_shift_l1" not in s.columns:
         s = s.rename(columns={"cot": "label_shift_l1"})
     rows = []
+    from utils import is_excluded_block
     for (ds, m), g in s.groupby(["Dataset", "Model"]):
+        if is_excluded_block(ds, m):
+            continue
         ind = g[g["fold"] == "ind_val"]
         if ind.empty:
             continue

@@ -30,7 +30,6 @@ from experiments.ranking_analysis import (CLASSIFICATION, CLASSIFIERS, OURS, UNC
 from utils import DSD_PRINT_LUT
 
 FIG = "figures"
-PAPER = "OODDetectorsAreUAE"
 B = ["Dataset", "Model"]
 
 
@@ -99,47 +98,6 @@ def run(tables=None):
     return out
 
 
-def paper_table(res=None):
-    res = pd.read_csv(f"{FIG}/calibration_ablation.csv") if res is None else res
-    lines = []
-    for _, r in res.iterrows():
-        lo = min(r["mae_uncal"], r["mae_cal"])
-        u, c = f"{r['mae_uncal']:.3f}", f"{r['mae_cal']:.3f}"
-        u = rf"\textbf{{{u}}}" if r["mae_uncal"] == lo else u
-        c = rf"\textbf{{{c}}}" if r["mae_cal"] == lo else c
-        p = "$<0.001$" if r["p"] < 1e-3 else f"{r['p']:.3f}"
-        lines.append(f"{r['statistic']} & {u} & {r['bias_uncal']:+.3f} & {c} & {r['bias_cal']:+.3f} & "
-                     f"{r['delta']:+.3f} & {int(r['blocks_improved'])}/{int(r['n_blocks'])} & {p} \\\\")
-    n = int(res["n_blocks"].max())
-    body = rf"""\begin{{table}}[t]
-\centering
-\caption{{Effect of calibrating on synthetic shifts, on natural shifts. Each statistic is evaluated without any
-shifted calibration data (mapped to accuracy by its own definition; in-distribution validation data only) and with a
-linear map fitted on the synthetic shifts. For the flag rate, the uncalibrated estimate counts every flag above the
-in-distribution base rate as one lost correct prediction. MAE and bias (predicted minus true accuracy) are means over
-{n} dataset--architecture blocks; $\Delta$ is calibrated minus uncalibrated MAE; Improved: blocks in which calibration
-lowers the MAE; $p$: paired two-sided Wilcoxon signed-rank test over blocks.}}
-\label{{tab:calibration_ablation}}
-\small
-\resizebox{{\linewidth}}{{!}}{{%
-\begin{{tabular}}{{lccccccc}}
-\toprule
- & \multicolumn{{2}}{{c}}{{No synthetic calibration}} & \multicolumn{{2}}{{c}}{{Synthetic calibration}} & & & \\
-\cmidrule(lr){{2-3}}\cmidrule(lr){{4-5}}
-Statistic & MAE $\downarrow$ & Bias & MAE $\downarrow$ & Bias & $\Delta$MAE & Improved & $p$ \\
-\midrule
-{chr(10).join(lines)}
-\bottomrule
-\end{{tabular}}}}
-\end{{table}}
-"""
-    path = f"{PAPER}/tables/tab_calibration_ablation.tex"
-    with open(path, "w") as f:
-        f.write(body)
-    print("wrote", path)
-
-
 if __name__ == "__main__":
     r = run()
     print(r.round(3).to_string(index=False))
-    paper_table(r)

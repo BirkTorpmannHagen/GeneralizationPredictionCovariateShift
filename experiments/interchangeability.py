@@ -61,11 +61,12 @@ def _natural_folds(d):
 
 
 def _load_fold(ds, model, fold):
-    z = np.load(os.path.join(SOFTMAX_DIR, model, ds, fold + ".npz"))
+    from experiments.calibration_base import load_npz
+    z = load_npz(os.path.join(SOFTMAX_DIR, model, ds, fold + ".npz"), ds, fold)
     hp = os.path.join(FEATURE_DIR, model, ds, fold + ".npz")
     return {"P": z["p"].astype(np.float64), "y": z["y"], "idx": z["idx"].astype(int),
-            "Z": z["z"].astype(np.float64) if "z" in z.files else None,
-            "H": np.load(hp)["h"].astype(np.float64) if os.path.exists(hp) else None}
+            "Z": z["z"].astype(np.float64) if "z" in z else None,
+            "H": load_npz(hp, ds, fold)["h"].astype(np.float64) if os.path.exists(hp) else None}
 
 
 def _lse(Z):
@@ -209,7 +210,9 @@ def _run_one(block):
 
 def run(datasets=CLASSIFICATION, models=CLASSIFIERS, n_procs=6):
     import multiprocessing as mp
-    blocks = [(ds, m) for ds in datasets for m in models]
+    from utils import is_excluded_block
+    blocks = [(ds, m) for ds in datasets for m in models
+              if not is_excluded_block(ds, m) and os.path.exists(os.path.join(SOFTMAX_DIR, m, ds, "ind_test.npz"))]
     blocks.sort(key=lambda b: b[0] != "ImageNet")
     with mp.get_context("spawn").Pool(n_procs, maxtasksperchild=1) as pool:
         for b, n in pool.imap_unordered(_run_one, blocks):
@@ -370,70 +373,8 @@ def rank_analysis(levels=("sample", "batch10", "batch25", "batch100")):
     return out, ranks
 
 
-PAPER = "OODDetectorsAreUAE"
-ORIGIN_TEX = {"OOD detector": "OOD", "Shared score": "Both", "UAE statistic": "UAE"}
-
-
-def paper_table():
-    """LaTeX table: every statistic as a shift detector (per sample and on shared batches) and as an accuracy
-    estimator, with its mean rank in both roles; rank agreement in the caption."""
-    t = summarise()
-    ra, ranks = rank_analysis()
-    r = ranks[f"batch{SIM_N}"]
-    cols = ["sample"] + [f"batch{n}" for n in BATCH_SIZES]
-    best = {c: t[c].max() for c in cols}
-    best_mae = t["uae_mae"].min()
-
-    def cell(v, top):
-        if not np.isfinite(v):
-            return "--"
-        s = f"{v:.3f}"
-        return rf"\textbf{{{s}}}" if v == top else s
-    lines = []
-    for k, x in t.iterrows():
-        lines.append(" & ".join([LABEL.get(k, k).replace("=", "$=$"), ORIGIN_TEX[x["family"]]]
-                                + [cell(x[c], best[c]) for c in cols]
-                                + [f"{r.loc[k, 'r_det']:.1f}", cell(x["uae_mae"], best_mae), f"{r.loc[k, 'r_uae']:.1f}"])
-                     + r" \\")
-    a = ra.set_index("level").loc[f"batch{SIM_N}"]
-    pw = "<0.001" if a["within_p"] < 1e-3 else f"={a['within_p']:.3f}"
-    body = rf"""\begin{{table}}[t]
-\centering
-\caption{{OOD-detector scores and UAE statistics in both roles, on natural shifts.
-Detection: AUROC for separating in-distribution test inputs from inputs of a natural shift, per sample where the
-statistic has a per-sample score and on batches of 10, 25 and 100 inputs; every statistic is evaluated on the same
-batches (an OOD detector through its mean score, a UAE method through its own statistic), with its direction
-fixed a priori. UAE: MAE of the same statistic as an accuracy estimator (an OOD detector through our detection-rate
-estimator with that detector held fixed). Origin: the literature that proposed the statistic; MSP, entropy and
-energy are OOD detectors whose scores AC, DoC, ATC and MDE aggregate. Ranks are mean ranks within the
-{int(a['n_blocks'])} dataset--architecture blocks (1 = best; detection rank at batch size {SIM_N}).
-Rank agreement between the two roles: Spearman $\rho={a['across_rho']:.2f}$ ($p={a['across_p']:.3f}$) across statistics; within
-blocks the median $\rho$ is ${a['within_median']:.2f}$ ({int(a['within_pos'])}/{int(a['n_blocks'])} positive,
-Wilcoxon $p{pw}$).}}
-\label{{tab:interchangeability}}
-\small
-\resizebox{{\linewidth}}{{!}}{{%
-\begin{{tabular}}{{llccccccc}}
-\toprule
- & & \multicolumn{{5}}{{c}}{{Shift detection (AUROC $\uparrow$)}} & \multicolumn{{2}}{{c}}{{UAE}} \\
-\cmidrule(lr){{3-7}}\cmidrule(lr){{8-9}}
-Statistic & Origin & Per sample & $n{{=}}10$ & $n{{=}}25$ & $n{{=}}100$ & Rank & MAE $\downarrow$ & Rank \\
-\midrule
-{chr(10).join(lines)}
-\bottomrule
-\end{{tabular}}}}
-\end{{table}}
-"""
-    path = f"{PAPER}/tables/tab_interchangeability.tex"
-    with open(path, "w") as f:
-        f.write(body)
-    print("wrote", path)
-    return t, ra, ranks
-
-
 if __name__ == "__main__":
     import matplotlib
     matplotlib.use("Agg")
     run()
     figure()
-    paper_table()

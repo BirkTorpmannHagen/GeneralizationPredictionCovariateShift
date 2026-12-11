@@ -46,10 +46,11 @@ def recompute(out="figures/softmax_stats.csv", out_sub="figures/softmax_stats_su
         fdir = f"{FEATURE_DIR}/{model}/{ds}"
 
         def load(f):
-            z = np.load(files[f])
-            Z = z["z"].astype(np.float64) if "z" in z.files else None
+            from experiments.calibration_base import load_npz
+            z = load_npz(files[f], ds)
+            Z = z["z"].astype(np.float64) if "z" in z else None
             hp = os.path.join(fdir, f"{f}.npz")
-            Hp = np.load(hp)["h"].astype(np.float64) if os.path.exists(hp) else None
+            Hp = load_npz(hp, ds)["h"].astype(np.float64) if os.path.exists(hp) else None
             return z["p"].astype(np.float64), z["y"].astype(int), Z, Hp
 
         Pv, yv, _, _ = load("ind_val")

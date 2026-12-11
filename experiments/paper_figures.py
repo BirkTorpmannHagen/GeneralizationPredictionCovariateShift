@@ -37,7 +37,8 @@ CACHE = f"{FIG}/perfold_tables.pkl"
 INCLUDE_POLYP = False
 DATASETS_ALL = CLASSIFICATION + (["Polyp"] if INCLUDE_POLYP else [])
 DS_TEX = {"CCT": "CCT", "OfficeHome": "OfficeHome", "Office31": "Office31", "NICO": "NICO",
-          "Camelyon17": "Camelyon17", "IWildCam": "iWildCam", "ImageNet": "ImageNet", "Polyp": "Polyp"}
+          "Camelyon17": "Camelyon17", "IWildCam": "iWildCam", "ImageNet": "ImageNet", "PACS": "PACS",
+          "DomainNet": "DomainNet", "Polyp": "Polyp"}
 METHOD_TEX = {
     "Ours-dr95 (nested sel.)": "Ours (DR)", "Ours-mean (nested sel.)": "Ours (mean score)",
     "Ours-dr95 (uncalibrated)": "Ours (flag rate, uncalibrated)",
@@ -143,67 +144,6 @@ def method_rows(t):
 MODEL_TEX = {"resnet": "ResNet-101", "vit": "ViT-B/16"}
 
 
-def table_mae_per_dataset(rows):
-    """Per-benchmark MAE on natural shifts, reported separately for each architecture."""
-    order = ["Ours-dr95 (nested sel.)", "Ours-mean (nested sel.)", "MaNo", "Dispersion", "NuclearNorm", "COT", "LabelShiftL1",
-             "Reg-ATC", "ATC-MC", "MDE", "DoC", "AC", "PRE"]
-    order = [m for m in order if m in rows["Method"].unique()]
-    blk = rows.groupby(["Model", "Method", "Dataset"])["MAE"].mean().unstack()
-    lines, pivs = [], {}
-    for model in CLASSIFIERS:
-        piv = blk.loc[model].reindex(index=order, columns=DATASETS_ALL).dropna(how="all")
-        pivs[model] = piv
-        best = piv.min(axis=0)
-        mean = piv[CLASSIFICATION].mean(axis=1)
-        mean[piv[CLASSIFICATION].isna().any(axis=1)] = np.nan
-        lines.append(rf"\midrule\multicolumn{{{len(DATASETS_ALL) + 2}}}{{l}}{{\textit{{{MODEL_TEX.get(model, model)}}}}} \\")
-        for m in piv.index:
-            cells = []
-            for d in DATASETS_ALL:
-                v = piv.loc[m, d]
-                cells.append("--" if pd.isna(v) else (rf"\textbf{{{v:.3f}}}" if np.isclose(v, best[d]) else f"{v:.3f}"))
-            c = mean[m]
-            cells.append("--" if pd.isna(c) else (rf"\textbf{{{c:.3f}}}" if np.isclose(c, mean.min()) else f"{c:.3f}"))
-            lines.append(f"{METHOD_TEX[m]} & " + " & ".join(cells) + r" \\")
-    head = " & ".join(DS_TEX[d] for d in DATASETS_ALL)
-    body = rf"""\begin{{tabular}}{{l{'c' * len(DATASETS_ALL)}c}}
-\toprule
- & {head} & Mean \\
-{chr(10).join(lines)}
-\bottomrule
-\end{{tabular}}
-"""
-    _write(f"{PAPER}/tables/mae_per_dataset.tex", body)
-    return pivs
-
-
-def table_pairwise():
-    w = pd.read_csv(f"{FIG}/ranking_methods_organic_wilcoxon_holm.csv")
-    ours = "Ours-dr95 (nested sel.)"
-    w = w[(w["method_1"] == ours) | (w["method_2"] == ours)].copy()
-    out = []
-    for _, r in w.iterrows():
-        flip = r["method_2"] == ours
-        other = r["method_1"] if flip else r["method_2"]
-        mo, mx = (r["mean_mae_2"], r["mean_mae_1"]) if flip else (r["mean_mae_1"], r["mean_mae_2"])
-        wo, wx = (r["wins_2"], r["wins_1"]) if flip else (r["wins_1"], r["wins_2"])
-        p = r["p_holm_control"] if "p_holm_control" in r and pd.notna(r["p_holm_control"]) else r["p_holm"]
-        out.append((other, mo, mx, int(wo), int(wx), p))
-    out.sort(key=lambda x: x[2])
-    lines = [f"{METHOD_TEX.get(o, o)} & {mx:.3f} & {mo - mx:+.3f} & {wo}/{wo + wx} & "
-             f"{'$<$0.001' if p < 1e-3 else f'{p:.3f}'}{'$^*$' if p < 0.05 else ''} \\\\"
-             for o, mo, mx, wo, wx, p in out]
-    body = rf"""\begin{{tabular}}{{lcccc}}
-\toprule
-Comparison method & MAE & $\Delta$MAE (ours $-$ method) & Ours wins & $p_{{\mathrm{{Holm}}}}$ \\
-\midrule
-{chr(10).join(lines)}
-\bottomrule
-\end{{tabular}}
-"""
-    _write(f"{PAPER}/tables/pairwise_tests.tex", body)
-
-
 # ----------------------------------------------------------------------------
 # Figures
 # ----------------------------------------------------------------------------
@@ -220,6 +160,11 @@ def fig_dr_vs_acc(t):
             ax = axes[i, k]
             cands = valid_candidates({det: pf for (d, mm, det, agg), pf in t.items() if (d, mm, agg) == (ds, m, "dr95")},
                                      "dr95")
+            if not cands:  # combination excluded (utils.EXCLUDED_BLOCKS) or not collected
+                ax.axis("off")
+                if i == 0:
+                    ax.set_title(DS_TEX.get(ds, ds), fontsize=6.5, pad=3)
+                continue
             pools = {det: pf[(pf["category"] == "Synthetic") & (pf["shift_type"] != "ind")] for det, pf in cands.items()}
             det = select_detector(pools)
             pf = cands[det]
@@ -383,29 +328,52 @@ def fig_cd_methods():
     print("wrote", f"{PAPER}/figures/cd_methods.pdf")
 
 
-def fig_calibration(rows):
+CALIBRATION_METHODS = ["kNN", "COTT", "ATC-NE"]   # best detector; best UAE method with the original class mix; under label shift
+
+
+def calibration_points():
+    """Predicted and observed accuracy of CALIBRATION_METHODS on the natural shifts. 'plain': one point per fold, with
+    its original class mix. 'biased': one point per fold and shifted class mix (mean over the re-drawn batches)."""
+    from experiments.detector_vs_uae import BIASED, combined_rows
+    from experiments.label_shift import natural_rows
+    plain = combined_rows()
+    plain = with_accuracy(plain[plain["Method"].isin(CALIBRATION_METHODS)])
+    ls = natural_rows(pd.read_csv(f"{FIG}/label_shift_rows.csv"))
+    ls = ls[ls["scheme"].isin(BIASED)].copy()
+    ls["Method"] = [m[3:] if m.startswith("DR:") else m for m in ls["Method"]]
+    ls = ls[ls["Method"].isin(CALIBRATION_METHODS)]
+    ls["observed_gap"] = ls["true_gap"]
+    ls["predicted_gap"] = ls["true_gap"] - ls["bias"]        # bias = predicted - true accuracy
+    return {"plain": plain, "biased": with_accuracy(ls)}
+
+
+def fig_calibration(rows=None):
+    """Predicted against observed accuracy for the best detector-based estimator and the best UAE method of each
+    configuration, with the original class mix (top) and under label shift (bottom)."""
     _style()
-    methods = ["Ours-dr95 (nested sel.)", "NuclearNorm", "LabelShiftL1", "Reg-ATC", "ATC-MC", "MDE"]
-    rows = with_accuracy(rows[rows["Dataset"].isin(CLASSIFICATION)])
-    fig, axes, first_col = _facets(len(methods), panel_w=2.1, panel_h=2.1, sharex=True, sharey=True)
+    pts = calibration_points()
+    spec = [("plain", "Original class mix", "#2a78d6", 16), ("biased", "Label shift", "#eb6834", 9)]
+    fig, axes = plt.subplots(2, len(CALIBRATION_METHODS), figsize=(2.15 * len(CALIBRATION_METHODS), 4.5),
+                             sharex=True, sharey=True)
     lim = (0.0, 1.02)
-    for ax, m in zip(axes, methods):
-        g = rows[rows["Method"] == m]
-        ax.scatter(g["observed_acc"], g["predicted_acc"], s=16, marker="D", color="#2a78d6",
-                   edgecolor="white", lw=0.5, label="natural shifts", zorder=3)
-        ax.plot(lim, lim, color=TEXT, lw=0.8, ls="--")
-        met = _calib_metrics(g)
-        ax.set_title(f"{METHOD_PLAIN[m]}\nslope {met['slope']:.2f}, bias {met['bias']:+.3f}", fontsize=7.5)
-        ax.set_xlim(lim)
-        ax.set_ylim(lim)
-        ax.set_xlabel("Observed accuracy")
-        _grid(ax)
-    for ax, fc in zip(axes, first_col):
-        if fc:
-            ax.set_ylabel("Predicted accuracy")
-    axes[0].legend(frameon=False, fontsize=6.5, loc="upper left")
+    for r, (key, lab, c, sz) in enumerate(spec):
+        for ax, m in zip(axes[r], CALIBRATION_METHODS):
+            g = pts[key][pts[key]["Method"] == m]
+            ax.scatter(g["observed_acc"], g["predicted_acc"], s=sz, marker="D" if key == "plain" else "o", color=c,
+                       edgecolor="white", lw=0.4, alpha=1.0 if key == "plain" else 0.75, zorder=3)
+            ax.plot(lim, lim, color=TEXT, lw=0.8, ls="--")
+            met = _calib_metrics(g)
+            head = f"{METHOD_PLAIN.get(m, m)}\n" if r == 0 else ""
+            ax.set_title(f"{head}slope {met['slope']:.2f}, bias {met['bias']:+.3f}", fontsize=7.5)
+            ax.set_xlim(lim)
+            ax.set_ylim(lim)
+            _grid(ax)
+            if r == 1:
+                ax.set_xlabel("Observed accuracy")
+        axes[r][0].set_ylabel(f"{lab}\nPredicted accuracy")
     fig.tight_layout()
     _save(fig, "calibration")
+    return pts
 
 
 def run():
@@ -413,7 +381,6 @@ def run():
     rows = method_rows(t)
     rows.to_csv(f"{FIG}/paper_method_rows.csv", index=False)
     # per-dataset MAE tables of the paper are written by experiments/detector_vs_uae.per_benchmark_tables()
-    table_pairwise()
     fig_dr_vs_acc(t)
     r = fig_signed_rho(t)
     print("signed rho: median per dataset", r.groupby("Dataset")["rho"].median().round(2).to_dict(),

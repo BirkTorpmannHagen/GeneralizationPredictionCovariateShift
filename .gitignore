@@ -28,3 +28,12 @@ figures/interchange_parts/
 figures/softmax_stats_subsets*.csv
 figures/calibration_grid_data.csv
 figures/*.bak.csv
+
+# Archived results of the old protocol and other large or intermediate result files
+figures/old_protocol_*/
+figures/batch_size_v2_rows.csv
+figures/batch_size_v2_parts/
+figures/error_sources_rows.csv
+figures/error_sources_parts/
+figures/interchange_rows.csv
+figures/error_decomposition/

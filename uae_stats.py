@@ -148,3 +148,75 @@ def projection_matrix(d, k=256, seed=0):
     used to store compact per-sample features for offline re-batching. Squared distances, and
     hence the Dispersion score's between-class term, are preserved in expectation."""
     return np.random.default_rng(seed).standard_normal((d, k)) / np.sqrt(k)
+
+
+def mlls_weights(P, pi, pi_pred=None, iters=200, tol=1e-7):
+    """Label marginal of a batch under the label-shift assumption, by maximum likelihood (EM of Saerens et al., 2002;
+    MLLS in Alexandari et al., 2020; Garg et al., 2020). P: calibrated source posteriors [N, C] of the batch; pi: source
+    label marginal; pi_pred: mean posterior on source data. Returns the estimated target marginal [C]. The EM runs
+    against pi_pred, as Alexandari et al. prescribe: with the label frequencies in its place the source data are not a
+    fixed point unless the posteriors are calibrated per class, and the estimate collapses onto a rare class that the
+    classifier over-predicts. The importance weights it finds are then applied to pi. Unlike BBSE it needs no inverse of
+    a confusion matrix and stays defined on batches that are smaller than the number of classes."""
+    true_pi = np.asarray(pi, dtype=np.float64)
+    pi = true_pi if pi_pred is None else np.asarray(pi_pred, dtype=np.float64)
+    P = np.asarray(P, dtype=np.float64)
+    sup = pi > 0   # classes without source mass have no defined importance weight and keep zero mass
+    ratio_den = np.where(sup, pi, 1.0)
+    w = pi / pi.sum()
+    for _ in range(iters):
+        q = P * np.where(sup, w / ratio_den, 0.0)[None, :]
+        q /= np.clip(q.sum(1, keepdims=True), 1e-300, None)
+        new = q.mean(0)
+        new /= max(new.sum(), 1e-300)
+        if np.abs(new - w).sum() < tol:
+            w = new
+            break
+        w = new
+    w = np.where(sup, w / ratio_den, 0.0) * true_pi   # importance weights applied to the source label marginal
+    return w / max(w.sum(), 1e-300)
+
+
+BBSE_LAMBDA = 1e-4   # ridge weight of the regularised estimator, fixed in advance
+
+
+def bbse_fit(P_val, y_val, lam=BBSE_LAMBDA):
+    """Black-box shift estimation (Lipton et al., 2018) in its regularised form (Azizzadenesheli et al., 2019): the
+    importance weights w solve C w = mu, with C[i, j] = P(prediction = i, label = j) on source validation data and mu
+    the distribution of the predictions on the batch. The ridge term pulls w towards 1 (no label shift), which keeps
+    the solution defined when C is singular (classes without validation inputs) and stable on small batches.
+    Returns (A, c) with w = A mu + c."""
+    K = P_val.shape[1]
+    C = np.zeros((K, K))
+    np.add.at(C, (P_val.argmax(1), np.asarray(y_val, dtype=int)), 1.0 / len(y_val))
+    G = np.linalg.pinv(C.T @ C + lam * np.eye(K))
+    return G @ C.T, lam * G.sum(1)
+
+
+def bbse_weights(P, fit, pi):
+    """Label marginal of a batch estimated by regularised BBSE: clipped importance weights times the source marginal."""
+    A, c = fit
+    mu = np.bincount(P.argmax(1), minlength=len(pi)) / len(P)
+    q = np.clip(A @ mu + c, 0.0, None) * pi
+    return q / q.sum() if q.sum() > 0 else np.asarray(pi, dtype=float)
+
+
+GDSCORE_T, GDSCORE_P = 0.5, 0.3   # defaults of the reference implementation (confidence threshold, norm type)
+
+
+def gdscore(P, H, rng, t=GDSCORE_T, p=GDSCORE_P):
+    """GdScore (Xie et al., TMLR 2025): norm of the gradient of the cross-entropy loss with respect to the weights of
+    the classification layer, on a batch with pseudo-labels (the predicted class where the confidence is at least t,
+    a uniformly random class otherwise). For a linear head the gradient is (P - Y)^T H / N with Y the one-hot
+    pseudo-labels and H the head inputs. H here is the stored random projection of the head inputs, which preserves the
+    Frobenius norm of the gradient in expectation but not its L_p norm for p < 1, so this is an approximation of the
+    published score; the model is also kept in evaluation mode."""
+    P = np.asarray(P, dtype=np.float64)
+    N, C = P.shape
+    pseudo = P.argmax(1)
+    low = P.max(1) < t
+    pseudo[low] = rng.integers(0, C, int(low.sum()))
+    R = P.copy()
+    R[np.arange(N), pseudo] -= 1.0
+    G = np.abs(R.T @ np.asarray(H, dtype=np.float64)) / N
+    return float((G ** p).sum() ** (1.0 / p))

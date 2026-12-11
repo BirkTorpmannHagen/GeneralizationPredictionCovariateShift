@@ -69,8 +69,22 @@ def _shift_intensity_of(x):
     return x.split("_")[1] if "0." in x else "InD" if "ind" in x else "Train" if "train" in x else "OoD"
 
 
+# (dataset, architecture) combinations left out of every analysis because the classifier is not a realistic one:
+# it memorises its training split (train accuracy ~1.0) while its in-distribution validation accuracy is far lower.
+# Rule: train accuracy - ind_val accuracy > 0.30 (figures/accuracy_diagnostic.csv; experiments/accuracy_diagnostic.py).
+#   OfficeHome/resnet  train 0.96, ind_val 0.40      Office31/vit  train 1.00, ind_val 0.38
+#   NICO/resnet        train 1.00, ind_val 0.58      NICO/vit      train 0.97, ind_val 0.34
+EXCLUDED_BLOCKS = {("OfficeHome", "resnet"), ("Office31", "vit"), ("NICO", "resnet"), ("NICO", "vit")}
+
+
+def is_excluded_block(dataset_name, model):
+    return (dataset_name, model) in EXCLUDED_BLOCKS
+
+
 def load_data(dataset_name, feature_name, batch_size=1, samples=1000, model="resnet", shift="normal"):
     prefix = f"data/{model}/feature_data"
+    if is_excluded_block(dataset_name, model):
+        return pd.DataFrame()
     if dataset_name=="Polyp" and feature_name=="msp" or (dataset_name=="Polyp" and model not in SEG_MODELS) :
         return pd.DataFrame() #MSP does not work for segmentation
     try:
@@ -98,6 +112,9 @@ def load_data(dataset_name, feature_name, batch_size=1, samples=1000, model="res
         # without the InD validation fold nothing can be calibrated, so skip it.
         print(f"[load_data] {dataset_name}/{model}/{feature_name}: no ind_val fold, skipping")
         return pd.DataFrame()
+    # test inputs whose shifted copies calibrate are removed from ind_test, and vice versa (experiments.calibration_base)
+    from experiments.calibration_base import split_frame
+    df = split_frame(dataset_name, df)
 
     if dataset_name=="Polyp":
         df["correct_prediction"] = df["loss"] < 0.5  # arbitrary threshold
@@ -125,7 +142,7 @@ MODELS = ["resnet", "vit"] + SEG_MODELS
 DSD_LUT = {value: key for key, value in DSD_PRINT_LUT.items() if key != "softmax"}
 # The msp detector writes feature_name="softmax" into its CSVs while its files are named *_msp.csv.
 FEATURE_COLUMN_ALIAS = {"msp": "softmax"}
-DATASETS = ["CCT", "OfficeHome", "Office31", "NICO", "Camelyon17", "IWildCam", "ImageNet", "Polyp"]
+DATASETS = ["CCT", "OfficeHome", "Office31", "NICO", "Camelyon17", "IWildCam", "ImageNet", "PACS", "DomainNet", "Polyp"]
 # The eight post-hoc detectors used in the paper. Typicality (Glow) was dropped: not post-hoc,
 # and no flow models exist for the WILDS datasets. Its cached features remain under data/.
 # "entropy" has no cached features until collect_entropy_and_softmax.py has been run on the GPU

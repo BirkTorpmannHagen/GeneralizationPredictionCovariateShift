@@ -188,40 +188,10 @@ def run():
     return res
 
 
-
-
 # ----------------------------------------------------------------------------
 # Paper table
 # ----------------------------------------------------------------------------
-PAPER = "OODDetectorsAreUAE"
-
-
-def paper_table(res=None, grouping="dataset", rope=ROPE):
-    """LaTeX table: per baseline, natural-shift MAE, mean difference, and the three posterior probabilities
-    (P(ours better), P(practically equivalent), P(baseline better)) on delta_0."""
-    from experiments.paper_figures import METHOD_TEX
-    res = pd.read_csv(f"{FIG}/bayes_hier_organic.csv") if res is None else res
-    r = res[(res["grouping"] == grouping) & (res["rope"] == rope)].copy()
-    units = organic_units()
-    mae = units.groupby(level=["Dataset", "Model"]).mean().mean()  # block-mean MAE, as in the ranking table
-    r["mae"] = r["method"].map(mae)
-    r = r.sort_values("mae")
-    tex = {**METHOD_TEX, "MaNo (Taylor)": "MaNo (Taylor)$^\\ddagger$"}
-    lines = [r"\begin{tabular}{lccccc}", r"\toprule",
-             r"Comparison method & MAE & $\Delta$MAE & $P(\text{ours better})$ & $P(\text{equivalent})$ & "
-             r"$P(\text{method better})$ \\", r"\midrule",
-             rf"Ours (DR) & {mae[OURS]:.3f} & & & & \\", r"\midrule"]
-    for _, x in r.iterrows():
-        pb = f"{x.p_ours_better:.2f}"
-        pb = rf"\textbf{{{pb}}}" if x.p_ours_better >= 0.95 else pb
-        lines.append(rf"{tex.get(x.method, x.method)} & {x.mae:.3f} & {mae[OURS] - x.mae:+.3f} & {pb} & "
-                     rf"{x.p_equiv:.2f} & {x.p_method_better:.2f} \\")
-    lines += [r"\bottomrule", r"\end{tabular}"]
-    path = f"{PAPER}/tables/bayes_organic.tex"
-    with open(path, "w") as f:
-        f.write("\n".join(lines) + "\n")
-    print("wrote", path)
 
 
 if __name__ == "__main__":
-    paper_table(run())
+    run()

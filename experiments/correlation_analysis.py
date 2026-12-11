@@ -18,8 +18,7 @@ Synthetic shifts are calibration data only; every quantity below is evaluated on
        tracking ratio = (predicted gap_hard - predicted gap_easy) / (true gap_hard - true gap_easy)
    1 = the method follows class-driven accuracy changes; 0 = label-blind. predicted gap = true gap - bias.
 
-Writes figures/correlation_*.csv, OODDetectorsAreUAE/tables/tab_correlation.tex, tab_easy_hard.tex and
-OODDetectorsAreUAE/figures/easy_hard.pdf.
+Writes figures/correlation_*.csv and OODDetectorsAreUAE/figures/easy_hard.pdf.
 """
 import os
 
@@ -30,7 +29,6 @@ import pandas as pd
 from scipy.stats import spearmanr
 
 FIG = "figures"
-OUT_TAB = "OODDetectorsAreUAE/tables"
 OUT_FIG = "OODDetectorsAreUAE/figures"
 MAIN = ["Ours-dr95 (nested sel.)", "Ours-mean (nested sel.)", "ATC-MC", "Reg-ATC", "DoC", "AC", "MDE", "NuclearNorm",
         "COT", "MaNo", "MaNo (Taylor)", "Dispersion"]
@@ -98,38 +96,6 @@ def easy_hard(ls=None):
     return out
 
 
-def table_correlation(fc, bt):
-    agg = fc.set_index("Method")[["spearman", "R2"]].copy()
-    tr = bt.groupby("Method")["track_r"].mean().rename({"Ours (DR)": "Ours-dr95 (nested sel.)",
-                                                         "Ours (mean)": "Ours-mean (nested sel.)",
-                                                         "ATC (regressed)": "Reg-ATC"})
-    agg["track_r"] = tr
-    agg = agg.reindex([m for m in MAIN if m in agg.index])
-    best = {c: agg[c].max() for c in agg.columns}
-    lines = []
-    for m, r in agg.iterrows():
-        cells = [rf"\textbf{{{v:.2f}}}" if np.isclose(v, best[c]) else f"{v:.2f}" for c, v in r.items()]
-        lines.append(f"{TEX.get(m, m)} & " + " & ".join(cells) + r" \\")
-    _write(f"{OUT_TAB}/tab_correlation.tex",
-           "\\begin{tabular}{lccc}\n\\toprule\n"
-           "Method & Spearman $\\rho$ & $R^2$ & Batch $r$ (class-biased) \\\\\n\\midrule\n"
-           + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}\n")
-    return agg
-
-
-def table_easy_hard(eh):
-    t = eh.groupby(["Dataset", "Method"])["tracking_ratio"].mean().unstack()
-    cols = [m for m in ["Ours (DR)", "Ours (mean)", "ATC-MC", "NuclearNorm", "COT", "MaNo (Taylor)"] if m in t.columns]
-    t = t[cols]
-    true = eh.groupby("Dataset")["true_diff"].mean()
-    lines = [f"{ds} & {true[ds]:.2f} & " + " & ".join(f"{v:.2f}" for v in r.values) + r" \\" for ds, r in t.iterrows()]
-    _write(f"{OUT_TAB}/tab_easy_hard.tex",
-           "\\begin{tabular}{lc" + "c" * len(cols) + "}\n\\toprule\n"
-           "Dataset & True gap diff. & " + " & ".join(TEX.get(c, c) for c in cols) + " \\\\\n\\midrule\n"
-           + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}\n")
-    return t
-
-
 def figure_easy_hard(eh):
     show = ["Ours (DR)", "Ours (mean)", "ATC-MC", "NuclearNorm", "COT", "MaNo (Taylor)"]
     dsets = sorted(eh["Dataset"].unique())
@@ -169,11 +135,8 @@ def run():
     fc.to_csv(f"{FIG}/correlation_fold_level.csv", index=False)
     bt.to_csv(f"{FIG}/correlation_batch_level.csv", index=False)
     eh.to_csv(f"{FIG}/correlation_easy_hard.csv", index=False)
-    agg = table_correlation(fc, bt)
-    print(agg.round(3).to_string())
-    print(table_easy_hard(eh).round(2).to_string())
     figure_easy_hard(eh)
-    print(f"wrote {OUT_TAB}/tab_correlation.tex, {OUT_TAB}/tab_easy_hard.tex, {OUT_FIG}/easy_hard.pdf")
+    print(f"wrote figures/correlation_*.csv, {OUT_FIG}/easy_hard.pdf")
 
 
 if __name__ == "__main__":

@@ -63,7 +63,7 @@ from experiments.ablations import (
 from utils import DSD_PRINT_LUT, DSDS, FEATURE_COLUMN_ALIAS, load_data
 
 FIGDIR = "figures"
-CLASSIFICATION = ["CCT", "OfficeHome", "Office31", "NICO", "Camelyon17", "IWildCam", "ImageNet"]
+CLASSIFICATION = ["CCT", "OfficeHome", "Office31", "NICO", "Camelyon17", "IWildCam", "ImageNet", "PACS", "DomainNet"]
 # Temporary exclusion for previews on a partially synced data folder, e.g.
 #   UAE_EXCLUDE_DATASETS=Camelyon17 python -m experiments.ranking_analysis
 _EXCLUDED = {d for d in os.environ.get("UAE_EXCLUDE_DATASETS", "").split(",") if d}
@@ -92,6 +92,9 @@ def is_natural_eval(rows):
     keep = (rows["category"] == "Organic") & ~rows["fold"].isin(EXCLUDED_FOLDS + EXCLUDED_NATURAL_FOLDS)
     if "shift_type" in rows.columns:
         keep &= rows["shift_type"] != "ind"
+    if "Dataset" in rows.columns and "Model" in rows.columns:  # unrealistic classifiers (utils.EXCLUDED_BLOCKS)
+        from utils import EXCLUDED_BLOCKS
+        keep &= ~pd.Series(list(zip(rows["Dataset"], rows["Model"])), index=rows.index).isin(EXCLUDED_BLOCKS)
     return keep
 
 
@@ -481,7 +484,8 @@ def method_ranking(tables=None):
         from experiments import ts_baselines
         if not os.path.exists(ts_baselines.STATS):
             ts_baselines.collect()
-        rows = pd.concat([rows[~rows["Method"].isin(ts_baselines.METHODS)], ts_baselines.rows()], ignore_index=True)
+        rows = pd.concat([rows[~rows["Method"].isin(ts_baselines.METHODS + ts_baselines.NEW_METHODS)], ts_baselines.rows()],
+                         ignore_index=True)
     rows = rows[rows["Dataset"].isin(CLASSIFICATION) & ~rows["Method"].isin(EXCLUDED_METHODS)]
     analyse(rows, "methods", control=OURS)
     analyse(rows, "methods", block=FINE_BLOCK, control=OURS)

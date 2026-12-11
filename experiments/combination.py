@@ -37,6 +37,8 @@ def fold_table():
     for ds in CLASSIFICATION:
         for m in CLASSIFIERS:
             cands = valid_candidates({d: pf for (a, b, d, agg), pf in t.items() if (a, b, agg) == (ds, m, "dr95")}, "dr95")
+            if not cands:
+                continue
             pools = {d: pf[(pf["category"] == "Synthetic") & (pf["shift_type"] != "ind")] for d, pf in cands.items()}
             det = select_detector(pools)
             pf = cands[det][["fold", "shift_type", "category", "stat", "gap", "Accuracy"]].rename(columns={"stat": "dr"})

@@ -29,14 +29,13 @@ SELECTED_UAE = "Selected UAE statistic"
 # UAE statistics that are mapped to accuracy by a linear map on the synthetic shifts (and can thus be selected by R^2)
 # "COT" and "Reg-ATC" are the equal-resource (ER) variants of COT and ATC: the published statistic passed through the same
 # linear map on the synthetic shifts as our estimator. "COT (native)" and "ATC-MC"/"ATC-NE" are the methods as published.
-UAE_CALIBRATED = ["NuclearNorm", "COT", "LabelShiftL1", "MaNo", "Dispersion", "MDE", "Reg-ATC"]
+UAE_CALIBRATED = ["NuclearNorm", "COT", "LabelShiftL1", "MaNo", "Dispersion", "MDE", "Reg-ATC", "GdScore"]
 UAE = ["ATC-MC", "ATC-NE", "Reg-ATC", "AC", "DoC", "NuclearNorm", "COT", "COT (native)", "COTT", "LabelShiftL1", "MaNo",
-       "Dispersion", "MDE"]
+       "Dispersion", "MDE", "MLLS", "BBSE", "COT-MLLS", "COTT-MLLS", "COT-BBSE", "COTT-BBSE", "ATC-Dist", "ATC-DistCS", "GdScore"]
 TEX = {"Reg-ATC": "ATC-ER", "COT": "COT-ER", "COT (native)": "COT", "NuclearNorm": "Nuclear Norm", "LabelShiftL1": "Label-marginal $L_1$",
        "MaNo (Taylor)": "MaNo (Taylor)$^\\ddagger$", "UniformCE": "Uniform-CE", SELECTED: "Highest $R^2$ on synthetic shifts", SELECTED_UAE: "Highest $R^2$ on synthetic shifts"}
 # label-shift rows use slightly different method names
 LS_NAME = {"Reg-ATC": "ATC (regressed)", SELECTED: "Ours (DR)"}
-MODEL_TEX = {"resnet": "ResNet-101", "vit": "ViT-B/16"}
 DS_TEX = {"IWildCam": "iWildCam"}
 
 
@@ -57,7 +56,10 @@ def uae_r2(cache=f"{FIG}/uae_synthetic_r2.csv"):
         s["dispersion"] = s["dispersion_proj"]
     cols = {"NuclearNorm": "nuclear_norm", "COT": "cot_err", "LabelShiftL1": "label_shift_l1", "MaNo": "mano",
             "MaNo (Taylor)": "mano_taylor", "Dispersion": "dispersion"}
+    from utils import is_excluded_block
     for (ds, m), g in s.groupby(B):
+        if is_excluded_block(ds, m):
+            continue
         ind = g[g["fold"] == "ind_val"]
         if ind.empty:
             continue
@@ -80,6 +82,17 @@ def uae_r2(cache=f"{FIG}/uae_synthetic_r2.csv"):
                 pf = _perfold_stat({(ds, m, "softmax"): r}, ds, m, "softmax",
                                    lambda f, t=tau: float((f["feature"].values < t).mean()))
                 out[(ds, m, "Reg-ATC")] = _fit_r2(pf[(pf["category"] == "Synthetic") & (pf["shift_type"] != "ind")])
+    from experiments import ts_baselines
+    t = ts_baselines.with_exact_gdscore(pd.read_csv(ts_baselines.STATS))
+    if "gdscore" in t.columns:
+        for (ds, m), g in t.groupby(B):
+            ind = g[g["fold"] == "ind_val"]
+            if is_excluded_block(ds, m) or ind.empty:
+                continue
+            g = g.assign(gap=float(ind["true_acc"].mean()) - g["true_acc"], stat=g["gdscore"])
+            syn = g[g["fold"].map(_parse_shift_type_from_fold).map(_is_synthetic_shift_type)]
+            if syn["stat"].notna().any():
+                out[(ds, m, "GdScore")] = _fit_r2(syn[["stat", "gap"]].dropna())
     r2 = pd.Series(out).unstack()
     r2.index.names = B
     r2.to_csv(cache)
@@ -111,15 +124,15 @@ def combined_rows():
 
 
 def label_shift_sensitivity(scheme="k1"):
-    """Per method: |change in bias from the original class mix to ``scheme``, minus the same change for the
-    label-blind oracle|, averaged over natural-shift folds within a block and then over blocks."""
+    """Per method: |change in bias (estimate - accuracy of the batch) from the original class mix to ``scheme``|,
+    averaged over natural-shift folds within a block and then over blocks. Zero for an estimator whose error does not
+    change with the class mix; the label-blind oracle scores the change in true accuracy."""
     from experiments.label_shift import natural_rows
     ls = natural_rows(pd.read_csv(f"{FIG}/label_shift_rows.csv",
                                   usecols=["Dataset", "Model", "Method", "scheme", "fold", "category", "bias"]))
     ls = ls[ls["scheme"].isin(["iid", scheme])]
     w = ls.pivot_table(index=B + ["fold", "Method"], columns="scheme", values="bias")
-    delta = (w[scheme] - w["iid"]).unstack("Method")
-    shift = delta.sub(delta["Oracle (fold accuracy)"], axis=0).abs()
+    shift = (w[scheme] - w["iid"]).unstack("Method").abs()
     blk = shift.groupby(level=B).mean()
     blk.columns = [i[3:] if i.startswith("DR:") else i for i in blk.columns]
     pick = selected_uae()
@@ -151,110 +164,6 @@ def ranking(rows=None):
     return t, fam_stats, scores
 
 
-def best_of_family(scores=None):
-    """Per (dataset, architecture): lowest-MAE detector-based estimator and lowest-MAE UAE method."""
-    if scores is None:
-        _, _, scores = ranking()
-    rows = combined_rows()
-    fam = rows.groupby("Method")["family"].first()
-    det = [m for m in scores.columns if fam[m] == "OOD" and m != SELECTED]
-    uae = [m for m in scores.columns if fam[m] == "UAE" and m != SELECTED_UAE]
-    out = pd.DataFrame({"best_ood": scores[det].idxmin(axis=1), "mae_ood": scores[det].min(axis=1),
-                        "best_uae": scores[uae].idxmin(axis=1), "mae_uae": scores[uae].min(axis=1),
-                        "mae_selected": scores[SELECTED]})
-    out.to_csv(f"{FIG}/detector_vs_uae_best.csv")
-    d = out["mae_ood"] - out["mae_uae"]
-    stats = {"ood_wins": int((d < 0).sum()), "n": len(out), "mae_ood": out["mae_ood"].mean(),
-             "mae_uae": out["mae_uae"].mean(), "p": wilcoxon(d).pvalue}
-    return out, stats
-
-
-def paper_tables():
-    t, fs, scores = ranking()
-    best_rank, best_mae = t["avg_rank"].min(), t["mae"].min()
-    best_ls = t["label_shift"].min()
-
-    def cell(v, top, fmt):
-        if not np.isfinite(v):
-            return "--"
-        s = fmt.format(v)
-        return rf"\textbf{{{s}}}" if np.isclose(v, top) else s
-    def row(m, r):
-        return (f"{TEX.get(m, m)} & {cell(r['avg_rank'], best_rank, '{:.2f}')} & {cell(r['mae'], best_mae, '{:.3f}')} & "
-                f"{int(r['wins'])} & {int(r['top3'])} & {cell(r['label_shift'], best_ls, '{:.3f}')} \\\\")
-
-    def mean_row(label, g):
-        return (rf"\textit{{{label}}} & \textit{{{g['avg_rank'].mean():.2f}}} & \textit{{{g['mae'].mean():.3f}}} & & & "
-                rf"\textit{{{g['label_shift'].mean():.3f}}} \\")
-    det = t[(t["family"] == "OOD") & (t.index != SELECTED)]
-    uae = t[(t["family"] == "UAE") & (t.index != SELECTED_UAE)]
-    lines = [row(m, r) for m, r in det.iterrows()]
-    lines += [r"\addlinespace[2pt]", mean_row("Mean, OOD detectors", det), row(SELECTED, t.loc[SELECTED]), r"\midrule"]
-    lines += [row(m, r) for m, r in uae.iterrows()]
-    lines += [r"\addlinespace[2pt]", mean_row("Mean, UAE methods", uae), row(SELECTED_UAE, t.loc[SELECTED_UAE])]
-    pr = "<0.001" if fs["p_rank"] < 1e-3 else f"={fs['p_rank']:.2f}"
-    body = rf"""\begin{{table}}[t]
-\centering
-\caption{{Accuracy estimation on natural shifts with every \gls{{ood}} detector used as an estimator in its own right
-(detection rate with a linear map fitted on the synthetic shifts, detector held fixed; top), next to the \gls{{uae}}
-methods (bottom). Average rank among all {len(t)} rows and mean \gls{{mae}} over the {fs['n_blocks']} dataset--architecture
-blocks (1 = lowest \gls{{mae}}; Friedman $p{'<0.001' if fs['friedman_p'] < 1e-3 else '=' + format(fs['friedman_p'], '.3f')}$,
-Kendall's $W={fs['kendalls_W']:.2f}$). Wins and Top 3: blocks in which the method ranks first or among the first three.
-Label shift: how far the estimate moves on single-class batches beyond the change in true accuracy (lower is better).
--ER: equal-resource variant, the published statistic passed through the same linear map as the detectors. Highest
-$R^2$ on synthetic shifts: for each block, the detector (top) or the linearly mapped \gls{{uae}} statistic (bottom)
-whose map fits the synthetic shifts best, a label-free selection; the top one is our estimator. The mean ranks
-of the two groups do not differ significantly (Wilcoxon $p{pr}$ over blocks).}}
-\label{{tab:uae_ranking}}
-\footnotesize\renewcommand{{\arraystretch}}{{0.88}}
-\begin{{tabular}}{{lccccc}}
-\toprule
-Method & Avg. rank $\downarrow$ & MAE $\downarrow$ & Wins & Top 3 & Label shift $\downarrow$ \\
-\midrule
-{chr(10).join(lines)}
-\bottomrule
-\end{{tabular}}
-\end{{table}}
-"""
-    with open(f"{PAPER}/tables/tab_uae_ranking.tex", "w") as f:
-        f.write(body)
-    two_config_table()  # the ranking table of the paper: both configurations, with Bayesian markers
-    best, bs = best_of_family(scores)
-    lines = []
-    for ds in best.index.get_level_values(0).unique():
-        cells = []
-        for model in CLASSIFIERS:
-            r = best.loc[(ds, model)]
-            o, u = f"{r['mae_ood']:.3f}", f"{r['mae_uae']:.3f}"
-            o = rf"\textbf{{{o}}}" if r["mae_ood"] <= r["mae_uae"] else o
-            u = rf"\textbf{{{u}}}" if r["mae_uae"] < r["mae_ood"] else u
-            cells += [f"{TEX.get(r['best_ood'], r['best_ood'])} & {o}", f"{TEX.get(r['best_uae'], r['best_uae'])} & {u}"]
-        lines.append(f"{DS_TEX.get(ds, ds)} & " + " & ".join(cells) + r" \\")
-    body = rf"""\begin{{table}}[t]
-\centering
-\caption{{Best \gls{{ood}}-detector-based estimator against the best \gls{{uae}} method for each dataset and architecture
-(\gls{{mae}} on natural shifts). Both are chosen with the labels of the natural shifts, so the table compares the best case
-of each family rather than a deployable procedure. The best detector has the lower error in {bs['ood_wins']} of the
-{bs['n']} blocks (mean \gls{{mae}} {bs['mae_ood']:.3f} against {bs['mae_uae']:.3f}, Wilcoxon $p={bs['p']:.2f}$).}}
-\label{{tab:best_of_family}}
-\small
-\resizebox{{\linewidth}}{{!}}{{%
-\begin{{tabular}}{{lllllllll}}
-\toprule
- & \multicolumn{{4}}{{c}}{{{MODEL_TEX[CLASSIFIERS[0]]}}} & \multicolumn{{4}}{{c}}{{{MODEL_TEX[CLASSIFIERS[1]]}}} \\
-\cmidrule(lr){{2-5}}\cmidrule(lr){{6-9}}
-Dataset & Best detector & MAE & Best UAE method & MAE & Best detector & MAE & Best UAE method & MAE \\
-\midrule
-{chr(10).join(lines)}
-\bottomrule
-\end{{tabular}}}}
-\end{{table}}
-"""
-    with open(f"{PAPER}/tables/tab_best_of_family.tex", "w") as f:
-        f.write(body)
-    return t, fs, best, bs
-
-
 def per_benchmark_tables():
     """Per-dataset MAE on natural shifts for every row of the ranking table, one LaTeX table per architecture
     (tables/mae_per_dataset_<model>.tex). Also lists the mean-score variant of our estimator and PRE."""
@@ -272,8 +181,9 @@ def per_benchmark_tables():
     blk = rows.groupby(["Model", "Method", "Dataset"])["MAE"].mean().unstack()
     out = {}
     for model in CLASSIFIERS:
-        piv = blk.loc[model].reindex(columns=CLASSIFICATION)
-        piv["Mean"] = piv[CLASSIFICATION].mean(axis=1, skipna=False)
+        piv = blk.loc[model].reindex(columns=CLASSIFICATION).dropna(axis=1, how="all")   # excluded blocks have no rows
+        cols = list(piv.columns)
+        piv["Mean"] = piv[cols].mean(axis=1, skipna=False)
         best = piv.min(axis=0)
 
         def row(m, italic=False):
@@ -286,12 +196,9 @@ def per_benchmark_tables():
         def mean_row(label, members):
             g = piv.loc[[m for m in members if m in piv.index]].mean(axis=0)
             return rf"\textit{{{label}}} & " + " & ".join(rf"\textit{{{v:.3f}}}" for v in g) + r" \\"
-        lines = [row(m) for m in det] + [r"\addlinespace[2pt]", mean_row("Mean, OOD detectors", det), row(SELECTED),
-                                         row("Ours-mean (nested sel.)"), r"\midrule"]
-        lines += [row(m) for m in uae] + [row("PRE"), r"\addlinespace[2pt]", mean_row("Mean, UAE methods", uae),
-                                          row(SELECTED_UAE)]
-        head = " & ".join(DS_TEX.get(d, d) for d in CLASSIFICATION)
-        body = rf"""\begin{{tabular}}{{l{'c' * (len(CLASSIFICATION) + 1)}}}
+        lines = [row(m) for m in det] + [r"\midrule"] + [row(m) for m in uae]
+        head = " & ".join(DS_TEX.get(d, d) for d in cols)
+        body = rf"""\begin{{tabular}}{{l{'c' * (len(cols) + 1)}}}
 \toprule
 Method & {head} & Mean \\
 \midrule
@@ -304,7 +211,9 @@ Method & {head} & Mean \\
         out[model] = piv
     # mean over the two architectures (methods available for both only)
     both = rows.groupby(["Method", "Dataset", "Model"])["MAE"].mean().unstack("Model")
-    piv = both.mean(axis=1, skipna=False).unstack("Dataset").reindex(columns=CLASSIFICATION)
+    # mean over the architectures available for the dataset (one where the other is excluded or not collected)
+    piv = both.mean(axis=1, skipna=True).unstack("Dataset").reindex(columns=CLASSIFICATION).dropna(axis=1, how="all")
+    CLASSIFICATION = list(piv.columns)
     piv["Mean"] = piv[CLASSIFICATION].mean(axis=1, skipna=False)
     best = piv.min(axis=0)
 
@@ -322,9 +231,13 @@ Method & {head} & Mean \\
         g = piv.loc[[m for m in members if m in piv.index], CLASSIFICATION].min(axis=0)  # lowest MAE per dataset
         vals = list(g) + [g.mean()]
         return f"{label} & " + " & ".join(f"{v:.3f}" for v in vals) + r" \\"
-    lines = [mrow(m) for m in det] + [r"\addlinespace[2pt]", mmean("Mean, OOD detectors", det), r"\midrule"]
-    lines += [mrow(m) for m in uae] + [r"\addlinespace[2pt]", mmean("Mean, UAE methods", uae), r"\midrule"]
+    lines = [mrow(m) for m in det] + [r"\midrule"] + [mrow(m) for m in uae] + [r"\midrule"]
     lines += [mbest("Best OOD detector per dataset", det), mbest("Best UAE method per dataset", uae)]
+    # the label-free alternative to naming the best method after the evaluation: per block, the detector / the UAE
+    # statistic whose linear map fits the synthetic shifts best
+    def msel(label, m):
+        return None if m not in piv.index else f"{label} & " + " & ".join(f"{v:.3f}" for v in piv.loc[m]) + r" \\"
+    lines += [msel("Detector selected without labels", SELECTED), msel("UAE statistic selected without labels", SELECTED_UAE)]
     head = " & ".join(DS_TEX.get(d, d) for d in CLASSIFICATION)
     with open(f"{PAPER}/tables/mae_per_dataset_mean.tex", "w") as f:
         f.write(rf"""\begin{{tabular}}{{l{'c' * (len(CLASSIFICATION) + 1)}}}
@@ -337,15 +250,6 @@ Method & {head} & Mean \\
 """)
     out["mean"] = piv
     return out
-
-
-if __name__ == "__main__":
-    per_benchmark_tables()
-    t, fs, best, bs = paper_tables()
-    print(t.round(3).to_string())
-    print({k: round(v, 4) if isinstance(v, float) else v for k, v in fs.items()})
-    print(best.round(3).to_string())
-    print(bs)
 
 
 # ----------------------------------------------------------------------------
@@ -375,6 +279,50 @@ def unbiased_units():
     return combined_rows().pivot_table(index=B + ["fold"], columns="Method", values="MAE", aggfunc="mean")
 
 
+GROUP = B   # folds are grouped by dataset--architecture block in the hierarchical model (they share a classifier and
+            # its calibration; the fold-level differences are correlated within a block, ICC 0.4-0.7)
+
+
+POSTERIOR = "bootstrap"   # "bootstrap" | "hierarchical" (see mean_difference_posterior)
+N_DRAWS = 20000
+
+
+def mean_difference_posterior(d, kind=None, seed=0):
+    """Posterior draws of the mean difference over blocks, from fold-level differences d (indexed by block and fold).
+
+    bootstrap      Bayesian bootstrap (Rubin, 1981) over the blocks: the fold-level differences are averaged within a
+                   block (folds of a block share a classifier and its calibration, so the block is the independent
+                   unit) and the block means get Dirichlet(1, ..., 1) weights. The estimand is the difference of the
+                   block-mean MAEs that the table reports, and no distribution is assumed for the block effects.
+    hierarchical   bayesian_test.sample with folds grouped by GROUP. Its block effects are Student-t distributed, so
+                   its mean parameter is a robust location: blocks with a large difference are treated as outliers
+                   and it can sit far from the difference of the reported MAEs (e.g. Energy against kNN under label
+                   shift: -0.003 with 81% posterior mass on 'equivalent', where the MAEs differ by 0.064)."""
+    kind = POSTERIOR if kind is None else kind
+    if kind == "hierarchical":
+        from experiments.bayesian_test import sample
+        return sample([g.to_numpy() for _, g in d.groupby(level=GROUP)])["delta0"]
+    db = d.groupby(level=B).mean().to_numpy()
+    w = np.random.default_rng(seed).dirichlet(np.ones(len(db)), size=N_DRAWS)
+    return w @ db
+
+
+def versus_reference(units, ref, rope=0.01):
+    """Every method against ``ref`` (the UAE method of lowest block-mean MAE in this configuration).
+    Returns (reference, DataFrame per method: difference of the block-mean MAEs (method - reference), its 95% credible
+    interval, and P(better) / P(equivalent) / P(worse) with a region of practical equivalence of +-rope)."""
+    from experiments.bayesian_test import probs
+    out = {}
+    for m in [c for c in units.columns if c != ref]:
+        d = (units[m] - units[ref]).dropna()
+        x = mean_difference_posterior(d)
+        lo, hi = np.percentile(x, [2.5, 97.5])
+        pb, pe, pw = probs(x, rope)
+        out[m] = {"diff": float(d.groupby(level=B).mean().mean()), "lo": float(lo), "hi": float(hi), "p_better": pb,
+                  "p_equiv": pe, "p_worse": pw, "p_lower": float((x < 0).mean())}   # p_lower: P(lower MAE), no ROPE
+    return ref, pd.DataFrame(out).T
+
+
 def versus_best_uae(units, rope=0.01):
     """Hierarchical Bayesian comparison (bayesian_test.sample; folds grouped by dataset) of every detector-based row
     with the UAE method that has the lowest block-mean MAE in this configuration.
@@ -393,15 +341,24 @@ def versus_best_uae(units, rope=0.01):
 
 
 def two_config_summary():
-    """Average rank and MAE of every row in both configurations, with the Bayesian comparison against the best UAE
-    method of each configuration."""
-    res = {}
+    """MAE and average rank of every method in both configurations, and the comparison of every method with the two
+    reference UAE methods (the most accurate UAE method of each configuration) in both configurations:
+    res[config]["vs"][reference] is the versus_reference table."""
+    fam = combined_rows().groupby("Method")["family"].first()
+    res, U = {}, {}
     for name, units in [("plain", unbiased_units()), ("biased", biased_units())]:
         scores = units.groupby(level=B).mean().dropna(axis=1, how="all")
-        scores = scores[[c for c in scores.columns if scores[c].notna().all()]]
-        ranks = rank_matrix(scores)
-        ref, bay = versus_best_uae(units[scores.columns])
-        res[name] = {"rank": ranks.mean(), "mae": scores.mean(), "ref": ref, "bayes": bay, "n_rows": scores.shape[1]}
+        # individual methods only: the label-free selections (highest R^2) are not rows of the table
+        scores = scores[[c for c in scores.columns if scores[c].notna().all() and c not in (SELECTED, SELECTED_UAE)]]
+        U[name] = units[scores.columns]
+        w = np.random.default_rng(0).dirichlet(np.ones(len(scores)), size=N_DRAWS)   # Bayesian bootstrap over blocks
+        ci = pd.DataFrame(np.percentile(w @ scores.to_numpy(), [2.5, 97.5], axis=0).T, index=scores.columns, columns=["lo", "hi"])
+        res[name] = {"rank": rank_matrix(scores).mean(), "mae": scores.mean(), "ci": ci, "best": scores.mean().idxmin(),
+                     "ref": scores[[c for c in scores.columns if fam.get(c) == "UAE"]].mean().idxmin(),
+                     "n_rows": scores.shape[1], "n_blocks": scores.shape[0], "n_folds": len(units)}
+    refs = [res["plain"]["ref"], res["biased"]["ref"]]
+    for name in res:
+        res[name]["vs"] = {r: versus_reference(U[name], r)[1] for r in dict.fromkeys(refs)}
     return res
 
 
@@ -409,15 +366,14 @@ P_CREDIBLE = 0.95
 
 
 def sensitivity_units(scheme="k1"):
-    """Per (Dataset, Model, natural-shift fold) x method: |change in bias from the original class mix to ``scheme``,
-    minus the same change for the label-blind oracle|. Columns use the names of the ranking table."""
+    """Per (Dataset, Model, natural-shift fold) x method: |change in bias (estimate - accuracy of the batch) from the
+    original class mix to ``scheme``| (see label_shift_sensitivity). Columns use the names of the ranking table."""
     from experiments.label_shift import natural_rows
     ls = natural_rows(pd.read_csv(f"{FIG}/label_shift_rows.csv",
                                   usecols=["Dataset", "Model", "Method", "scheme", "fold", "category", "bias"]))
     ls = ls[ls["scheme"].isin(["iid", scheme])]
     w = ls.pivot_table(index=B + ["fold", "Method"], columns="scheme", values="bias")
-    delta = (w[scheme] - w["iid"]).unstack("Method")
-    u = delta.sub(delta["Oracle (fold accuracy)"], axis=0).abs()
+    u = (w[scheme] - w["iid"]).unstack("Method").abs()
     u.columns = [m[3:] if m.startswith("DR:") else LS_TO_NAME.get(m, m) for m in u.columns]
     return u
 
@@ -433,101 +389,11 @@ def sensitivity_vs(refs, rope=0.01):
         ps = {}
         for m in [c for c in u.columns if fam.get(c) == "OOD"]:
             d = (u[m] - u[ref]).dropna()
-            ps[m] = probs(sample([g.to_numpy() for _, g in d.groupby(level="Dataset")])["delta0"], rope)[0]
+            ps[m] = probs(mean_difference_posterior(d), rope)[0]
         out[ref] = pd.Series(ps)
     return out
 
 
-def two_config_table(res=None):
-    """LaTeX ranking table: average rank and MAE with the original class mix and under label shift, plus the label-shift
-    sensitivity. Detector-based rows carry a marker from the Bayesian comparison with the best UAE method of the
-    configuration: dagger = practically more accurate with probability >= P_CREDIBLE; asterisk = no credible
-    difference (neither is practically more accurate with probability >= P_CREDIBLE); no marker = the UAE method is
-    practically more accurate with probability >= P_CREDIBLE."""
-    res = two_config_summary() if res is None else res
-    sens = label_shift_sensitivity()
-    fam = combined_rows().groupby("Method")["family"].first()
-    P, Q = res["plain"], res["biased"]
-    order = P["rank"].sort_values().index
-    det = [m for m in order if fam[m] == "OOD" and m != SELECTED]
-    uae = [m for m in order if fam[m] == "UAE" and m != SELECTED_UAE]
-    best = {(k, c): res[k][c].min() for k in res for c in ("rank", "mae")}
-    ls_vals = pd.Series({m: sens.get(LS_NAME.get(m, m), np.nan) for m in order})
-
-    # Symbols: with the original class mix the reference is that configuration's best UAE method (dagger = credibly
-    # better, asterisk = no credible difference); under label shift it is that configuration's best UAE method
-    # (double dagger = credibly better, circ = no credible difference). The sensitivity column carries a dagger /
-    # double dagger when the detector is credibly less sensitive than the respective reference.
-    SYM = {"plain": (r"$^\dagger$", "$^*$"), "biased": (r"$^\ddagger$", r"$^\circ$")}
-    sens_p = sensitivity_vs([res["plain"]["ref"], res["biased"]["ref"]])
-
-    def mark(k, m):
-        b = res[k]["bayes"]
-        if m not in b.index:
-            return ""
-        if b.loc[m, "p_better"] >= P_CREDIBLE:
-            return SYM[k][0]
-        return "" if b.loc[m, "p_worse"] >= P_CREDIBLE else SYM[k][1]
-
-    def sens_mark(m):
-        out = ""
-        for k in ("plain", "biased"):
-            p = sens_p[res[k]["ref"]]
-            if m in p.index and p[m] >= P_CREDIBLE:
-                out += SYM[k][0]
-        return out
-
-    def num(k, c, m, fmt):
-        v = res[k][c].get(m, np.nan)
-        if not np.isfinite(v):
-            return "--"
-        t = fmt.format(v)
-        t = rf"\textbf{{{t}}}" if np.isclose(v, best[(k, c)]) else t
-        return t + (mark(k, m) if c == "mae" else "")
-
-    def row(m):
-        v = ls_vals[m]
-        lsc = "--" if not np.isfinite(v) else (rf"\textbf{{{v:.3f}}}" if np.isclose(v, ls_vals.min()) else f"{v:.3f}")
-        lsc += sens_mark(m)
-        return (f"{TEX.get(m, m)} & {num('plain', 'rank', m, '{:.2f}')} & {num('plain', 'mae', m, '{:.3f}')} & "
-                f"{num('biased', 'rank', m, '{:.2f}')} & {num('biased', 'mae', m, '{:.3f}')} & {lsc} \\\\")
-
-    def mean_row(label, ms):
-        c = [f"{res[k][col].reindex(ms).mean():.{2 if col == 'rank' else 3}f}" for k in ("plain", "biased") for col in ("rank", "mae")]
-        c.append(f"{ls_vals.reindex(ms).mean():.3f}")
-        return rf"\textit{{{label}}} & " + " & ".join(rf"\textit{{{x}}}" for x in c) + r" \\"
-    lines = [row(m) for m in det] + [r"\addlinespace[2pt]", mean_row("Mean, OOD detectors", det), row(SELECTED), r"\midrule"]
-    lines += [row(m) for m in uae] + [r"\addlinespace[2pt]", mean_row("Mean, UAE methods", uae), row(SELECTED_UAE)]
-    refs = {k: TEX.get(res[k]["ref"], res[k]["ref"]) for k in res}
-    same = refs["plain"] == refs["biased"]
-    ref_txt = (f"{refs['plain']} in both configurations" if same
-               else f"{refs['plain']} with the original mix and {refs['biased']} under label shift")
-    body = rf"""\begin{{table}}[t]
-\centering
-\caption{{Accuracy estimation on natural shifts: \gls{{ood}} detectors as estimators with the detector held fixed (top)
-and \gls{{uae}} methods (bottom). Average rank (1 = lowest \gls{{mae}}) and mean \gls{{mae}} over the 14
-dataset--architecture blocks, with the original class mix and under label shift (mean over the seven shifted class
-mixes of \Cref{{sec:label_shift}}). $\Delta$: movement of the estimate on single-class batches beyond the change in
-true accuracy. -ER: equal-resource variant. Highest $R^2$ on synthetic shifts: label-free selection of the detector
-(top; our estimator) or of the linearly mapped \gls{{uae}} statistic (bottom) per block. Markers compare a detector with the
-\gls{{uae}} method of lowest \gls{{mae}} in the same configuration, in the hierarchical Bayesian analysis. Against
-{refs['plain']} (best with the original mix): $^\dagger$ credibly better (probability $\geq {P_CREDIBLE}$), $^*$ no
-credible difference. Against {refs['biased']} (best under label shift): $^\ddagger$ credibly better, $^\circ$ no credible
-difference. In the $\Delta$ column, $^\dagger$ and $^\ddagger$ mark a detector that is credibly less sensitive than
-the respective method.}}
-\label{{tab:uae_ranking}}
-\footnotesize\renewcommand{{\arraystretch}}{{0.88}}
-\begin{{tabular}}{{lccccc}}
-\toprule
- & \multicolumn{{2}}{{c}}{{Original class mix}} & \multicolumn{{2}}{{c}}{{Label shift}} & \\
-\cmidrule(lr){{2-3}}\cmidrule(lr){{4-5}}
-Method & Avg. rank $\downarrow$ & MAE $\downarrow$ & Avg. rank $\downarrow$ & MAE $\downarrow$ & $\Delta$ $\downarrow$ \\
-\midrule
-{chr(10).join(lines)}
-\bottomrule
-\end{{tabular}}
-\end{{table}}
-"""
-    with open(f"{PAPER}/tables/tab_uae_ranking.tex", "w") as f:
-        f.write(body)
-    return res
+if __name__ == "__main__":
+    # the main accuracy-estimation table (tab:uae_ranking) is written by experiments/small_batches.py
+    per_benchmark_tables()
